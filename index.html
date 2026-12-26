@@ -1336,6 +1336,25 @@ tr.elite.bH{--el:34,197,94} tr.elite.bP{--el:251,146,60}
 .hrow{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}.hrow h3{margin:0}.hrow a{flex:none;padding:7px 0 7px 12px;font:600 14px Inter,sans-serif;color:var(--muted);text-decoration:none;transition:color .2s}.hrow a:hover{color:var(--accent)}
 /* chiroqlar e'lon ustiga tushmasin */
 .ny #gbar:not(:empty){margin-top:30px}
+/* lobby xonalari */
+.lq{padding:24px;margin-bottom:16px;border:1px solid rgba(255,159,28,.35);border-radius:18px;background:#12141b}.lqf{display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap}.lqt{flex:1 1 280px}.lqt h2{margin:0;font:700 28px/1.1 Rajdhani,sans-serif}.lqt p{margin:7px 0 0;color:var(--muted)}.lqt a{color:var(--accent)}.lqe{color:#ffb4a8}.lqb{display:flex;align-items:center;gap:14px}.lqb strong{font:700 38px/1 Rajdhani,sans-serif}.lqb small{font-size:22px;color:var(--muted)}.lqb .main{min-width:170px;justify-content:center;text-align:center}
+.lq .roomb{margin-top:18px}.lqn{margin:12px 0 0;color:var(--muted);font-size:14px;overflow-wrap:anywhere}.lqteams{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line2)}.lqteams ul{list-style:none;padding:0;margin:8px 0 0}.lqteams li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;overflow-wrap:anywhere}.lqteams li span{color:var(--muted)}
+.lobh{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:10px 0 20px}.lobh h1{margin:0;font:700 46px/1 Rajdhani,sans-serif}.lobh .sub{margin:8px 0 0}.lobk{display:flex;gap:26px}.lobk span{display:grid;color:var(--muted);font-size:13px}.lobk b{font:700 30px/1 Rajdhani,sans-serif;color:var(--text)}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}.room{position:relative;overflow:hidden;display:grid;gap:14px;padding:18px;border:1px solid var(--line2);border-radius:16px;background:#0f1116}.room>*{position:relative}.room .roombg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.16;mask-image:linear-gradient(#000,transparent 75%);-webkit-mask-image:linear-gradient(#000,transparent 75%)}
+.roomh,.roomm{display:flex;align-items:center;justify-content:space-between;gap:10px}.roomh b{font:700 21px/1 Rajdhani,sans-serif}.roomst{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--muted)}.roomst i{width:7px;height:7px;border-radius:50%;background:var(--dim)}.room.free .roomst i{background:var(--win)}.room.live .roomst i{background:var(--loss)}.room.full .roomst i{background:var(--accent)}
+.roomm span{color:var(--muted);font-size:14px}.roomm strong{font:700 30px/1 Rajdhani,sans-serif}.roomm small{font-size:18px;color:var(--muted)}.roomb{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}.roomb i{height:5px;border-radius:3px;background:rgba(255,255,255,.09)}.roomb i.on{background:var(--accent)}.room.live .roomb i.on{background:var(--loss)}
+.rooma{display:flex;gap:8px;min-height:44px;align-items:center}.rooma .main{flex:1;justify-content:center;text-align:center}.roomx{color:var(--muted);font-size:14px}.room.off{opacity:.6}
+.lobs{list-style:none;counter-reset:l;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line2);border-radius:16px;overflow:hidden}.lobs li{counter-increment:l;padding:20px;display:grid;gap:6px;align-content:start;border-left:1px solid var(--line2)}.lobs li:first-child{border-left:0}.lobs li b:before{content:counter(l) ". ";color:var(--accent)}.lobs span{color:var(--muted);font-size:14px}.lobs a{color:var(--accent)}
+.lobbar,.lobbar:hover{text-decoration:none}.lobbar{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-top:10px;padding:16px 20px;border:1px solid var(--line2);border-radius:14px;background:#0f1116;color:var(--text)}.lobbar b{font:700 21px/1 Rajdhani,sans-serif}.lobbar span{color:var(--muted);font-size:14px}.lobbar i{margin-left:auto;font-style:normal;font-weight:650;font-size:14px;color:var(--accent)}
+@media(max-width:760px){.lobs{grid-template-columns:1fr}.lobs li{border-left:0;border-top:1px solid var(--line2)}.lobs li:first-child{border-top:0}.lobh h1{font-size:36px}}
+/* kodlar va Guard sahifasi */
+.gar{padding:16px 0;border-top:1px solid var(--line)}.gar p{margin:8px 0 0;overflow-wrap:anywhere}.gah{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}.gah .btn{margin-left:auto}.gaf b{color:#ff7a80}.gau{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:9px}
+@media(max-width:700px){.emcard .emhd{display:flex;flex-wrap:wrap}.emcard .emhd>div:nth-child(2){flex:1 1 0;min-width:0}.emcard .emhd .st{flex:0 0 auto;margin:0}.emcard .emhd:after{content:"";order:1;flex-basis:100%;height:0}.emcard .emhd .st{order:2}.codes .hrow{flex-wrap:wrap;gap:2px 14px}}
+.cdg{display:grid;grid-template-columns:1fr 1fr;gap:14px}.cdg>div{padding:18px 20px;border:1px solid var(--line2);border-radius:16px;background:rgba(255,255,255,.02)}.cdg h4{margin:0;font:600 15px Inter,sans-serif}.cdg p{margin:3px 0 14px;font-size:13.5px}
+.cdv{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;min-height:40px}.cdv b{font:700 30px/1 Rajdhani,sans-serif;letter-spacing:2px;color:var(--accent);font-variant-numeric:tabular-nums}.cdv b.off{color:var(--muted);opacity:.5}.cdv .btn{margin-left:auto}.cdv .btn+.btn{margin-left:0}
+.gdhero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:center;padding:14px 0 10px}.gdhero h1{margin:0 0 12px;font-size:clamp(40px,5vw,58px);line-height:1}.gdhero img{width:100%;height:auto;display:block}
+.gdl{margin:0 0 16px;padding-left:20px;display:grid;gap:10px;line-height:1.5}.gdl a{color:var(--accent)}.gsha{display:block;margin-top:8px;font-size:12px;overflow-wrap:anywhere;color:var(--muted)}
+@media(max-width:900px){.gdhero{grid-template-columns:minmax(0,1fr);gap:20px}}@media(max-width:700px){.cdg{grid-template-columns:minmax(0,1fr)}}
 /* telefon menyusi */
 #bsheet{position:fixed;inset:0;z-index:58;display:none;background:rgba(4,5,8,.6);backdrop-filter:blur(5px)}
 #bsheet nav{position:absolute;left:10px;right:10px;bottom:calc(88px + env(safe-area-inset-bottom));max-width:620px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:14px;border-radius:22px;border:1px solid var(--line2);background:#11141b;box-shadow:0 -10px 50px rgba(0,0,0,.6)}
@@ -2418,7 +2437,7 @@ function pageProfile(id){
   const online = (D?.server?.players || []).some(x => x.name === p.name), isMe = !!mySteam() && mySteam() === p.id;
   const games = (p.hist.length ? p.hist : p.ms).slice().reverse().slice(0, 15), pp = people(p);
   return `<div class="ppage">
-  ${isMe ? `<div class="banner"><b>👋 ${t("thisIsYou")}</b><span class="verified">${I.check} ${t("verified")}</span></div>` : ""}
+  ${isMe ? `<div class="banner"><b>👋 ${t("thisIsYou")}</b><span class="verified">${I.check} ${t("verified")}</span></div>${codesCard()}<div class="mt"></div>` : ""}
   <section class="phero ${PROF[p.id]?.banner_url ? "hasbanner" : ""}" style="--glow:${c[1]}55;${PROF[p.id]?.banner_url ? `background-image:url('${esc(safeUrl(PROF[p.id].banner_url))}')` : ""}"><div class="prof">
     <div style="display:flex;gap:16px;align-items:center">${photoOf(p.id) ? avatar(p.name, true, photoOf(p.id)) : ""}${shield(p.pts, p.matches, true)}</div>
     <div style="min-width:0">
@@ -2886,6 +2905,50 @@ async function uploadAvatar(input){
   if (r.error) return toast(r.error.message);
   await refreshMe(); await loadProfiles(); renderAcct(); render(false); toast("✓");
 }
+// ---- Kodlar: /link va Guard. Faqat akkaunt egasi ko'radi (kod bazadan faqat o'ziga beriladi)
+let GC = null, GMY = null;
+async function guardCode(){
+  const r = await sb.rpc("guard_new_code");
+  if (r.error || !r.data?.ok) return toast("✕ " + (r.error?.code === "PGRST202" ? L3("Guard hali yoqilmagan", "Guard ещё не включён", "Guard is not enabled yet") : r.error?.message || r.data?.err || ""));
+  GC = {code: r.data.code, till: Date.parse(r.data.expires)}; guardPaint();
+}
+async function guardUnlink(){
+  if (!confirm(L3("Guard dasturini akkauntdan uzasizmi?", "Отвязать Guard от аккаунта?", "Unlink Guard from your account?"))) return;
+  const r = await sb.rpc("guard_unlink"); if (r.error) return toast("✕ " + r.error.message);
+  GMY = {linked: false}; guardPaint(); toast("✓");
+}
+function guardCell(){
+  const left = GC ? Math.ceil((GC.till - Date.now()) / 1000) : 0;
+  if (left > 0) return `<b>${GC.code}</b><span class="sub">${L3("Yana", "Ещё", "Valid for")} <span id="gleft">${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}</span></span><button class="btn sm" onclick="copy('${GC.code}','✓')">${L3("Nusxalash", "Копировать", "Copy")}</button>`;
+  GC = null;
+  return `<b class="off">······</b><span class="sub">${GMY?.linked ? L3("Guard ulangan", "Guard привязан", "Guard is linked") : L3("Kod 10 daqiqa ishlaydi", "Код действует 10 минут", "The code lasts 10 minutes")}</span><button class="btn sm main" onclick="guardCode()">${L3("Kod olish", "Получить код", "Get a code")}</button>${GMY?.linked ? `<button class="btn sm ghost" onclick="guardUnlink()">${L3("Uzish", "Отвязать", "Unlink")}</button>` : ""}`;
+}
+function guardPaint(){ const e = $("#gcell"); if (e) e.innerHTML = guardCell(); }
+setInterval(() => { if (GC && $("#gcell")) { const l = Math.ceil((GC.till - Date.now()) / 1000), e = $("#gleft"); if (l <= 0) { guardPaint(); guardMy(); } else if (e) e.textContent = `${Math.floor(l / 60)}:${String(l % 60).padStart(2, "0")}`; } }, 1000);
+async function guardMy(){ if (!sb || !ME) return; GMY = GMY || {}; const r = await sb.rpc("guard_my"); if (!r.error) { GMY = r.data || {}; if (!GC) guardPaint(); } }
+function codesCard(){
+  if (!ME) return "";
+  if (GMY == null) guardMy();
+  const c = ME.acc?.code, on = !!ME.acc?.steam;
+  return `<div class="card mt codes" data-noico><div class="hrow"><h3>${L3("Mening kodlarim", "Мои коды", "My codes")}</h3><span class="sub">${L3("Faqat sizga ko'rinadi", "Видно только вам", "Only you can see this")}</span></div>
+    <div class="cdg"><div><h4>${L3("Server uchun", "Для сервера", "For the server")}</h4><p class="sub">${on ? L3("SteamID ulangan", "SteamID привязан", "SteamID is linked") : L3("O'yin chatiga yozing", "Напишите в чат игры", "Type it in the game chat")}</p>
+      <div class="cdv"><b>${c ? "/link " + esc(c) : "····"}</b>${c ? `<button class="btn sm" onclick="copy('/link ${esc(c)}','✓')">${L3("Nusxalash", "Копировать", "Copy")}</button>` : ""}</div></div>
+    <div><h4>${L3("Guard dasturi uchun", "Для программы Guard", "For the Guard app")}</h4><p class="sub">${L3("Dasturni ochib, kodni yozing.", "Откройте программу и введите код.", "Open the app and type the code.")} <a href="/guard">${L3("Yuklab olish", "Скачать", "Download")}</a></p>
+      <div class="cdv" id="gcell">${guardCell()}</div></div></div></div>`;
+}
+// ---- Guard sahifasi
+const GUARD = {file: "/dl/CWHUB-Guard.exe", v: "1.0", kb: "88", sha: "577060ABD3A50911139B3530F7163FA25C76D98EAC39234778487095A9F0D0E3"};
+function pageGuard(){
+  const li = a => a.map(v => `<li>${v}</li>`).join("");
+  return `<section class="gdhero"><div><h1>CWHUB Guard</h1><p class="lead">${L3("Lobby uchun anticheat dasturi. O'yin papkasini va ishlayotgan CS 1.6 ni cheat bor-yo'qligiga tekshiradi.", "Античит для лобби. Проверяет папку игры и запущенную CS 1.6 на читы.", "Anti-cheat for the lobby. Checks the game folder and the running CS 1.6 for cheats.")}</p>
+    <div class="btns mt"><a class="btn main" href="${GUARD.file}" download>${L3("Windows uchun yuklab olish", "Скачать для Windows", "Download for Windows")}</a><a class="btn" href="/me">${L3("Kod olish", "Получить код", "Get a code")}</a></div>
+    <p class="sub" style="margin-top:12px">${L3("Versiya", "Версия", "Version")} ${GUARD.v} · ${GUARD.kb} KB · Windows 10/11<br>${L3("Lobby serveriga faqat Guard bilan kiriladi.", "На сервер лобби можно зайти только с Guard.", "You can join the lobby server only with Guard.")}</p></div>
+    <img src="/dl/guard-${LANG === "ru" ? "ru" : LANG === "en" ? "en" : "uz"}.png" width="980" height="618" alt="CWHUB Guard"></section>
+  <div class="grid2 mt"><div class="card"><h3>${L3("Qanday ishlatiladi", "Как пользоваться", "How to use it")}</h3><ol class="gdl">${li([L3("Dasturni yuklab oling va oching.", "Скачайте и откройте программу.", "Download and open the app."), L3("<a href='/me'>Profilingizdan</a> 6 xonali Guard kodini olib, dasturga yozing.", "Возьмите 6-значный код Guard в <a href='/me'>профиле</a> и введите в программу.", "Get the 6-digit Guard code in <a href='/me'>your profile</a> and type it in."), L3("CS 1.6 ni dasturdagi tugma bilan oching, o'yin tugaguncha uni yopmang.", "Запустите CS 1.6 кнопкой в программе и не закрывайте её до конца игры.", "Start CS 1.6 with the button in the app and keep it open while you play.")])}</ol>
+      <p class="sub">${L3("Windows «noma'lum dastur» deb ogohlantirsa: dasturda hali raqamli imzo yo'q. Faylni faqat cwhub.uz dan oling va SHA-256 ni solishtiring:", "Если Windows предупреждает о неизвестном приложении: у программы пока нет цифровой подписи. Скачивайте только с cwhub.uz и сверьте SHA-256:", "If Windows warns about an unknown app: it is not digitally signed yet. Download only from cwhub.uz and compare the SHA-256:")}</p><code class="gsha">${GUARD.sha}</code></div>
+    <div class="card"><h3>${L3("Nimani tekshiradi", "Что проверяет", "What it checks")}</h3><ul class="gdl">${li([L3("O'yin papkasidagi va o'yinga ulangan DLL'lar", "DLL в папке игры и загруженные в игру", "DLLs in the game folder and loaded into the game"), L3("Injector orqali kiritilgan yoki xotiraga yashirilgan kod", "Код, внедрённый инжектором или спрятанный в памяти", "Injected code or code hidden in memory"), L3("Cheat dasturi ishlab turgan-turmagani", "Запущенные чит-программы", "Running cheat programs"), L3("Alias: lobby serverida o'chadi, configingiz o'zgarmaydi", "Alias: на сервере лобби отключаются, конфиг не меняется", "Aliases: turned off on the lobby server, your config is not changed"), L3("Windows test rejimi", "Тестовый режим Windows", "Windows test mode")])}</ul>
+      <p class="sub">${L3("Akkaunt ulangach, saytga topilgan va notanish fayl nomlari, alias nomlari, tekshiruv holati va kompyuteringiz belgisi (Windows ID sining izi, bloklash uchun) yuboriladi. Serverda chatda «nikingiz easy» deb yozilsa, faqat CS oynasidan bitta skrinshot olinib, CWHUB Telegram guruhiga yuboriladi. CS oldinda bo'lmasa rasm olinmaydi. Shaxsiy fayllar, parollar va brauzer o'qilmaydi.", "После привязки на сайт отправляются имена найденных и неизвестных файлов, имена alias, статус проверки и метка компьютера (хеш Windows ID, для блокировки). Если на сервере в чате напишут «ваш ник easy», делается один скриншот только окна CS и отправляется в Telegram-группу CWHUB. Если CS не на переднем плане, снимок не делается. Личные файлы, пароли и браузер не читаются.", "Once linked, the app sends the names of found and unknown files, alias names, the check status and a computer mark (a hash of the Windows ID, used for bans) to the site. If someone writes “your nick easy” in the server chat, it takes one screenshot of the CS window only and sends it to the CWHUB Telegram group. If CS is not in front, nothing is captured. It never reads personal files, passwords or your browser.")}</p></div></div>`;
+}
 function pageMe(){
   if (!sb || !ME) return authPage();
   const acc = ME.acc || {}, steam = acc.steam, p = steam ? IDX.byId[steam] : null;
@@ -2896,7 +2959,7 @@ function pageMe(){
         <form class="btns mt" onsubmit="saveProfile(event)" style="align-items:flex-end"><div class="field" style="flex:1;min-width:180px"><label>${mt("nickL")}<input id="mynick" maxlength="31" value="${esc(myNick())}"></label></div><button class="btn main" type="submit">${mt("save")}</button></form></div>
       <div class="btns" style="flex-direction:column">${p ? `<a class="btn" href="/p/${slug(steam)}">📊 ${mt("stats")}</a>` : ""}<button class="btn ghost" onclick="logout()">${t("logout")}</button></div></div></div>`;
   const link = steam ? "" : `<div class="card mt"><h3>🔗 ${mt("linkT")}</h3><p class="sub" style="margin-top:-4px">${t("linkLead")}</p>
-    <div style="text-align:center"><div class="sub">${t("yourCode")}</div><div class="code">${esc(acc.code || "····")}</div></div>
+    <div style="text-align:center"></div>
     <div class="linksteps">${t("linkSteps")(acc.code || "KOD").map((s2, i) => `<div class="ls"><i>${i + 1}</i><div>${s2}</div></div>`).join("")}</div>
     ${ADDRESS ? `<div class="btns mt"><a class="btn main" href="steam://connect/${ADDRESS}">${I.play} ${t("connect")}</a></div>` : ""}
     <p class="dim" style="font-size:12px;margin-top:12px">${t("pending")}</p></div>`;
@@ -2906,7 +2969,7 @@ function pageMe(){
     <div><b>${mt("gT")}</b><div class="sub" style="font-size:13px">${gOk ? mt("gL") : mt("gLock")(G_MIN, gp)}</div></div>
     ${gOk ? `<button class="btn ${gOn ? "ghost" : "main"} sw" onclick="setBadge(${!gOn})">${gOn ? mt("gOff") : mt("gOn")}</button>` : ""}</div></div>`;
   if (MYORD == null) loadMyOrders().then(() => { if ((curRoute() || "") === "#/me") render(false); });
-  return `${head}${link}${emailCard()}${premCard()}${badge}<div class="mt">${friendsCard()}</div>`;
+  return `${head}${codesCard()}${link}${emailCard()}${premCard()}${badge}<div class="mt">${friendsCard()}</div>`;
 }
 // email o'zgartirish — faqat bir marta (server ham tekshiradi)
 function emailCard(){
@@ -3403,7 +3466,71 @@ function adHTML(place){
   const inner = `<div class="adimg"><img src="${esc(a.img)}" alt="${esc(a.title || host)}" loading="lazy"></div><div class="adbar"><span class="adtag">${ru ? "Реклама" : LANG === "en" ? "Ad" : "Reklama"}</span><span class="adt">${esc(a.title || host)}</span>${link ? `<span class="adgo">${ru ? "Подробнее" : LANG === "en" ? "Learn more" : "Batafsil"} ↗</span>` : ""}</div>`;
   return link ? `<a class="adbox ad-${place}" href="${esc(a.url)}" target="_blank" rel="noopener sponsored nofollow">${inner}</a>` : `<div class="adbox ad-${place}">${inner}</div>`;
 }
+// ---- Lobby: xonalar serverlarning o'zidan keladi (cw_feed: server/lobbyN), ro'yxatga qo'lda qo'shish shart emas
+const roomSet = rows => (rows || []).filter(r => /^lobby\d{1,2}$/.test(r.k) && SRV_RE.test(r.row?.address || "") && Date.now() / 1000 - (r.row.updated || 0) < 600)
+  .map(r => ({n: +r.k.slice(5), ...feedServer(r.row)})).sort((p, q) => p.n - q.n);
+const rooms = () => D?.rooms || [];
+const roomBusy = r => ["knife", "knife_vote", "lo3", "live", "halftime"].includes(r.live?.state);
+async function loadRooms(){
+  if (!sb || !D) return;
+  try { const r = await sb.from("cw_feed").select("k,row").eq("kind", "server").like("k", "lobby%"); if (r.error) return;
+    const had = rooms().length; D.rooms = roomSet(r.data);
+    if (curRoute() === "#/lobby") { if (!had !== !rooms().length) render(false); else { const e = $("#rooms"); if (e) e.innerHTML = roomsHTML(); } } } catch (e) {}
+}
+setInterval(() => { if (!document.hidden && curRoute() === "#/lobby") loadRooms(); }, 10000);
+function roomsHTML(){
+  return rooms().map(r => { const busy = roomBusy(r), L = r.live || {}, n = r.count || 0, full = n >= 10, img = safeUrl(mapImg(r.map || "")), a = esc(r.address);
+    const st = !r.online ? ["off", L3("Oflayn", "Офлайн", "Offline")] : busy ? ["live", L3("Match ketmoqda", "Идёт матч", "Match in progress")] : full ? ["full", L3("To'lgan", "Заполнена", "Full")] : ["free", n ? L3("Yig'ilmoqda", "Набор игроков", "Gathering") : L3("Bo'sh", "Свободна", "Empty")];
+    const sc = ["lo3", "live", "halftime"].includes(L.state);
+    return `<article class="room ${st[0]}">${img ? `<div class="roombg" style="background-image:url('${img}')"></div>` : ""}<div class="roomh"><b>${L3("Xona", "Комната", "Room")} ${r.n}</b><span class="roomst"><i></i>${st[1]}</span></div>
+      <div class="roomm"><span>${r.online ? esc(r.map || "") : "—"}</span>${sc ? `<strong>${+L.sa || 0} : ${+L.sb || 0}</strong>` : `<strong>${r.online ? n : 0}<small>/10</small></strong>`}</div>
+      <div class="roomb">${Array.from({length: 10}, (_, i) => `<i class="${r.online && i < n ? "on" : ""}"></i>`).join("")}</div>
+      ${st[0] === "free" ? `<div class="rooma"><a class="btn main" href="steam://connect/${a}">${t("connect")}</a><button type="button" class="btn ghost" title="connect ${a}" onclick="copy('connect ${a}')">${I.copy}</button></div>` : `<div class="rooma"><span class="roomx">${!r.online ? L3("Server o'chiq", "Сервер выключен", "Server is down") : busy ? L3("Match tugagach ochiladi", "Откроется после матча", "Opens after the match") : L3("Boshqa xonani tanlang", "Выберите другую комнату", "Choose another room")}</span></div>`}</article>`; }).join("");
+}
+// ---- "Tayyorman" navbati (lobby_ready / lobby_state)
+let LQ = {in: false, list: [], match: null, err: "", busy: false};
+const lqErr = e => ({auth: L3(`Avval <a href="/me">akkauntga kiring</a>.`, `Сначала <a href="/me">войдите в аккаунт</a>.`, `<a href="/me">Log in</a> first.`),
+  steam: L3(`Akkauntingizni o'yinga ulang: <a href="/me">profil</a> → /link kodi.`, `Привяжите аккаунт к игре: <a href="/me">профиль</a> → код /link.`, `Link your account to the game: <a href="/me">profile</a> → /link code.`),
+  guard: L3(`Kompyuterda <a href="/guard">CWHUB Guard</a> ni yoqing va akkauntga ulang.`, `Запустите <a href="/guard">CWHUB Guard</a> на компьютере и привяжите аккаунт.`, `Start <a href="/guard">CWHUB Guard</a> on your PC and link your account.`),
+  cheat: L3("Guard cheat topdi. Uni o'chirib, qayta tekshiring.", "Guard нашёл чит. Удалите его и проверьте снова.", "Guard found a cheat. Remove it and check again."), ban: L3("Bu kompyuter lobbydan bloklangan.", "Этот компьютер заблокирован в лобби.", "This PC is blocked from the lobby.")}[e] || L3("Ulanib bo'lmadi, qayta urinib ko'ring.", "Не удалось подключиться, попробуйте снова.", "Could not connect, try again."));
+function lqTake(r){
+  const had = LQ.match?.id;
+  if (r.error || !r.data?.ok) { LQ.err = r.data?.err || "net"; }
+  else { LQ.in = r.data.in; LQ.list = r.data.list || []; LQ.match = r.data.match; LQ.err = ""; }
+  if (LQ.match && LQ.match.id !== had) { toast(L3("O'yin topildi! Xona ", "Игра найдена! Комната ", "Match found! Room ") + LQ.match.room); if (curRoute() !== "#/lobby") go("/lobby"); }
+  const e = $("#lq"); if (e) e.innerHTML = lqHTML();
+}
+async function lqSet(on){
+  if (!sb || !ME) { LQ.err = "auth"; const e = $("#lq"); if (e) e.innerHTML = lqHTML(); return; }
+  if (LQ.busy) return; LQ.busy = true;
+  try { lqTake(await sb.rpc("lobby_ready", {p_on: on})); } catch (e) { lqTake({error: e}); }
+  LQ.busy = false;
+}
+async function lqPoll(){ if (!sb || LQ.busy) return; try { const r = await sb.rpc("lobby_state"); if (!r.error) { const er = LQ.err; lqTake(r); if (er && !LQ.in && !LQ.match) { LQ.err = er; const e = $("#lq"); if (e) e.innerHTML = lqHTML(); } } } catch (e) {} }
+// navbatda turganda boshqa sahifada yoki orqa fonda ham davom etadi
+let lqN = 0; setInterval(() => { lqN++; if (LQ.in || (curRoute() === "#/lobby" && !document.hidden && lqN % 2 === 0)) lqPoll(); }, 5000);
+function lqHTML(){
+  const m = LQ.match, n = Math.min(10, LQ.list.length);
+  if (m) { const a = esc(m.address), tm = k => (m.players || []).filter(p => p.t === k).map(p => `<li>${esc(p.n || "—")}<span>${+p.p || 0}</span></li>`).join("");
+    return `<div class="lqf"><div class="lqt"><h2>${L3("O'yin topildi", "Игра найдена", "Match found")}: ${L3("xona", "комната", "room")} ${+m.room}</h2><p>${L3("5 daqiqa ichida kiring. Jamoangiz:", "Зайдите в течение 5 минут. Ваша команда:", "Join within 5 minutes. Your team:")} <b>${m.team === 1 ? "TT" : "CT"}</b></p></div>
+      <div class="lqb"><a class="btn main" href="steam://connect/${a}">${t("connect")}</a><button type="button" class="btn ghost" title="connect ${a}" onclick="copy('connect ${a}')">${I.copy}</button></div></div>
+      <div class="lqteams"><div><b>TT</b><ul>${tm(1)}</ul></div><div><b>CT</b><ul>${tm(2)}</ul></div></div>`; }
+  return `<div class="lqf"><div class="lqt"><h2>${LQ.in ? L3("O'yinchilar kutilmoqda", "Ждём игроков", "Waiting for players") : L3("O'yinga tayyormisiz?", "Готовы играть?", "Ready to play?")}</h2><p>${LQ.err ? `<span class="lqe">${lqErr(LQ.err)}</span>` : LQ.in ? L3("Sahifani yopmang. 10 kishi yig'ilsa, xona o'zi tanlanadi.", "Не закрывайте сайт. Когда наберётся 10 игроков, комната выберется сама.", "Keep the site open. Once 10 players are in, a room is picked for you.") : L3("Tugmani bosing. 10 kishi yig'ilishi bilan xona va jamoangiz chiqadi.", "Нажмите кнопку. Как только наберётся 10 игроков, появятся комната и команда.", "Press the button. Once 10 players are in, you get a room and a team.")}</p></div>
+    <div class="lqb"><strong>${n}<small>/10</small></strong><button type="button" class="btn ${LQ.in ? "ghost" : "main"}" onclick="lqSet(${!LQ.in})">${LQ.in ? L3("Bekor qilish", "Отменить", "Cancel") : L3("Tayyorman", "Готов", "I'm ready")}</button></div></div>
+    <div class="roomb">${Array.from({length: 10}, (_, i) => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</div>${n ? `<p class="lqn">${LQ.list.slice(0, 20).map(p => esc(p.n || "—")).join(", ")}</p>` : ""}`;
+}
 function pageLobby(){
+  if (!rooms().length) return pageLobbySoon();
+  const on = rooms().filter(r => r.online), free = on.filter(r => !roomBusy(r) && (r.count || 0) < 10).length, pl = on.reduce((s, r) => s + (r.count || 0), 0);
+  const steps = [[L3("Guard'ni yoqing", "Включите Guard", "Turn on Guard"), L3(`Lobbyga faqat <a href="/guard">CWHUB Guard</a> bilan kiriladi.`, `В лобби пускает только с <a href="/guard">CWHUB Guard</a>.`, `The lobby only lets you in with <a href="/guard">CWHUB Guard</a>.`)],
+    [L3("Tayyorman ni bosing", "Нажмите «Готов»", "Press I'm ready"), L3("10 kishi yig'ilsa, xona va PTS bo'yicha teng jamoalar chiqadi. Ulanishni bosing.", "Когда наберётся 10 игроков, появятся комната и равные по PTS команды. Нажмите «Подключиться».", "Once 10 players are in, you get a room and teams balanced by PTS. Press Connect.")],
+    [L3("O'yin o'zi boshlanadi", "Игра начнётся сама", "The game starts itself"), L3("Serverda 10 kishi bo'lishi bilan 10 soniyadan keyin pichoq raundi, undan keyin match boshlanadi.", "Как только соберутся 10 игроков, через 10 секунд начнётся ножевой раунд, а затем матч.", "Once 10 players have joined, the knife round starts in 10 seconds, followed by the match.")]];
+  return `<div class="lobh"><div><h1>Lobby</h1><p class="sub">${L3("5x5, MR15. PTS hamma xonada bitta.", "5x5, MR15. PTS общий для всех комнат.", "5v5, MR15. PTS is shared across all rooms.")}</p></div><div class="lobk"><span><b>${free}</b>${L3("ochiq xona", "открыто", "open rooms")}</span><span><b>${pl}</b>${L3("o'yinchi", "игроков", "players")}</span></div></div>
+    <section class="lq" id="lq">${lqHTML()}</section>
+    <div class="rooms" id="rooms">${roomsHTML()}</div>
+    <ol class="lobs">${steps.map(v => `<li><b>${v[0]}</b><span>${v[1]}</span></li>`).join("")}</ol>`;
+}
+function pageLobbySoon(){
   const ru = LANG === "ru";
   const steps = LANG === "en" ? [["👥", "10 people gather", "Players join the lobby on the site"], ["⚖️", "PTS balance", "Teams are split automatically by strength"], ["🔑", "Server password", "Everyone gets a password and connects"], ["🏆", "Match and PTS", "Results and stats — right on the site"]]
     : ru ? [["👥", "Соберитесь 10 человек", "Игроки заходят в лобби на сайте"], ["⚖️", "Баланс по PTS", "Команды делятся автоматически по силе"], ["🔑", "Пароль сервера", "Каждый получает пароль и подключается"], ["🏆", "Матч и PTS", "Результат и статистика — сразу на сайте"]]
@@ -3645,11 +3772,13 @@ function srvStat(addr){
   return {st: "na"};
 }
 function srvHTML(){
-  const l = srvList(); if (!l.length) return "";
+  const l = srvList(), R = rooms().filter(r => r.online);
+  const lob = R.length ? `<a class="lobbar" href="/lobby"><b>Lobby</b><span>${R.filter(r => !roomBusy(r) && (r.count || 0) < 10).length}/${R.length} ${L3("xona ochiq", "комнат открыто", "rooms open")} · ${R.reduce((s, r) => s + (r.count || 0), 0)} ${L3("o'yinchi", "игроков", "players")}</span><i>${L3("Xonani tanlash", "Выбрать комнату", "Choose a room")}</i></a>` : "";
+  if (!l.length) return lob;
   const M = srvMain(), st = l.map(v => srvStat(v.addr)), tot = st.reduce((a, q) => a + (q.p || 0), 0), onl = st.filter(q => q.st === "on").length;
   return `<section class="srvs"><div class="srvh"><h3>${L3("Serverlar", "Серверы", "Servers")}</h3>
     <span class="srvsum">${onl ? `<i></i>${onl}/${l.length} ${L3("onlayn", "онлайн", "online")} · ${tot} ${L3("o'yinchi", "игроков", "players")}` : `${l.length} ${L3("ta server", "серв.", "servers")}`}</span></div>
-    <div class="srvl">${l.map((v, i) => srvCard(v, st[i], v === M)).join("")}</div></section>`;
+    <div class="srvl">${l.map((v, i) => srvCard(v, st[i], v === M)).join("")}</div>${lob}</section>`;
 }
 const srvState = q => ({on: L3("Onlayn", "Онлайн", "Online"), off: L3("Oflayn", "Офлайн", "Offline"), na: L3("Holat noma'lum", "Нет данных", "No data")}[q.st]);
 const srvOpen = new Set();   // niklari ochilgan kartalar (qayta chizilganda ham ochiq qoladi)
@@ -3746,7 +3875,7 @@ const X = {
     myT: "Murojaatlarim", noT: "Hali murojaat yo'q", needLogin: "Yordam uchun avval akkauntga kiring.", reply: "Javob yozing…", close: "Yopish", closed: "Yopilgan",
     stt: {open: "ochiq", answered: "javob berildi", closed: "yopilgan"}, admin: "Admin", you: "Siz", pick: "Chapdan murojaatni tanlang",
     aT: "Admin panel", aL: "Chegirma, huquq berish, ban, sovrinlar, support va e'lon.", noAccess: "Bu sahifa faqat sayt adminlari uchun.",
-    tabs: ["Panel", "Tariflar va to'lov", "Huquq berish", "Ban", "Sovrinlar", "Support", "E'lon", "Banlar ro'yxati", "Sayt adminlari", "Premium buyurtmalar", "Statistika", "Reklama", "Foydalanuvchilar", "Shikoyatlar", "Serverlar"],
+    tabs: ["Panel", "Tariflar va to'lov", "Huquq berish", "Ban", "Sovrinlar", "Support", "E'lon", "Banlar ro'yxati", "Sayt adminlari", "Premium buyurtmalar", "Statistika", "Reklama", "Foydalanuvchilar", "Shikoyatlar", "Serverlar", "Guard"],
     loadBans: "Banlarni yuklash", rebans: "Qayta ban", noBansA: "Faol ban yo'q", accs: "Saytdagi akkauntlar", pend: "Kutilayotgan buyruqlar",
     disc: "Chegirma (%)", until: "Tugash sanasi", label: "Yozuv (masalan: Sezon ochilishi!)", save: "Saqlash", saved: "Saqlandi", off: "Chegirmani o'chirish",
     steam: "SteamID", level: "Daraja", days: "Kun (0 = abadiy)", nick: "Nik", grant: "Huquq berish", remove: "Huquqni olish", list: "Adminlar ro'yxati",
@@ -3760,7 +3889,7 @@ const X = {
     myT: "Мои обращения", noT: "Обращений пока нет", needLogin: "Чтобы написать в поддержку, войдите в аккаунт.", reply: "Напишите ответ…", close: "Закрыть", closed: "Закрыто",
     stt: {open: "открыто", answered: "есть ответ", closed: "закрыто"}, admin: "Админ", you: "Вы", pick: "Выберите обращение слева",
     aT: "Админ-панель", aL: "Скидки, выдача прав, баны, призы, поддержка и объявления.", noAccess: "Страница только для админов сайта.",
-    tabs: ["Панель", "Тарифы и оплата", "Выдача прав", "Бан", "Призы", "Поддержка", "Объявление", "Список банов", "Админы сайта", "Premium заказы", "Статистика", "Реклама", "Пользователи", "Жалобы", "Серверы"],
+    tabs: ["Панель", "Тарифы и оплата", "Выдача прав", "Бан", "Призы", "Поддержка", "Объявление", "Список банов", "Админы сайта", "Premium заказы", "Статистика", "Реклама", "Пользователи", "Жалобы", "Серверы", "Guard"],
     loadBans: "Загрузить баны", rebans: "Перебанить", noBansA: "Активных банов нет", accs: "Аккаунтов на сайте", pend: "Ожидают выполнения",
     disc: "Скидка (%)", until: "Действует до", label: "Подпись (например: Открытие сезона!)", save: "Сохранить", saved: "Сохранено", off: "Выключить скидку",
     steam: "SteamID", level: "Уровень", days: "Дней (0 = навсегда)", nick: "Ник", grant: "Выдать права", remove: "Снять права", list: "Список админов",
@@ -3773,7 +3902,7 @@ const X = {
     myT: "My requests", noT: "No requests yet", needLogin: "Sign in to write to support.", reply: "Write a reply…", close: "Close", closed: "Closed",
     stt: {open: "open", answered: "answered", closed: "closed"}, admin: "Admin", you: "You", pick: "Choose a request on the left",
     aT: "Admin panel", aL: "Discounts, privileges, bans, prizes, support and announcements.", noAccess: "This page is for site admins only.",
-    tabs: ["Dashboard", "Plans and payment", "Grant rights", "Ban", "Prizes", "Support", "Announcement", "Ban list", "Site admins", "Premium orders", "Statistics", "Ads", "Users", "Reports", "Servers"],
+    tabs: ["Dashboard", "Plans and payment", "Grant rights", "Ban", "Prizes", "Support", "Announcement", "Ban list", "Site admins", "Premium orders", "Statistics", "Ads", "Users", "Reports", "Servers", "Guard"],
     loadBans: "Load bans", rebans: "Re-ban", noBansA: "No active bans", accs: "Accounts on the site", pend: "Pending",
     disc: "Discount (%)", until: "Valid until", label: "Label (e.g. Season opening!)", save: "Save", saved: "Saved", off: "Turn off discount",
     steam: "SteamID", level: "Level", days: "Days (0 = forever)", nick: "Nick", grant: "Grant rights", remove: "Remove rights", list: "Admin list",
@@ -4258,12 +4387,46 @@ function reportBan(id){
   aTab = 3; render(false); bindAdmin();
   setTimeout(() => { const s2 = $("#bs"), rr = $("#br"); if (s2) s2.value = r.target_steam; if (rr) rr.value = (REP_R.ru[r.reason] || "").split(" (")[0]; s2?.scrollIntoView({block: "center"}); }, 80);
 }
+// ---- Admin: Guard — kim yoqqan, nima topildi, kompyuter bani, cheat DLL ro'yxati
+const GA = {list: null, bad: [], q: "", err: ""};
+async function loadGuard(){
+  const r = await sb.rpc("admin_guard_list");
+  if (r.error || !r.data?.ok) { GA.err = r.error?.code === "PGRST202" ? L3("Bazada Guard hali yoqilmagan (supabase_v23.sql).", "Guard ещё не включён в базе (supabase_v23.sql).", "Guard is not enabled in the database yet (supabase_v23.sql).") : r.error?.message || r.data?.err; GA.list = []; }
+  else { GA.list = r.data.list; GA.bad = r.data.bad; GA.err = ""; }
+  const e = $("#galist"); if (e) e.innerHTML = guardListHTML();
+}
+async function guardBan(i, on){
+  const g = GA.list[i]; if (on && !confirm(L3(`${g.nick || g.steam}: kompyuterini lobbydan bloklaysizmi?`, `Заблокировать компьютер ${g.nick || g.steam} в лобби?`, `Block ${g.nick || g.steam}'s PC from the lobby?`))) return;
+  const r = await sb.rpc("admin_guard_ban", {p_user: g.uid, p_on: on, p_reason: ""}); if (r.error || !r.data?.ok) return toast("✕ " + (r.error?.message || r.data?.err)); toast("✓"); loadGuard();
+}
+async function guardMark(h, n, on){
+  if (on && !confirm(L3(`${n} cheat deb belgilansinmi? Bu fayli bor hech kim lobbyga kira olmaydi.`, `Отметить ${n} как чит? С этим файлом никто не войдёт в лобби.`, `Mark ${n} as a cheat? Nobody with this file will be able to join the lobby.`))) return;
+  const r = await sb.rpc("admin_guard_mark", {p_hash: h, p_name: n, p_on: on}); if (r.error || !r.data?.ok) return toast("✕ " + (r.error?.message || r.data?.err)); toast("✓"); loadGuard();
+}
+function guardListHTML(){
+  if (GA.list == null) return `<div class="empty">…</div>`;
+  if (GA.err) return `<div class="empty">${esc(GA.err)}</div>`;
+  const q = GA.q.toLowerCase(), now = Date.now(), nm = f => esc(String(f?.f || "").slice(0, 60)), arr = v => Array.isArray(v) ? v : [];
+  const rows = GA.list.map((g, i) => ({g, i})).filter(v => !q || ((v.g.nick || "") + " " + (v.g.steam || "")).toLowerCase().includes(q));
+  return (rows.map(({g, i}) => { const r = g.report || {}, fs = arr(r.finds), un = arr(r.unknown).filter(u => u && u.f), al = arr(r.alias), on = g.last_seen && now - Date.parse(g.last_seen) < 45000;
+    const st = g.ban ? ["closed", L3("bloklangan", "заблокирован", "blocked")] : fs.length ? ["closed", L3("cheat topildi", "найден чит", "cheat found")] : on ? ["answered", r.game ? L3("o'yinda", "в игре", "in game") : L3("Guard yoqilgan", "Guard включён", "Guard is on")] : ["open", L3("yoqilmagan", "выключен", "off")];
+    return `<div class="gar"><div class="gah"><b>${esc(g.nick || "—")}</b><span class="sub">${esc(g.steam || L3("SteamID ulanmagan", "SteamID не привязан", "SteamID not linked"))}</span><span class="st ${st[0]}">${st[1]}</span>${g.last_seen ? `<span class="sub">${ago(Date.parse(g.last_seen) / 1000)}</span>` : ""}<button type="button" class="btn sm ${g.ban ? "ghost" : "danger"}" onclick="guardBan(${i},${!g.ban})">${g.ban ? L3("Blokdan ochish", "Разблокировать", "Unblock") : L3("Kompyuterni bloklash", "Заблокировать ПК", "Block PC")}</button></div>
+      ${fs.length ? `<p class="gaf">${fs.map(f => `<b>${nm(f)}</b>${f.d ? ` <span class="sub">${esc(String(f.d).slice(0, 80))}</span>` : ""}`).join("<br>")}</p>` : ""}
+      ${un.length ? `<div class="gau"><span class="sub">${L3("Notanish:", "Неизвестные:", "Unknown:")}</span>${un.map(u => /^[0-9a-f]{32}$/.test(u.h || "") ? `<button type="button" class="btn sm" data-h="${u.h}" data-n="${nm(u)}" onclick="guardMark(this.dataset.h,this.dataset.n,true)" title="${L3("Cheat deb belgilash", "Отметить как чит", "Mark as a cheat")}">${nm(u)}</button>` : `<span>${nm(u)}</span>`).join("")}</div>` : ""}
+      ${al.length ? `<p class="sub">Alias: ${esc(al.slice(0, 20).join(", "))}</p>` : ""}
+      ${!fs.length && arr(g.log).length ? `<p class="sub">${L3("Oldin topilgan:", "Ранее найдено:", "Found before:")} ${arr(g.log).map(l => arr(l.finds).map(nm).join(", ") + " (" + new Date(l.at).toLocaleDateString() + ")").join("; ")}</p>` : ""}</div>`; }).join("") || `<div class="empty">${L3("Hali hech kim Guard ulamagan", "Guard пока никто не привязал", "Nobody has linked Guard yet")}</div>`)
+    + (GA.bad.length ? `<h4 class="mt2">${L3("Cheat ro'yxati", "Список читов", "Cheat list")}</h4><div class="gau">${GA.bad.map(b => `<button type="button" class="btn sm ghost" data-h="${esc(b.hash)}" data-n="${esc(b.name)}" onclick="guardMark(this.dataset.h,this.dataset.n,false)" title="${L3("Ro'yxatdan olish", "Убрать из списка", "Remove from the list")}">${esc(b.name)} ✕</button>`).join("")}</div>` : "");
+}
+function guardAdminHTML(){
+  return `<div class="btns" style="margin-bottom:14px"><div class="field" style="flex:1;min-width:180px;margin:0"><input placeholder="${L3("Nik yoki SteamID", "Ник или SteamID", "Nick or SteamID")}" value="${esc(GA.q)}" oninput="GA.q=this.value;$('#galist').innerHTML=guardListHTML()"></div><button type="button" class="btn" onclick="loadGuard()">${L3("Yangilash", "Обновить", "Refresh")}</button></div>
+    <p class="sub">${L3("Notanish DLL ishlayveradi. Cheat ekaniga ishonsangiz, ustiga bosing: u hamma uchun bloklanadi.", "Неизвестные DLL работают. Если уверены, что это чит, нажмите на него: он будет заблокирован для всех.", "Unknown DLLs are allowed. If you are sure one is a cheat, click it: it will be blocked for everyone.")}</p><div id="galist" data-noico>${guardListHTML()}</div>`;
+}
 function pageAdmin(){
   if (!sb || !ME) return `<div class="card auth"><div class="big">🛡</div><h2 class="title">${x("aT")}</h2><p class="lead" style="margin:0 auto 16px">${x("needLogin")}</p><a class="btn main" href="/me">${t("login")}</a></div>`;
   if (!ME.admin) return `<div class="card empty">${x("noAccess")}</div>`;
   const ru = LANG === "ru", names = x("tabs"), openT = TK.list.filter(t2 => t2.status === "open").length;
-  const ICO = ["📊", "🛒", "🛡", "⛔", "🏆", "💬", "📢", "📋", "👤", "👑", "📈", "🪧", "👥", "🚩", "🖥"];
-  const GROUPS = [[ru ? "Обзор" : LANG === "en" ? "Overview" : "Umumiy", [0, 10]], [ru ? "Сервер" : LANG === "en" ? "Server" : "Server", [14, 13, 2, 3, 7, 6]], [ru ? "Сайт" : LANG === "en" ? "Website" : "Sayt", [12, 1, 9, 11, 4, 8]], [ru ? "Поддержка" : LANG === "en" ? "Support" : "Yordam", [5]]];
+  const ICO = ["📊", "🛒", "🛡", "⛔", "🏆", "💬", "📢", "📋", "👤", "👑", "📈", "🪧", "👥", "🚩", "🖥", "🛡"];
+  const GROUPS = [[ru ? "Обзор" : LANG === "en" ? "Overview" : "Umumiy", [0, 10]], [ru ? "Сервер" : LANG === "en" ? "Server" : "Server", [14, 15, 13, 2, 3, 7, 6]], [ru ? "Сайт" : LANG === "en" ? "Website" : "Sayt", [12, 1, 9, 11, 4, 8]], [ru ? "Поддержка" : LANG === "en" ? "Support" : "Yordam", [5]]];
   const side = `<aside class="aside">${GROUPS.map(([g, ids]) => `<div class="ag">${g}</div>${ids.map(i => `<button type="button" class="${i === aTab ? "on" : ""}" onclick="aTab=${i};render(false);bindAdmin()"><i>${ICO[i]}</i><span>${names[i]}</span>${i === 5 && openT ? `<em>${openT}</em>` : ""}${i === 13 && RPT.open ? `<em>${RPT.open}</em>` : ""}</button>`).join("")}`).join("")}</aside>`;
   const d = SET.discount || {}, pr = (SET.prizes && SET.prizes.length ? SET.prizes : PRIZES_DEFAULT[LANG]);
   const steamIn = id => `<div class="field"><label>${x("steam")}<input id="${id}" placeholder="STEAM_0:1:123456789" required title="STEAM_0:1:123 · STEAM_1:… · [U:1:…] · 7656119…"></label></div>`;
@@ -4311,7 +4474,8 @@ function pageAdmin(){
     () => adsAdminHTML(),
     () => usersAdminHTML(),
     () => reportsAdminHTML(),
-    () => srvAdmin()
+    () => srvAdmin(),
+    () => guardAdminHTML()
   ][aTab]();
   return `<div class="ahead"><div><div class="eyebrow" style="color:var(--gold)">CWHUB · ADMIN</div><h2 class="title" style="margin:6px 0 2px">🛡 ${x("aT")}</h2><p class="sub" style="margin:0">${x("aL")}</p></div>
       <div class="ahk"><span><b>${D?.server?.count || 0}</b>${ru ? "онлайн" : LANG === "en" ? "online" : "onlayn"}</span><span><b>${openT}</b>${ru ? "обращений" : LANG === "en" ? "tickets" : "murojaat"}</span><span><b>${ALOG.filter(a => a.status === "pending").length}</b>${ru ? "в очереди" : LANG === "en" ? "in queue" : "navbatda"}</span></div></div>
@@ -4467,6 +4631,7 @@ async function bindAdmin(){
   if (aTab === 10) loadStats();
   if (aTab === 12) loadUsers();
   if (aTab === 14) loadExt();
+  if (aTab === 15) loadGuard();
   loadReports();
 }
 async function bindSupport(){ if (!sb || !ME) return; await myChat(); render(false); scrollThread(); }
@@ -4560,20 +4725,20 @@ function renderNav(){
   const isOn = i => h === ROUTES[i] || (i === 1 && /^#\/((p|vs)\/|(ranks|unvonlar)$)/.test(h)) || (i === 2 && h.startsWith("#/m/"));
   // asosiylari ko'rinib turadi, qolgani — "Ko'proq" menyusida (sarlavha bir qatorga sig'sin)
   const link = (href, label, on) => `<a href="${href}" class="${on ? "on" : ""}">${label}</a>`;
-  const extra = [link("/adminlar", `🛡 ${LANG === "ru" ? "Админы" : LANG === "en" ? "Staff" : "Adminlar"}`, h === "#/adminlar"), link("/rules", t("nav")[4], isOn(4)), link("/bans", t("nav")[5], isOn(5)),
+  const extra = [link("/guard", "🛡 Guard", h === "#/guard"), link("/adminlar", `🛡 ${LANG === "ru" ? "Админы" : LANG === "en" ? "Staff" : "Adminlar"}`, h === "#/adminlar"), link("/rules", t("nav")[4], isOn(4)), link("/bans", t("nav")[5], isOn(5)),
     link("/support", LANG === "ru" ? "Поддержка" : LANG === "en" ? "Support" : "Yordam", h === "#/support"), link("/privacy", LANG === "ru" ? "Конфиденциальность" : LANG === "en" ? "Privacy" : "Maxfiylik", h === "#/privacy")]
     .concat(ME?.admin ? [link("/admin", "🛡 Admin", h === "#/admin")] : []);
   const extraOn = isOn(4) || isOn(5) || h === "#/support" || h === "#/admin";
   $("#nav").innerHTML = [0, 1, 2].map(i => link(ROUTES[i].slice(1), t("nav")[i], isOn(i))).join("")
     + link("/chat", "💬 Chat", h === "#/chat")
-    + link("/lobby", `🎮 Lobby<span class="nsoon" title="${LANG === "ru" ? "скоро" : LANG === "en" ? "soon" : "tez orada"}">${LANG === "ru" ? "скоро" : LANG === "en" ? "soon" : "soon"}</span>`, h === "#/lobby")
+    + link("/lobby", `🎮 Lobby${rooms().length ? "" : `<span class="nsoon" title="${LANG === "ru" ? "скоро" : LANG === "en" ? "soon" : "tez orada"}">${LANG === "ru" ? "скоро" : LANG === "en" ? "soon" : "soon"}</span>`}`, h === "#/lobby")
     + `<div class="more" onmouseleave="this.classList.remove('open')"><button type="button" class="${extraOn ? "on" : ""}" onclick="this.parentNode.classList.toggle('open')">${LANG === "ru" ? "Ещё" : LANG === "en" ? "More" : "Ko'proq"}<i>▾</i></button><div class="menu">${extra.join("")}</div></div>`
     + `<a href="/premium" class="prem ${h === "#/premium" ? "on" : ""}">👑 <span class="pl">${pt("nav")}</span></a>`;
   const crown = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 7 4.5 4L12 4l4.5 7L21 7l-2 12H5Z"/></svg>';
   const dots = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
   const bn = [["#/", I.home, t("nav")[0]], ["#/top", I.list, t("nav")[1]], ["#/matches", I.sword, t("nav")[2]], ["#/premium", crown, pt("nav")], [ME ? "#/me" : "#/login", I.user, ME ? t("myProfile").split(" ")[0] : t("login")]];
   // sig'magan bo'limlar — "Menyu" oynasida
-  const sh = [["/chat", "💬", "Chat"], ["/lobby", "🎮", "Lobby"], ["/adminlar", "🛡", L3("Adminlar", "Админы", "Staff")], ["/rules", "📋", t("nav")[4]], ["/bans", "⛔", t("nav")[5]], ["/support", "🛟", L3("Yordam", "Поддержка", "Support")], ["/privacy", "🔒", L3("Maxfiylik", "Приватность", "Privacy")]]
+  const sh = [["/chat", "💬", "Chat"], ["/lobby", "🎮", "Lobby"], ["/guard", "🛡", "Guard"], ["/adminlar", "🛡", L3("Adminlar", "Админы", "Staff")], ["/rules", "📋", t("nav")[4]], ["/bans", "⛔", t("nav")[5]], ["/support", "🛟", L3("Yordam", "Поддержка", "Support")], ["/privacy", "🔒", L3("Maxfiylik", "Приватность", "Privacy")]]
     .concat(ME ? [["/friends", "👥", L3("Do'stlar", "Друзья", "Friends")]] : [["/register", "👤", L3("Ro'yxatdan o'tish", "Регистрация", "Sign up")]]).concat(ME?.admin ? [["/admin", "⚙", "Admin"]] : []);
   const shOn = sh.some(v => h === "#" + v[0]);
   $("#bnav").style.gridTemplateColumns = "repeat(6,minmax(0,1fr))";
@@ -4594,7 +4759,7 @@ function renderNav(){
 function setSeo(h){
   const ru = LANG === "ru", base = "CWhub.uz", T = {"#/": ru ? "CS 1.6 ClanWar сервер Узбекистан | PTS рейтинг" : LANG === "en" ? "CS 1.6 ClanWar server Uzbekistan | PTS rating" : "CS 1.6 ClanWar server O'zbekiston | PTS reyting",
     "#/top": ru ? "Рейтинг игроков" : LANG === "en" ? "Player rating" : "O'yinchilar reytingi", "#/matches": ru ? "Матчи" : LANG === "en" ? "Matches" : "Matchlar", "#/ranks": L3("Rank va unvonlar", "Ранги и звания", "Ranks and titles"), "#/unvonlar": L3("Rank va unvonlar", "Ранги и звания", "Ranks and titles"), "#/rules": ru ? "Правила" : LANG === "en" ? "Rules" : "Qoidalar",
-    "#/bans": ru ? "Баны" : LANG === "en" ? "Bans" : "Banlar", "#/premium": ru ? "Магазин" : LANG === "en" ? "Shop" : "Do'kon", "#/chat": ru ? "Общий чат" : LANG === "en" ? "Global chat" : "Umumiy chat", "#/live": "LIVE", "#/lobby": "Lobby", "#/privacy": ru ? "Конфиденциальность" : LANG === "en" ? "Privacy" : "Maxfiylik"};
+    "#/bans": ru ? "Баны" : LANG === "en" ? "Bans" : "Banlar", "#/premium": ru ? "Магазин" : LANG === "en" ? "Shop" : "Do'kon", "#/chat": ru ? "Общий чат" : LANG === "en" ? "Global chat" : "Umumiy chat", "#/live": "LIVE", "#/lobby": "Lobby", "#/guard": "CWHUB Guard", "#/privacy": ru ? "Конфиденциальность" : LANG === "en" ? "Privacy" : "Maxfiylik"};
   let t = T[h];
   if (h.startsWith("#/p/")) { const p = IDX?.byId[decodeURIComponent(h.slice(4))]; if (p) t = `${p.name} — ${p.pts} PTS (${rankName(p.pts)})`; }
   if (h.startsWith("#/m/")) { const m = IDX?.matches.find(x => String(x.t) === h.slice(4)); if (m) t = `${m.na} ${m.sa}:${m.sb} ${m.nb} · ${m.map}`; }
@@ -4612,7 +4777,7 @@ function render(scroll = true){
   else if (h.startsWith("#/m/")) html = pageMatch(h.slice(4));
   else if (h === "#/live") html = pageLive();
   else if (h.startsWith("#/vs/")) { const [a, b] = h.slice(5).split("/").map(decodeURIComponent); html = pageVs(a, b); }
-  else html = ({"#/top": pageTop, "#/matches": pageMatches, "#/ranks": pageRanks, "#/bans": pageBans, "#/rules": pageRules, "#/me": pageMe, "#/login": () => { authTab = 0; return ME ? pageMe() : authPage(); }, "#/register": () => { authTab = 1; return ME ? pageMe() : authPage(); }, "#/premium": pagePremium, "#/lobby": pageLobby, "#/unvonlar": pageRanks, "#/adminlar": pageAdmins, "#/privacy": pagePrivacy, "#/friends": pageFriends, "#/support": pageSupport, "#/admin": pageAdmin, "#/chat": pageChat, "#/auth": pageAuthCb}[h] || pageHome)();
+  else html = ({"#/top": pageTop, "#/matches": pageMatches, "#/ranks": pageRanks, "#/bans": pageBans, "#/rules": pageRules, "#/me": pageMe, "#/login": () => { authTab = 0; return ME ? pageMe() : authPage(); }, "#/register": () => { authTab = 1; return ME ? pageMe() : authPage(); }, "#/premium": pagePremium, "#/lobby": pageLobby, "#/guard": pageGuard, "#/unvonlar": pageRanks, "#/adminlar": pageAdmins, "#/privacy": pagePrivacy, "#/friends": pageFriends, "#/support": pageSupport, "#/admin": pageAdmin, "#/chat": pageChat, "#/auth": pageAuthCb}[h] || pageHome)();
   setTimeout(livePill, 0);
   const app = $("#app");
   app.innerHTML = html;
@@ -4658,13 +4823,14 @@ async function loadFeed(){
     if (x.kind === "bans" && x.k === "servers") D.ext = x.row;
     else if (x.kind === "bans" && x.k === "admins") D.admins = x.row.admins || [];
     else if (x.kind === "bans") D.bans = x.row.list || [];
-    if (x.kind === "server") D.server = feedServer(x.row);
+    if (x.kind === "server" && x.k === "main") D.server = feedServer(x.row);
   });
+  D.rooms = roomSet((sv.data || []).filter(x => x.kind === "server"));
   D.updated = Math.max(D.updated || 0, ...(sv.data || []).map(x => x.t || 0));
 }
 async function refreshLive(){
   if (!sb || !IDX) return;
-  try { const r = await sb.from("cw_feed").select("row").eq("kind", "server").maybeSingle();
+  try { const r = await sb.from("cw_feed").select("row").eq("kind", "server").eq("k", "main").maybeSingle();
     if (r.data?.row) { const was = liveActive(); D.server = feedServer(r.data.row);
       const el = $("#livebox"); if (el) el.innerHTML = liveBox();
       // /start bosildi — match boshlandi: bosh sahifa yoki matchlar ro'yxatidagilar /live'ga avtomatik o'tadi

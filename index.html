@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CWhub.uz — CS 1.6 ClanWar server O'zbekiston | PTS reyting va statistika</title>
-<meta name="description" content="CWhub.uz — O'zbekistondagi CS 1.6 ClanWar 5x5 server (Toshkent). Onlayn holat, PTS reyting, ranklar, match statistikasi, o'yinchi profillari, turnirlar va Premium. Server: 90.156.195.108:27045">
+<meta name="description" content="CWhub.uz — O'zbekistondagi CS 1.6 ClanWar 5x5 server (Toshkent). Onlayn holat, PTS reyting, ranklar, match statistikasi, o'yinchi profillari, turnirlar va Premium.">
 <meta name="keywords" content="cwhub, cwhub.uz, cs 1.6, counter-strike 1.6, clanwar, cw server, cs 1.6 server uzbekistan, cs 1.6 toshkent, 5x5, pts reyting, fastcup uz">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://cwhub.uz/">
@@ -16,7 +16,7 @@
 <meta property="og:site_name" content="CWhub.uz">
 <meta property="og:url" content="https://cwhub.uz/">
 <meta property="og:title" content="CWhub.uz — CS 1.6 ClanWar server O'zbekiston">
-<meta property="og:description" content="CS 1.6 ClanWar 5x5 (Toshkent): PTS reyting, match statistikasi, ranklar, Premium. Server: 90.156.195.108:27045">
+<meta property="og:description" content="CS 1.6 ClanWar 5x5 (Toshkent): PTS reyting, match statistikasi, ranklar, Premium.">
 <meta property="og:image" content="https://cwhub.uz/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="uz_UZ"><meta property="og:locale:alternate" content="ru_RU">
@@ -936,6 +936,49 @@ html.cardmode .mside .mpl,html.cardmode .mcenter,html.cardmode .aw,html.cardmode
 .admc,.admbox{color:#f1f3f7}.admc .admi small,.admbox p,.admbox li{color:#9aa3b5}
 .admbox .btn.ghost{color:#f1f3f7;border-color:rgba(255,255,255,.18)}
 .admbox .mono{background:rgba(255,255,255,.05);color:#cfd5e2;border-radius:10px;padding:10px 12px}
+/* ---- serverlar ro'yxati ---- */
+.srvs{margin-top:18px}.srvh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 4px 12px}.srvh h3{margin:0;font:700 24px Rajdhani,sans-serif;letter-spacing:.5px}
+.srvsum{display:inline-flex;align-items:center;gap:8px;font:600 13px Inter,sans-serif;color:var(--muted)}.srvsum i{width:8px;height:8px;border-radius:50%;background:var(--win);box-shadow:0 0 10px var(--win)}
+.srvl{display:grid;gap:10px}
+.srv{position:relative;isolation:isolate;overflow:hidden;border-radius:18px;background:#0e1015;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:box-shadow .35s}
+.srv:before{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;padding:1px;background:linear-gradient(100deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 45%,rgba(255,255,255,.09));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+.srv.main:before{background:linear-gradient(100deg,#f3d08a,rgba(243,208,138,.16) 38%,rgba(243,208,138,.10) 65%,rgba(243,208,138,.55))}
+.srv:hover{box-shadow:0 16px 44px rgba(0,0,0,.5)}
+.srvbg{position:absolute;inset:0;z-index:-1;background-size:cover;background-position:center 60%;opacity:.42;filter:saturate(.7);-webkit-mask-image:linear-gradient(90deg,transparent 22%,#000 60%,transparent 96%);mask-image:linear-gradient(90deg,transparent 22%,#000 60%,transparent 96%);transition:opacity .5s,transform 1.2s var(--ease)}.srv:hover .srvbg{opacity:.6;transform:scale(1.03)}
+.srvrow{display:grid;grid-template-columns:56px minmax(0,1fr) 216px 128px auto;align-items:center;gap:20px;padding:12px 14px 12px 12px}
+.srvpic{width:56px;height:56px;border-radius:12px;overflow:hidden;display:grid;place-items:center;background:#171a21;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}.srvpic img{width:100%;height:100%;object-fit:cover;display:block}.srvpic span{font:800 17px Inter,sans-serif;letter-spacing:-1px;color:#4b5263}
+.srvinf{min-width:0}.srvinf h4{margin:0;font:650 17px/1.25 Inter,sans-serif;letter-spacing:-.2px;color:#f6f7fa;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srvinf p{display:flex;align-items:center;gap:0;margin:5px 0 0;font:500 13px Inter,sans-serif;color:#a2a9b8;white-space:nowrap;overflow:hidden}.srvinf p>span+span:before{content:"";display:inline-block;width:3px;height:3px;margin:0 9px;border-radius:50%;background:#596073;vertical-align:middle}
+.srvst{display:inline-flex;align-items:center;gap:7px}.srvst i{width:7px;height:7px;border-radius:50%;background:var(--dim)}.on .srvst i{background:var(--win);box-shadow:0 0 0 3px rgba(61,220,132,.16)}.off .srvst i{background:var(--loss)}
+.srva{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;height:42px;padding:0 13px;border-radius:11px;border:1px solid rgba(255,255,255,.09);background:rgba(8,9,12,.66);backdrop-filter:blur(8px);color:#dfe3ec;font:500 13.5px ui-monospace,Consolas,monospace;cursor:pointer;transition:border-color .2s,color .2s}.srva:hover{border-color:rgba(243,208,138,.55);color:#fff}.srva span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.srva svg{width:14px;height:14px;color:#8d95a6;flex:none}
+.srvcnt{display:block;width:100%;padding:4px 0;border:0;background:none;color:inherit;text-align:left}button.srvcnt{cursor:pointer}
+.srvnum{display:flex;align-items:baseline;gap:3px;font-family:Inter,sans-serif;font-variant-numeric:tabular-nums;text-shadow:0 1px 8px #000}.srvnum b{font-weight:700;font-size:20px;color:#fff}.srvnum i{font-style:normal;font-weight:500;font-size:14px;color:#a2a9b8}button.srvcnt .srvnum:after{content:"";width:6px;height:6px;margin:0 3px 3px auto;border:solid #a2a9b8;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);align-self:center;transition:transform .25s}button.srvcnt[aria-expanded=true] .srvnum:after{transform:rotate(-135deg);margin-bottom:-3px}
+.srvbar{display:block;height:3px;margin-top:6px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden}.srvbar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#d9a441,#ffe2a3);transition:width .6s}
+.srvgo,.srvgo:hover{text-decoration:none}.srvgo{display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 22px;border-radius:11px;font:650 14px Inter,sans-serif;color:#e9ecf3;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px);transition:background .2s,transform .2s}.srvgo:hover{background:rgba(255,255,255,.14)}.srvgo:active{transform:scale(.97)}
+.main.on .srvgo{color:#1d1503;background:linear-gradient(180deg,#ffe6ae,#e6b34f);border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 6px 18px rgba(230,179,79,.22)}.main.on .srvgo:hover{background:linear-gradient(180deg,#fff0c9,#efc065)}
+.srv button:focus-visible,.srvgo:focus-visible{outline:2px solid #f3d08a;outline-offset:2px}
+.srvpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:0 26px;padding:10px 18px 14px;border-top:1px solid rgba(255,255,255,.08);background:rgba(8,9,12,.72)}.srvpl span{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font:500 13px Inter,sans-serif;color:#cfd5e2;border-bottom:1px solid rgba(255,255,255,.05);overflow:hidden;white-space:nowrap}.srvpl b{font-weight:600;color:#f3d08a;font-variant-numeric:tabular-nums}
+.livewrap:empty{display:none}
+.srvip{display:flex;align-items:flex-end;gap:12px;padding:18px;border-radius:16px;border:1px solid rgba(255,196,92,.35);background:radial-gradient(400px 140px at 0 0,rgba(255,159,28,.10),transparent 70%),var(--panel2)}.srvip label{flex:1;min-width:0;font-weight:600;font-size:13px;color:var(--muted)}
+.srvip input,.srved input{width:100%;min-width:0;margin-top:7px;padding:12px 14px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);color:var(--text);font:600 15px ui-monospace,Consolas,monospace}.srvip input:focus,.srved input:focus{outline:0;border-color:var(--accent)}
+.srved{display:grid;grid-template-columns:1.4fr 1.4fr .8fr auto auto;gap:8px;width:100%;flex:1}.srved input{margin:0;font-size:13.5px}
+.srvadmr{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;border:1px solid var(--line2);background:var(--panel2);margin-bottom:10px}.srvadmr>div:nth-child(2){flex:1;min-width:0}.srvadmr b,.srvadmr small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.srvadmr small{color:var(--muted);margin-top:2px}
+.srvadmr .srvst{position:static;padding:0;border:0;background:none}
+@media(max-width:900px){.srvrow{grid-template-columns:48px minmax(0,1fr) 100px;gap:10px;padding:12px}.srvpic{width:48px;height:48px}.srvinf h4{font-size:15px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.srvinf .srvtag{display:none}.srva{grid-column:1/3;order:4}.srvgo{order:5;padding:0 2px;font-size:12.5px}.srva{padding:0 10px;font-size:12.5px}.srvinf p{font-size:12px}.srvinf p>span+span:before{margin:0 6px}.srvbg{-webkit-mask-image:linear-gradient(90deg,transparent,#000);mask-image:linear-gradient(90deg,transparent,#000);opacity:.28}}
+@media(max-width:760px){.srvip{flex-direction:column;align-items:stretch}.srved{grid-template-columns:1fr}.srvadmr{flex-wrap:wrap}.srvadmr>div:nth-child(2){flex-basis:70%}}
+/* ---- yangi yil ---- */
+.nylights{display:none}.ny .nylights{display:block;position:absolute;left:0;right:0;top:100%;height:16px;pointer-events:none;background:
+  radial-gradient(circle at 20px 8px,#ffd166 0 2.5px,rgba(255,209,102,.35) 3px,transparent 8px),radial-gradient(circle at 60px 8px,#ff4d5a 0 2.5px,rgba(255,77,90,.35) 3px,transparent 8px),radial-gradient(circle at 100px 8px,#5cc8ff 0 2.5px,rgba(92,200,255,.35) 3px,transparent 8px),radial-gradient(circle at 140px 8px,#3ddc84 0 2.5px,rgba(61,220,132,.35) 3px,transparent 8px);background-size:160px 16px;animation:nytw 3.2s ease-in-out infinite}
+@keyframes nytw{0%,100%{opacity:.95}50%{opacity:.5}}
+.nycap{position:absolute;left:0;top:0;width:100%;height:22px;z-index:2;pointer-events:none;fill:#eef6ff;filter:drop-shadow(0 3px 6px rgba(160,205,255,.35))}
+.nychip{display:flex;width:max-content;align-items:center;gap:8px;margin-bottom:14px;padding:7px 14px;border-radius:99px;font:700 13px Inter,sans-serif;color:#dcefff;background:rgba(120,190,255,.12);border:1px solid rgba(150,205,255,.35)}
+.ny .hero{border-color:rgba(170,215,255,.28)}.ny .hero:before{background:radial-gradient(circle,rgba(110,180,255,.26),transparent 60%)}
+@media(prefers-reduced-motion:reduce){.ny .nylights{animation:none}}
+@media print{.nylights{display:none!important}}
+.rseg{display:inline-flex;gap:4px;margin:14px 0 18px;padding:4px;border-radius:14px;border:1px solid var(--line2);background:var(--panel2);max-width:100%}.rseg a{padding:10px 20px;border-radius:10px;font:600 14px Inter,sans-serif;color:var(--muted);text-decoration:none;text-align:center;transition:color .2s,background .2s}.rseg a:hover{color:var(--text)}.rseg a.on{color:#1d1503;background:linear-gradient(180deg,#ffe6ae,#e6b34f)}
+.lvls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.lvls a{display:block;padding:20px 22px;border-radius:18px;border:1px solid var(--line2);background:linear-gradient(160deg,#171922,#0c0e13 70%);color:var(--text);text-decoration:none;transition:border-color .2s}.lvls a:hover{border-color:rgba(243,208,138,.5)}.lvls small{font:600 13px Inter,sans-serif;color:#f3d08a}.lvls b{display:block;margin:6px 0 5px;font:700 19px/1.25 Inter,sans-serif}.lvls p{margin:0;font-size:14px;line-height:1.55;color:var(--muted)}
+#rk .rlad{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+@media(max-width:700px){.lvls{grid-template-columns:1fr}.rseg{display:flex}.rseg a{flex:1;padding:10px 8px}}
 .unvsec{display:flex;align-items:center;gap:14px;font:700 12px Inter,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#d9b25a;margin:28px 0 14px}.unvsec:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(217,178,90,.35),transparent)}
 .unvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
 .unvtile{text-align:center;padding:22px 10px 16px;border-radius:14px;background:linear-gradient(180deg,#0e0f11,#09090a);border:1px solid rgba(255,255,255,.07);transition:border-color .3s,transform .3s}
@@ -1262,10 +1305,10 @@ setTimeout(function(){if(document.documentElement.classList.contains("sndask"))r
   <a class="logo" href="/"><span class="cw">CW</span><span class="hub">hub</span></a>
   <nav class="top" id="nav"></nav>
   <div class="hright"><div class="lang"><button data-l="uz">UZ</button><button data-l="ru">RU</button><button data-l="en">EN</button></div><span id="acct"></span></div>
-</div></header>
+</div><div class="nylights" aria-hidden="true"></div></header>
 <div class="wrap"><div id="gbar"></div></div>
-<noscript><div class="wrap" style="padding:30px 18px"><h1>CWhub.uz — CS 1.6 ClanWar server (O'zbekiston)</h1><p>CS 1.6 ClanWar 5x5 server, Toshkent: 90.156.195.108:27045. PTS reyting, match statistikasi, ranklar, o'yinchi profillari va Premium.</p>
-<p><a href="/top">Reyting</a> · <a href="/matches">Matchlar</a> · <a href="/ranks">Ranklar</a> · <a href="/rules">Qoidalar</a> · <a href="/premium">Do'kon</a> · <a href="/privacy">Maxfiylik</a></p></div></noscript>
+<noscript><div class="wrap" style="padding:30px 18px"><h1>CWhub.uz — CS 1.6 ClanWar server (O'zbekiston)</h1><p>CS 1.6 ClanWar 5x5 server, Toshkent. PTS reyting, match statistikasi, ranklar, o'yinchi profillari va Premium.</p>
+<p><a href="/top">Reyting</a> · <a href="/matches">Matchlar</a> · <a href="/ranks">Rank va unvonlar</a> · <a href="/rules">Qoidalar</a> · <a href="/premium">Do'kon</a> · <a href="/privacy">Maxfiylik</a></p></div></noscript>
 <main class="wrap" id="app"><div class="skel" style="height:360px"></div><div class="skel mt" style="height:90px"></div></main>
 <nav class="bottom" id="bnav"></nav>
 <footer><div class="wrap fgrid">
@@ -1530,8 +1573,7 @@ window.UNVSVG = i => badge(B[i]);
 })();</script>
 <script>
 /* ===================================================================== sozlamalar */
-const ADDRESS = "90.156.195.108:27045";
-const IP_ADDR = ADDRESS;
+let ADDRESS = "";   // asosiy server IP:port — admin → Serverlar dan keladi; bo'sh bo'lsa saytda IP va ulanish tugmasi chiqmaydi
 const SEASON = 1;
 const CAL = 5;
 const BOT_DEFAULT = "cwhub_statsbot";
@@ -1556,7 +1598,7 @@ const T = {
     tag: "Toshkentdagi ClanWar 5x5 server. 16 g'alabagacha, PTS reyting, demo yozuvi va adolatli o'yin. Steam va non-steam.",
     nowOn: "Hozir serverda", nobody: "Hozir hech kim yo'q — birinchi bo'ling!", slots: "o'rin band",
     sPlayers: "O'yinchilar", sMatches: "Matchlar", sKills: "Jami kill", sTop: "Eng yuqori PTS",
-    howTitle: "3 qadamda boshlang", how: [["CS 1.6 o'rnating","Steam yoki non-steam — ikkalasi ham kiradi."],["\"Hozir o'ynash\" ni bosing","Yoki konsolga (~): connect "+ADDRESS],["Saytda ro'yxatdan o'ting","Email va parol bilan. Keyin o'yinda /link KOD yozing — profilingiz ✓ bilan ulanadi."]],
+    howTitle: "3 qadamda boshlang", how: [["CS 1.6 o'rnating","Steam yoki non-steam — ikkalasi ham kiradi."],["\"Hozir o'ynash\" ni bosing","Yoki konsolga (~): connect IP:port"],["Saytda ro'yxatdan o'ting","Email va parol bilan. Keyin o'yinda /link KOD yozing — profilingiz ✓ bilan ulanadi."]],
     top: "TOP-3 o'yinchi", allRank: "Butun reyting", lastMatches: "Oxirgi matchlar", all: "Hammasi",
     rating: "Reyting", ratingLead: "Barcha o'yinchilar PTS bo'yicha. Saralash va qidiruv.", search: "Nick yoki SteamID bo'yicha qidirish…", cal: "kalibrovka",
     tabs: ["PTS","K/D","HS%","ADR","Matchlar"], player: "O'yinchi", rank: "Rank", matches: "Match", wins: "G'alaba", form: "Forma",
@@ -1581,7 +1623,7 @@ const T = {
     forgot: "Parolni unutdingizmi?", resetSent: "Parolni tiklash havolasi emailingizga yuborildi.", pwMismatch: "Parollar bir xil emas.",
     signedUp: "Akkaunt yaratildi! Endi kirishingiz mumkin.", notReady: "Ro'yxatdan o'tish tez orada ishga tushadi.",
     yourCode: "Sizning kodingiz", linkLead: "Profilingizni o'yinga ulash uchun:",
-    linkSteps: c => [`Serverga kiring: <span class='mono'>connect ${ADDRESS}</span>`, `Chatga yozing: <span class='mono'>/link ${c}</span>`, "Bir necha daqiqada sahifa yangilanadi — profilingiz ✓ bilan chiqadi"],
+    linkSteps: c => [`Serverga kiring: <span class='mono'>connect ${ADDRESS || "IP:port"}</span>`, `Chatga yozing: <span class='mono'>/link ${c}</span>`, "Bir necha daqiqada sahifa yangilanadi — profilingiz ✓ bilan chiqadi"],
     linkedAs: "Ulangan o'yinchi", pending: "Ulanish kutilmoqda… (kod har bir akkauntda boshqa)", hello: n => `Salom, ${n}!`, openProfile: "Profilimni ochish",
     achs: [["🎯","Birinchi qadam","1 match o'ynash"],["🏆","Birinchi g'alaba","1 match yutish"],["🔥","Seriya","3 g'alaba ketma-ket"],["🔟","O'nlik","10 match"],["💯","Faxriy","25 match"],["🎖","Veteran","100 match"],["🔫","Yuzlik","Jami 100 kill"],["☠️","Terminator","Jami 500 kill"],["💀","Qassob","Bir matchda 30+ kill"],["💥","Zarba","Bir matchda 2500+ damage"],["🧠","Headshot ustasi","HS 50%+ (10+ match)"],["⭐","MVP","Match MVP'si bo'lish"],["⚡","To'xtovsiz","5 g'alaba ketma-ket"],["🟢","H rank","1600+ PTS"],["💎","G rank","3300+ PTS"]], achOf: "ochildi",
     clansNav: "Klanlar", soon: "Tez orada", clansT: "Klanlar va turnirlar", clansL: "Klaningizni yarating, tarkib yig'ing va CwhubUZ turnirlarida sovrin uchun kurashing. Bo'lim ishlab chiqilmoqda.",
@@ -1595,7 +1637,7 @@ const T = {
     tag: "ClanWar 5x5 сервер в Ташкенте. До 16 побед, рейтинг PTS, запись демо и честная игра. Steam и non-steam.",
     nowOn: "Сейчас на сервере", nobody: "Сейчас никого — будь первым!", slots: "слотов занято",
     sPlayers: "Игроков", sMatches: "Матчей", sKills: "Всего убийств", sTop: "Лучший PTS",
-    howTitle: "Начни за 3 шага", how: [["Установи CS 1.6","Steam или non-steam — заходят обе версии."],["Нажми «Играть сейчас»","Или в консоли (~): connect "+ADDRESS],["Зарегистрируйся на сайте","По email и паролю. Затем в игре /link КОД — профиль привяжется с ✓."]],
+    howTitle: "Начни за 3 шага", how: [["Установи CS 1.6","Steam или non-steam — заходят обе версии."],["Нажми «Играть сейчас»","Или в консоли (~): connect IP:port"],["Зарегистрируйся на сайте","По email и паролю. Затем в игре /link КОД — профиль привяжется с ✓."]],
     top: "ТОП-3 игрока", allRank: "Весь рейтинг", lastMatches: "Последние матчи", all: "Все",
     rating: "Рейтинг", ratingLead: "Все игроки по PTS. Сортировка и поиск.", search: "Поиск по нику или SteamID…", cal: "калибровка",
     tabs: ["PTS","K/D","HS%","ADR","Матчи"], player: "Игрок", rank: "Ранг", matches: "Матчи", wins: "Победы", form: "Форма",
@@ -1620,7 +1662,7 @@ const T = {
     forgot: "Забыли пароль?", resetSent: "Ссылка для сброса пароля отправлена на email.", pwMismatch: "Пароли не совпадают.",
     signedUp: "Аккаунт создан! Теперь можно войти.", notReady: "Регистрация скоро заработает.",
     yourCode: "Ваш код", linkLead: "Чтобы привязать профиль к игре:",
-    linkSteps: c => [`Зайдите на сервер: <span class='mono'>connect ${ADDRESS}</span>`, `Напишите в чат: <span class='mono'>/link ${c}</span>`, "Через пару минут страница обновится — профиль будет с ✓"],
+    linkSteps: c => [`Зайдите на сервер: <span class='mono'>connect ${ADDRESS || "IP:port"}</span>`, `Напишите в чат: <span class='mono'>/link ${c}</span>`, "Через пару минут страница обновится — профиль будет с ✓"],
     linkedAs: "Привязанный игрок", pending: "Ожидание привязки… (у каждого аккаунта свой код)", hello: n => `Привет, ${n}!`, openProfile: "Открыть мой профиль",
     achs: [["🎯","Первый шаг","Сыграть 1 матч"],["🏆","Первая победа","Выиграть матч"],["🔥","Серия","3 победы подряд"],["🔟","Десятка","10 матчей"],["💯","Завсегдатай","25 матчей"],["🎖","Ветеран","100 матчей"],["🔫","Сотня","Всего 100 убийств"],["☠️","Терминатор","Всего 500 убийств"],["💀","Мясник","30+ убийств за матч"],["💥","Удар","2500+ урона за матч"],["🧠","Хедшотер","HS 50%+ (10+ матчей)"],["⭐","MVP","Стать MVP матча"],["⚡","Без остановки","5 побед подряд"],["🟢","Ранг H","1600+ PTS"],["💎","Ранг G","3300+ PTS"]], achOf: "открыто",
     clansNav: "Кланы", soon: "Скоро", clansT: "Кланы и турниры", clansL: "Создайте клан, соберите состав и боритесь за призы в турнирах CwhubUZ. Раздел в разработке.",
@@ -1633,7 +1675,7 @@ const T = {
     tag: "ClanWar 5x5 server in Tashkent. First to 16 wins, PTS rating, demo recording and fair play. Steam and non-steam.",
     nowOn: "On the server now", nobody: "Nobody here yet — be the first!", slots: "slots taken",
     sPlayers: "Players", sMatches: "Matches", sKills: "Total kills", sTop: "Top PTS",
-    howTitle: "Start in 3 steps", how: [["Install CS 1.6","Steam or non-steam — both versions can join."],["Press “Play now”","Or in the console (~): connect "+ADDRESS],["Sign up on the site","With email and password. Then type /link CODE in game — your profile gets linked with ✓."]],
+    howTitle: "Start in 3 steps", how: [["Install CS 1.6","Steam or non-steam — both versions can join."],["Press “Play now”","Or in the console (~): connect IP:port"],["Sign up on the site","With email and password. Then type /link CODE in game — your profile gets linked with ✓."]],
     top: "TOP-3 players", allRank: "Full rating", lastMatches: "Latest matches", all: "All",
     rating: "Rating", ratingLead: "All players by PTS. Sorting and search.", search: "Search by nick or SteamID…", cal: "calibration",
     tabs: ["PTS","K/D","HS%","ADR","Matches"], player: "Player", rank: "Rank", matches: "Matches", wins: "Wins", form: "Form",
@@ -1658,7 +1700,7 @@ const T = {
     forgot: "Forgot password?", resetSent: "A password reset link has been sent to your email.", pwMismatch: "Passwords do not match.",
     signedUp: "Account created! You can sign in now.", notReady: "Sign-up will be available soon.",
     yourCode: "Your code", linkLead: "To link your profile to the game:",
-    linkSteps: c => [`Join the server: <span class='mono'>connect ${ADDRESS}</span>`, `Type in chat: <span class='mono'>/link ${c}</span>`, "In a couple of minutes the page updates — your profile gets a ✓"],
+    linkSteps: c => [`Join the server: <span class='mono'>connect ${ADDRESS || "IP:port"}</span>`, `Type in chat: <span class='mono'>/link ${c}</span>`, "In a couple of minutes the page updates — your profile gets a ✓"],
     linkedAs: "Linked player", pending: "Waiting for link… (every account has its own code)", hello: n => `Hi, ${n}!`, openProfile: "Open my profile",
     achs: [["🎯","First step","Play 1 match"],["🏆","First win","Win a match"],["🔥","Streak","3 wins in a row"],["🔟","Ten","10 matches"],["💯","Regular","25 matches"],["🎖","Veteran","100 matches"],["🔫","Hundred","100 kills in total"],["☠️","Terminator","500 kills in total"],["💀","Butcher","30+ kills in a match"],["💥","Impact","2500+ damage in a match"],["🧠","Headhunter","HS 50%+ (10+ matches)"],["⭐","MVP","Be the match MVP"],["⚡","Unstoppable","5 wins in a row"],["🟢","Rank H","1600+ PTS"],["💎","Rank G","3300+ PTS"]], achOf: "unlocked",
     clansNav: "Clans", soon: "Soon", clansT: "Clans and tournaments", clansL: "Create a clan, build a roster and fight for prizes in CwhubUZ tournaments. This section is in development.",
@@ -1745,7 +1787,7 @@ const I = {
   user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',
   check: '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.2 14.2-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z"/></svg>'
 };
-const connectBtns = big => `<a class="btn main" href="steam://connect/${ADDRESS}">${I.play} ${big ? t("play") : t("connect")}</a>
+const connectBtns = big => !ADDRESS ? "" : `<a class="btn main" href="steam://connect/${ADDRESS}">${I.play} ${big ? t("play") : t("connect")}</a>
   <button class="btn" onclick="copy('connect ${ADDRESS}')">${I.copy} ${t("copyip")}</button>`;
 function mRating(s){ const r = Math.max(s.r, 1); return ((s.k / r) / 0.679 + 0.7 * ((r - s.d) / r) / 0.317) / 1.7; }
 async function sha(s){
@@ -1793,22 +1835,21 @@ function unvNick(p){
   const ru = LANG === "ru", u = unvOf(p), cls = u.i === 14 ? "mar" : u.i >= 11 ? "gen" : "";
   const lo = UNV_XP[u.i], f = u.next ? Math.max(0, Math.min(1, (u.xp - lo) / (u.next - lo))) : 1;
   const tip = u.next ? `${(u.next - u.xp).toLocaleString("ru-RU")} XP → ${unvName(u.i + 1)}` : (ru ? "Высшее звание" : LANG === "en" ? "Highest rank" : "Eng oliy unvon");
-  return `<a class="unvnick ${cls}" href="/unvonlar" title="${esc(tip)}"><span class="unvns">${unvSvg(u.i)}</span><span class="unvnt"><small>${ru ? "Звание" : LANG === "en" ? "Rank" : "Unvon"}</small><b>${esc(unvName(u.i))}</b><em style="${unvXpColor(u.xp)}">${u.xp.toLocaleString("ru-RU")} XP</em><i class="unvnb"><i style="width:${(f * 100).toFixed(1)}%"></i></i></span></a>`;
+  return `<a class="unvnick ${cls}" href="/unvonlar" title="${esc(tip)}"><span class="unvns">${unvSvg(u.i)}</span><span class="unvnt"><small>${ru ? "Звание" : LANG === "en" ? "Title" : "Unvon"}</small><b>${esc(unvName(u.i))}</b><em style="${unvXpColor(u.xp)}">${u.xp.toLocaleString("ru-RU")} XP</em><i class="unvnb"><i style="width:${(f * 100).toFixed(1)}%"></i></i></span></a>`;
 }
 function unvCard(p){
   const ru = LANG === "ru", u = unvOf(p), lo = UNV_XP[u.i], f = u.next ? Math.max(0, Math.min(1, (u.xp - lo) / (u.next - lo))) : 1;
   return `<section class="unvcard side ${u.i === 14 ? "mar" : u.i >= 11 ? "gen" : ""}"><div class="unvstage">${unvSvg(u.i)}</div>
-    <div style="min-width:0"><div class="unvrk">${ru ? "Звание" : LANG === "en" ? "Rank" : "Unvon"}</div><h2>${esc(unvName(u.i))}</h2>
+    <div style="min-width:0"><div class="unvrk">${ru ? "Звание" : LANG === "en" ? "Title" : "Unvon"}</div><h2>${esc(unvName(u.i))}</h2>
       <div class="unvxp">${UNV_OVERRIDE[p.id] != null ? `<div class="unvown">👑 ${ru ? "Особое звание владельца сервера" : LANG === "en" ? "Server owner's special rank" : "Server egasining maxsus unvoni"}</div>` : ""}<b style="${unvXpColor(u.xp)}">${u.xp.toLocaleString("ru-RU")} XP</b>${u.i === 14 ? "" : `${u.next ? ` · ${ru ? "до звания" : LANG === "en" ? "to" : ""} «${esc(unvName(u.i + 1))}»${ru ? "" : LANG === "en" ? "" : "gacha"} ${(u.next - u.xp).toLocaleString("ru-RU")} XP` : ` · ${ru ? "высшее звание" : LANG === "en" ? "highest rank" : "eng oliy unvon"}`}`}</div>
       <div class="unvbar"><i style="width:${(f * 100).toFixed(1)}%"></i></div>
-      <a class="sub" href="/unvonlar" style="font-size:12.5px">${ru ? "Все звания →" : LANG === "en" ? "All ranks →" : "Barcha unvonlar →"}</a></div></section>`;
+      <a class="sub" href="/unvonlar" style="font-size:12.5px">${ru ? "Все звания →" : LANG === "en" ? "All titles →" : "Barcha unvonlar →"}</a></div></section>`;
 }
-function pageUnvon(){
+// unvonlar bo'limi (Reyting → Rank va unvonlar ichida)
+function unvSection(){
   const ru = LANG === "ru", groups = [[ru ? "Бронза" : LANG === "en" ? "Bronze" : "Bronza", [0, 1, 2, 3]], [ru ? "Серебро" : LANG === "en" ? "Silver" : "Kumush", [4, 5, 6, 7]], [ru ? "Золото" : LANG === "en" ? "Gold" : "Oltin", [8, 9, 10]], [ru ? "Платина" : LANG === "en" ? "Platinum" : "Platina", [11, 12, 13]], [ru ? "Легенда" : LANG === "en" ? "Legend" : "Legend", [14]]];
   const cnt = {}; Object.values(IDX.byId || {}).forEach(p => { const i = unvOf(p).i; (cnt[i] = cnt[i] || []).push(p); });
-  return `<section class="shero"><div class="shglow"></div><div class="eyebrow" style="color:var(--gold)">CWHUB · ${ru ? "ЗВАНИЯ" : LANG === "en" ? "RANKS" : "UNVONLAR"}</div>
-    <h2>${ru ? "Звания" : LANG === "en" ? "Ranks" : "Unvonlar"}</h2><p class="lead">${ru ? `XP: матч до конца +${XP_FIN}, победа +${XP_WIN}, MVP +${XP_MVP}. Кто вышел посреди матча — XP не получает. Звание только растёт, после Легенды XP продолжает копиться.` : LANG === "en" ? `XP: play the match to the end +${XP_FIN}, win +${XP_WIN}, MVP +${XP_MVP}. Leaving mid-match gives no XP. The rank only goes up; after Legend, XP keeps growing.` : `XP: matchni oxirigacha o'ynash +${XP_FIN}, g'alaba +${XP_WIN}, MVP +${XP_MVP}. Match o'rtasida chiqib ketgan XP olmaydi. Unvon faqat oshadi, Legend'dan keyin ham XP yig'ilaveradi.`}</p></section>
-    <div class="unvprize">${[[13, ru ? ["1 месяц Premium", "2 месяца Админ", "1 месяц цвет ника"] : LANG === "en" ? ["1 month Premium", "2 months Admin", "1 month nick color"] : ["1 oylik Premium", "2 oy Admin", "1 oy nik rangi"]],
+  return `<div class="unvprize">${[[13, ru ? ["1 месяц Premium", "2 месяца Админ", "1 месяц цвет ника"] : LANG === "en" ? ["1 month Premium", "2 months Admin", "1 month nick color"] : ["1 oylik Premium", "2 oy Admin", "1 oy nik rangi"]],
       [14, ru ? ["2 месяца Premium", "3 месяца Админ", "2 месяца цвет ника"] : LANG === "en" ? ["2 months Premium", "3 months Admin", "2 months nick color"] : ["2 oylik Premium", "3 oy Admin", "2 oy nik rangi"]]]
       .map(([i, gifts]) => `<div class="unvgift ${i === 14 ? "mar" : "gen"}"><div class="unvgst">${unvSvg(i)}</div><div><small>${ru ? "Награда за звание" : LANG === "en" ? "Reward for reaching" : "Unvon mukofoti"}</small><b>${esc(unvName(i))}</b>
         <ul>${gifts.map(g => `<li>🎁 ${g}</li>`).join("")}</ul></div></div>`).join("")}</div>
@@ -1942,21 +1983,23 @@ function radar(n){
     <path d="M100 4v192M4 100h192" stroke="var(--line)"/><path class="sweep" d="M100 100 L196 100 A96 96 0 0 0 167.9 32.1 Z" fill="url(#sw)"/>${dots}<circle cx="100" cy="100" r="3" fill="var(--red)"/></svg>`;
 }
 function pageHome(){
-  const s = D?.server || {}, on = !!s.online, pl = s.players || [], max = s.max || 10;
+  let s = D?.server || {};
+  if (!s.online) { const q = srvStat(ADDRESS); if (q.st === "on") s = {online: true, map: q.map, count: q.p, max: q.max}; }   // plagin ma'lumoti yo'q — A2S holati
+  const on = !!s.online, max = s.max || 10;
   const totalKills = (D?.players || []).reduce((a, p) => a + p.kills, 0);
   const totalMatches = IDX.matches.length || (D?.results || []).length;
   const top3 = IDX.sorted.slice(0, 3);
   return `
-  <section class="hero">
+  <section class="hero">${nyCap()}
     <div class="heroart"><span class="beam"></span><span class="beam"></span><span class="beam"></span><div class="wm">CW</div></div>
     <div>
-      <div class="eyebrow">ClanWar · ${t("season")} ${SEASON} · Genesis</div>
+      ${nyChip()}<div class="eyebrow">ClanWar · ${t("season")} ${SEASON} · Genesis</div>
       <h1><span class="ln"><span>Cwhub<em>UZ</em></span></span><span class="ln"><span class="grad">ClanWar</span></span></h1>
       <p class="tag">${t("tag")}</p>
       <div class="kv">
-        <div><span>${t("map")}</span><b>${esc(s.map || "—")}</b></div>
-        <div><span>${t("players")}</span><b>${on ? `${s.count}/${max}` : "—"}</b></div>
-        <div><span>${t("address")}</span><b class="addr">${ADDRESS}</b></div>
+        ${ADDRESS ? `${on ? `<div><span>${t("map")}</span><b>${esc(s.map || "—")}</b></div>
+        <div><span>${t("players")}</span><b>${s.count}/${max}</b></div>` : ""}
+        <div><span>${t("address")}</span><b class="addr">${esc(ADDRESS)}</b></div>` : ""}
       </div>
       <div class="btns">${connectBtns(true)}<a class="btn tg" href="https://t.me/CwhubUZ" target="_blank" rel="noopener">${I.tg} Telegram</a><a class="btn ig" href="https://www.instagram.com/cwhub.uz" target="_blank" rel="noopener">${I.ig} Instagram</a></div>
     </div>
@@ -1967,7 +2010,8 @@ function pageHome(){
     <div class="ss"><div class="ic">${I.skull}</div><div><b data-count="${totalKills}">0</b><span>${t("sKills")}</span></div></div>
     <div class="ss"><div class="ic">${I.trophy}</div><div><b ${IDX.sorted[0] ? `data-count="${IDX.sorted[0].pts}"` : ""}>${IDX.sorted[0] ? 0 : "—"}</b><span>${t("sTop")}</span></div></div>
   </div>
-  <div class="livewrap" id="livebox">${livePanel()}</div>
+  <div id="srvbox">${srvHTML()}</div>
+  <div class="livewrap" id="livebox">${liveBox()}</div>
   ${adHTML("home") ? `<div class="mt2">${adHTML("home")}</div>` : ""}
   <div class="grid2 mt2">
     <div class="card"><h3>${t("top")}</h3>
@@ -1981,10 +2025,7 @@ function pageHome(){
     <div class="steps">${t("how").map((h, i) => `<div class="step"><i>${i + 1}</i><b style="display:block;margin-bottom:4px">${h[0]}</b><span class="sub">${esc(h[1])}</span></div>`).join("")}</div>
     <div class="btns mt"><a class="btn main" href="/me">${I.user} ${t("authT")}</a></div>
   </div>
-  ${prizesBlock()}
-  <a class="pteaser mt2" href="/premium" style="text-decoration:none"><div><div class="eyebrow" style="color:var(--gold)">CWHUB · ${LANG === "ru" ? "МАГАЗИН" : LANG === "en" ? "SHOP" : "DO'KON"}</div>
-    <h2 class="grad" style="margin:8px 0 6px">${pt("teaserT")}</h2><p class="sub" style="margin:0 0 16px">${pt("teaserL")}</p>
-    <span class="btn gold">${pt("teaserB")} →</span></div><div class="crownic">👑</div></a>`;
+`;
 }
 function ticker(){
   const it = [];
@@ -2001,9 +2042,9 @@ function topRows(list){
   if (!list.length) return `<div class="empty">${t("noRank")}</div>`;
   const me = mySteam();
   return `<div class="tw"><table>
-    <tr><th>#</th><th>${t("player")}</th><th>${t("rank")}</th><th class="num">PTS</th><th class="num">${t("matches")}</th><th class="num">${t("wins")}</th><th class="num">K/D</th><th class="num">HS%</th><th class="num">ADR</th><th>${t("form")}</th></tr>
+    <tr><th>#</th><th>${t("player")}</th><th>${t("rank")}</th><th class="unvcol">${L3("Unvon", "Звание", "Title")}</th><th class="num">PTS</th><th class="num">${t("matches")}</th><th class="num">${t("wins")}</th><th class="num">K/D</th><th class="num">HS%</th><th class="num">ADR</th><th>${t("form")}</th></tr>
     ${list.map(p => `<tr class="click ${p.id === me ? "me" : ""} ${hasG(p) ? "elite " + badgeTier(p) : ""}" onclick="go('#/p/${slug(p.id)}')">
-      <td class="place ${p.place <= 3 ? "g" + p.place : ""}">${p.place}</td><td>${pcell(p)}</td><td>${shield(p.pts, p.matches)}</td><td class="num"><b>${p.pts}</b></td>
+      <td class="place ${p.place <= 3 ? "g" + p.place : ""}">${HIDDEN_STEAM.includes(p.id) ? "👑" : p.place}</td><td>${pcell(p, null, true)}</td><td>${shield(p.pts, p.matches)}</td><td class="unvcol">${unvCell(p)}</td><td class="num"><b>${p.pts}</b></td>
       <td class="num">${p.matches}</td><td class="num">${pct(p.wins, p.matches)}%</td><td class="num">${kd(p.kills, p.deaths)}</td>
       <td class="num">${p.hsp}%</td><td class="num">${p.adr}</td><td>${formDots(p.form)}</td></tr>`).join("")}
   </table></div>`;
@@ -2011,10 +2052,13 @@ function topRows(list){
 function topList(){
   const q = ($("#q")?.value || "").trim().toLowerCase();
   const sorters = [(a, b) => b.pts - a.pts, (a, b) => b.kills / Math.max(b.deaths, 1) - a.kills / Math.max(a.deaths, 1), (a, b) => b.hsp - a.hsp, (a, b) => b.adr - a.adr, (a, b) => b.matches - a.matches];
-  return IDX.sorted.filter(p => !q || p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q)).sort(sorters[topTab]);
+  // PTS bo'yicha saralashda server egasi ham 👑 bilan turadi (o'rinlar sanog'iga kirmaydi)
+  return (topTab ? IDX.sorted : IDX.ranked).filter(p => !q || p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q)).sort(sorters[topTab]);
 }
+const rateHead = lv => `<h2 class="title">${t("rating")}</h2>
+  <nav class="rseg" aria-label="${t("rating")}"><a href="/top" class="${lv ? "" : "on"}">${L3("O'yinchilar", "Игроки", "Players")}</a><a href="/ranks" class="${lv ? "on" : ""}">${L3("Rank va unvonlar", "Ранги и звания", "Ranks and titles")}</a></nav>`;
 function pageTop(){
-  return `<h2 class="title">${t("rating")}</h2><p class="lead">${t("ratingLead")}</p><div class="card">
+  return `${rateHead(false)}<div class="card">
     <input class="search" id="q" placeholder="${t("search")}" autocomplete="off">
     <div class="tabs">${t("tabs").map((x, i) => `<button class="${i === topTab ? "on" : ""}" data-tab="${i}">${x}</button>`).join("")}</div>
     <div id="list">${topRows(topList())}</div><div class="sub mt" style="font-size:13px">${t("rankNote")}</div></div>${prizesBlock()}`;
@@ -2163,7 +2207,7 @@ function pageLive(){
   <div id="liveboard">${liveBoardInner()}</div>
   ${top ? `<div class="awards mt"><div class="aw"><span>🔥 ${ru ? "Лидер по киллам" : LANG === "en" ? "Top fragger" : "Eng ko'p kill"}</span><b>${esc(top.name)}</b><span class="sub">${top.k}–${top.d}</span></div>
     <div class="aw"><span>👥 ${ru ? "Игроков" : LANG === "en" ? "Players" : "O'yinchilar"}</span><b>${S.count || 0}/${S.max || 10}</b><span class="sub">${esc(S.map || "")}</span></div>
-    <div class="aw"><span>▶ ${t("connect")}</span><b><a href="steam://connect/${IP_ADDR}">${esc(IP_ADDR)}</a></b><span class="sub">${ru ? "Смотреть в игре" : LANG === "en" ? "Watch in game" : "O'yinda kuzatish"}</span></div></div>` : ""}
+    <div class="aw"><span>▶ ${t("connect")}</span><b><a href="steam://connect/${ADDRESS}">${esc(ADDRESS)}</a></b><span class="sub">${ru ? "Смотреть в игре" : LANG === "en" ? "Watch in game" : "O'yinda kuzatish"}</span></div></div>` : ""}
   <p class="sub mt" style="font-size:13px">${ru ? "Обновляется автоматически каждые 8 секунд." : LANG === "en" ? "Updates automatically every 8 seconds." : "Har 8 soniyada o'zi yangilanadi."}</p>`;
 }
 function liveBoardInner(){
@@ -2353,26 +2397,17 @@ function pageVs(a, b){
     ${row(t("matches"), p => p.matches, gt)}${row(t("wins") + " %", p => pct(p.wins, p.matches), gt)}${row("K/D", p => kd(p.kills, p.deaths), gt)}
     ${row("HS%", p => p.hsp, gt)}${row("ADR", p => p.adr, gt)}${row("MVP", p => p.mvps, gt)}${row(t("streak"), p => p.streak, gt)}</table></div></div>`;
 }
+const lvGo = id => { const e = $("#" + id); if (e) window.scrollTo({top: e.getBoundingClientRect().top + scrollY - 90, behavior: RM ? "auto" : "smooth"}); };
 function pageRanks(){
-  const ru = LANG === "ru";
-  let n = 0;
-  const rows = IDX.ranked.map(p => { const own = HIDDEN_STEAM.includes(p.id), pl = own ? "👑" : ++n;
-    return `<tr class="click ${hasG(p) ? "elite " + badgeTier(p) : ""}" onclick="go('#/p/${slug(p.id)}')">
-      <td class="place ${!own && pl <= 3 ? "g" + pl : ""}">${pl}</td>
-      <td style="width:100%">${pcell(p, null, true)}</td>
-      <td class="unvcol">${unvCell(p)}</td>
-      <td class="num"><b>${p.pts}</b></td>
-      <td class="num" style="padding-left:18px">${shield(p.pts, p.matches)}</td></tr>`; }).join("");
   const myPts = IDX.byId[mySteam()]?.pts, myR = myPts != null ? rankName(myPts) : null;
   const legend = RANKS.map((r, i) => { const c = RANKC[r[1]];
     return `<div class="rr ${r[1] === myR ? "me" : ""}"><div class="sq" style="background:${c[0]};color:${c[1]}">${r[1].replace("-", "−")}</div>
       <div><b>${RANKD[LANG][i]}</b><span>PTS: ${r[0]}${RANKS[i + 1] ? "–" + (RANKS[i + 1][0] - 1) : "+"}</span></div></div>`; }).join("");
-  return `<h2 class="title">${t("ranksT")}</h2><p class="lead">${t("ranksLead")}</p>
-    <div class="card"><div class="tw"><table>
-      <tr><th>#</th><th>${ru ? "Ник" : LANG === "en" ? "Nick" : "Nik"}</th><th>${ru ? "Звание" : LANG === "en" ? "Rank" : "Unvon"}</th><th class="num">PTS</th><th class="num" style="padding-left:18px">Skill</th></tr>
-      ${rows || `<tr><td colspan="5" class="empty">${t("noRank")}</td></tr>`}</table></div></div>
-    <div class="card mt"><h3>${ru ? "Шкала рангов" : LANG === "en" ? "Rank scale" : "Rank shkalasi"}</h3><div class="rlad">${legend}</div>
-      <p class="sub" style="line-height:1.7;margin:16px 0 0">${t("ranksNote")}</p></div>`;
+  return `${rateHead(true)}
+    <div class="lvls"><a href="#rk" onclick="lvGo('rk');return false"><small>${L3("Rank", "Ранг", "Rank")} · PTS</small><b>${L3("Qanchalik kuchli o'ynaysiz", "Насколько сильно вы играете", "How well you play")}</b><p>${L3("G'alaba oshiradi, mag'lubiyat tushiradi. L dan G+ gacha.", "Победа повышает, поражение понижает. От L до G+.", "Wins raise it, losses lower it. From L to G+.")}</p></a>
+      <a href="#un" onclick="lvGo('un');return false"><small>${L3("Unvon", "Звание", "Title")} · XP</small><b>${L3("Qanchalik ko'p o'ynagansiz", "Сколько вы сыграли", "How much you have played")}</b><p>${L3("Faqat oshadi, hech qachon tushmaydi. Bronzadan Legendgacha.", "Только растёт и никогда не падает. От Бронзы до Легенды.", "Only goes up, never down. From Bronze to Legend.")}</p></a></div>
+    <div class="card mt2" id="rk"><h3>${L3("Ranklar", "Ранги", "Ranks")} · PTS</h3><p class="sub" style="line-height:1.7;margin:0 0 16px">${t("ranksNote")}</p><div class="rlad">${legend}</div></div>
+    <div class="card mt2" id="un"><h3>${L3("Unvonlar", "Звания", "Titles")} · XP</h3><p class="sub" style="line-height:1.7;margin:0 0 16px">${L3(`Matchni oxirigacha o'ynash +${XP_FIN}, g'alaba +${XP_WIN}, MVP +${XP_MVP}. Match o'rtasida chiqib ketgan XP olmaydi. Legend'dan keyin ham XP yig'ilaveradi.`, `Матч до конца +${XP_FIN}, победа +${XP_WIN}, MVP +${XP_MVP}. Кто вышел посреди матча — XP не получает. После Легенды XP продолжает копиться.`, `Playing the match to the end +${XP_FIN}, win +${XP_WIN}, MVP +${XP_MVP}. Leaving mid-match gives no XP. After Legend, XP keeps growing.`)}</p>${unvSection()}</div>`;
 }
 function banLeft(x){
   if (x.expires == null) return x.left || "";
@@ -2791,7 +2826,7 @@ function pageMe(){
   const link = steam ? "" : `<div class="card mt"><h3>🔗 ${mt("linkT")}</h3><p class="sub" style="margin-top:-4px">${t("linkLead")}</p>
     <div style="text-align:center"><div class="sub">${t("yourCode")}</div><div class="code">${esc(acc.code || "····")}</div></div>
     <div class="linksteps">${t("linkSteps")(acc.code || "KOD").map((s2, i) => `<div class="ls"><i>${i + 1}</i><div>${s2}</div></div>`).join("")}</div>
-    <div class="btns mt"><a class="btn main" href="steam://connect/${ADDRESS}">${I.play} ${t("connect")}</a></div>
+    ${ADDRESS ? `<div class="btns mt"><a class="btn main" href="steam://connect/${ADDRESS}">${I.play} ${t("connect")}</a></div>` : ""}
     <p class="dim" style="font-size:12px;margin-top:12px">${t("pending")}</p></div>`;
   const gp = p ? p.pts || 0 : 0, gOk = gp >= G_MIN, gOn = !!(steam && PROF[steam]?.show_badge);
   const myRank = rankName(gp), bt = myRank[0] === "G" ? "" : "b" + (gOk ? myRank[0] : "H");
@@ -3445,19 +3480,30 @@ function onScroll(){
   $("#totop").classList.toggle("show", y > 600);
 }
 addEventListener("scroll", onScroll, {passive: true});
-// fon: uchqunlar (canvas)
+// fon: uchqunlar, yangi yilda — qor (canvas)
+const nyAuto = () => { const d = new Date(), k = (d.getMonth() + 1) * 100 + d.getDate(); return k >= 1215 || k <= 114; };
+let NY = nyAuto();   // sozlama kelgach nySync() yangilaydi
+document.documentElement.classList.toggle("ny", NY);
 (function embers(){
   const cv = $("#fx"); if (!cv || RM) return;
-  const cx = cv.getContext("2d"); let W, H, P = [];
+  const cx = cv.getContext("2d"); let W, H, P = [], snow = NY;
   const size = () => { const d = Math.min(devicePixelRatio || 1, 2); W = cv.width = innerWidth * d; H = cv.height = innerHeight * d; cv.style.width = innerWidth + "px"; cv.style.height = innerHeight + "px";
-    const n = Math.round(Math.min(70, innerWidth / 22)); P = Array.from({length: n}, () => mk(true)); };
-  const mk = init => ({x: Math.random() * W, y: init ? Math.random() * H : H + 10, r: (Math.random() * 1.6 + .4) * (devicePixelRatio || 1), v: Math.random() * .35 + .12, w: Math.random() * 2 * Math.PI, a: Math.random() * .5 + .2, h: Math.random() < .75 ? 30 : 0});
+    const n = Math.round(snow ? Math.min(130, innerWidth / 11) : Math.min(70, innerWidth / 22)); P = Array.from({length: n}, () => mk(true)); };
+  const mk = init => snow ? mkS(init) : ({x: Math.random() * W, y: init ? Math.random() * H : H + 10, r: (Math.random() * 1.6 + .4) * (devicePixelRatio || 1), v: Math.random() * .35 + .12, w: Math.random() * 2 * Math.PI, a: Math.random() * .5 + .2, h: Math.random() < .75 ? 30 : 0});
+  // z — uzoqlik: yaqin parchalar katta, tez va yorug'roq
+  const mkS = init => { const d = Math.min(devicePixelRatio || 1, 2), z = Math.random(); return {x: Math.random() * W, y: init ? Math.random() * H : -10, r: (z * z * 2.6 + .7) * d, v: (z * 1.3 + .45) * d, w: Math.random() * 6.283, a: z * .55 + .25, s: (z * .7 + .2) * d}; };
   addEventListener("resize", size); size();
   let last = 0;
   (function tick(now){
     requestAnimationFrame(tick);
     if (document.hidden || now - last < 33) return; last = now;
+    if (snow !== NY) { snow = NY; size(); }
     cx.clearRect(0, 0, W, H);
+    if (snow) {
+      cx.shadowBlur = 0; cx.fillStyle = "#eaf4ff";
+      for (const p of P) { p.y += p.v; p.w += .015; p.x += Math.sin(p.w) * p.s; if (p.y > H + 10) Object.assign(p, mk(false)); cx.globalAlpha = p.a; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.283); cx.fill(); }
+      cx.globalAlpha = 1; return;
+    }
     for (const p of P){
       p.y -= p.v * (devicePixelRatio || 1); p.w += .02; p.x += Math.sin(p.w) * .3;
       if (p.y < -10) Object.assign(p, mk(false));
@@ -3472,7 +3518,113 @@ addEventListener("scroll", onScroll, {passive: true});
 let SET = {};   // discount {percent, until, label} · prizes [{place, prize}] · season {ends} · announce {text}
 async function loadSettings(){
   if (!sb) return;
-  try { const r = await sb.from("settings").select("key,value"); if (!r.error) SET = Object.fromEntries(r.data.map(x => [x.key, x.value])); } catch (e) {}
+  try { const r = await sb.from("settings").select("key,value"); if (!r.error) { SET = Object.fromEntries(r.data.map(x => [x.key, x.value])); srvSync(); nySync(); } } catch (e) {}
+}
+/* ===================================================================== serverlar (admin → Serverlar) */
+// SET.servers = {list: [{addr, name, tag, main}]} · holat: D.ext = {t, servers: {addr: {on, name, map, p, max, ping}}} (telegram/cw_servers.py)
+const L3 = (uz, ru, en) => LANG === "ru" ? ru : LANG === "en" ? en : uz;
+const srvList = () => Array.isArray(SET.servers?.list) ? SET.servers.list.filter(v => SRV_RE.test(v?.addr || "")) : [];
+const SRV_RE = /^[a-z0-9][a-z0-9.-]{2,80}:\d{2,5}$/i;
+const srvMain = () => { const l = srvList(); return l.find(v => v.main) || l[0] || null; };
+function srvSync(){   // asosiy server manzili: bosh sahifa, "Hozir o'ynash", /link qadamlari
+  ADDRESS = srvMain()?.addr || "";
+  ["uz", "ru", "en"].forEach(l => { const h = T[l]?.how?.[1]; if (h) h[1] = h[1].replace(/connect .*$/, "connect " + (ADDRESS || "IP:port")); });
+}
+function srvStat(addr){
+  const e = D?.ext, v = e?.servers?.[addr], m = D?.server;
+  if (v && Date.now() / 1000 - (e.t || 0) < 600) return v.on ? {st: "on", name: v.name, map: v.map, p: +v.p || 0, max: +v.max || 0, pl: Array.isArray(v.pl) ? v.pl : []} : {st: "off"};
+  if (addr && addr === ADDRESS && m?.online) return {st: "on", name: m.name, map: m.map, p: m.count || 0, max: m.max || 10, pl: (m.players || []).map(p => ({n: p.name, f: p.k ?? p.frags}))};
+  return {st: "na"};
+}
+function srvHTML(){
+  const l = srvList(); if (!l.length) return "";
+  const M = srvMain(), st = l.map(v => srvStat(v.addr)), tot = st.reduce((a, q) => a + (q.p || 0), 0), onl = st.filter(q => q.st === "on").length;
+  return `<section class="srvs"><div class="srvh"><h3>${L3("Serverlar", "Серверы", "Servers")}</h3>
+    <span class="srvsum">${onl ? `<i></i>${onl}/${l.length} ${L3("onlayn", "онлайн", "online")} · ${tot} ${L3("o'yinchi", "игроков", "players")}` : `${l.length} ${L3("ta server", "серв.", "servers")}`}</span></div>
+    <div class="srvl">${l.map((v, i) => srvCard(v, st[i], v === M)).join("")}</div></section>`;
+}
+const srvState = q => ({on: L3("Onlayn", "Онлайн", "Online"), off: L3("Oflayn", "Офлайн", "Offline"), na: L3("Holat noma'lum", "Нет данных", "No data")}[q.st]);
+const srvOpen = new Set();   // niklari ochilgan kartalar (qayta chizilganda ham ochiq qoladi)
+function srvTog(a){ srvOpen.has(a) ? srvOpen.delete(a) : srvOpen.add(a); srvPaint(); }
+function srvCard(v, q, main){
+  const img = safeUrl(mapImg(q.map || "")), on = q.st === "on", pl = on ? (q.pl || []).filter(p => p?.n).slice(0, 32) : [], a = esc(v.addr);
+  const pc = on && q.max ? Math.min(100, Math.round(100 * q.p / q.max)) : 0, open = pl.length > 0 && srvOpen.has(v.addr);
+  const num = `<span class="srvnum"><b>${on ? q.p : "—"}</b>${on && q.max ? `<i>/${q.max}</i>` : ""}</span><span class="srvbar"><i style="width:${pc}%"></i></span>`;
+  return `<article class="srv ${q.st} ${main ? "main" : ""}">${img ? `<div class="srvbg" style="background-image:url('${img}')"></div>` : ""}
+    <div class="srvrow">
+      <div class="srvpic">${img ? `<img src="${img}" alt="" loading="lazy">` : `<span>CW</span>`}</div>
+      <div class="srvinf"><h4>${esc(v.name || q.name || v.addr)}</h4><p><span class="srvst"><i></i>${srvState(q)}</span>${on && q.map ? `<span>${esc(q.map)}</span>` : ""}${v.tag ? `<span class="srvtag">${esc(v.tag)}</span>` : ""}</p></div>
+      <button type="button" class="srva" title="${L3("Nusxalash", "Скопировать", "Copy")}" onclick="copy('connect ${a}')"><span>${a}</span>${I.copy}</button>
+      ${pl.length ? `<button type="button" class="srvcnt" aria-expanded="${open}" title="${t("players")}" onclick="srvTog('${a}')">${num}</button>` : `<div class="srvcnt" title="${t("players")}">${num}</div>`}
+      <a class="srvgo" href="steam://connect/${a}">${t("connect")}</a>
+    </div>${open ? `<div class="srvpl">${pl.map(p => `<span>${esc(p.n)}${p.f != null && Number.isFinite(+p.f) ? `<b>${+p.f}</b>` : ""}</span>`).join("")}</div>` : ""}</article>`;
+}
+function srvPaint(){ const b = $("#srvbox"); if (b) b.innerHTML = srvHTML(); const a = $("#srvadm"); if (a && !a.querySelector("form")) a.innerHTML = srvAdmList(); }
+async function loadExt(){ if (!sb || !D) return; try { const r = await sb.from("cw_feed").select("row").eq("kind", "bans").eq("k", "servers").maybeSingle(); if (r.data?.row) { D.ext = r.data.row; srvPaint(); } } catch (e) {} }
+setInterval(() => { if (!document.hidden && ["#/", "#/admin", ""].includes(curRoute() || "")) loadExt(); }, 20000);
+// ---- admin
+function srvAdmin(){
+  return `<form class="srvip" onsubmit="event.preventDefault();srvMainIp()"><label>${L3("Bosh sahifadagi IP (asosiy server)", "IP на главной (основной сервер)", "Home page IP (main server)")}<input id="svm" maxlength="90" value="${esc(ADDRESS)}" placeholder="1.2.3.4:27015" autocomplete="off"></label><button class="btn main" type="submit">${x("save")}</button></form>
+    <h3 class="mt2">＋ ${L3("Yangi server", "Новый сервер", "New server")}</h3><form class="form2" onsubmit="event.preventDefault();srvAdd()"><div class="row2">
+      <div class="field"><label>IP:port<input id="sva" required maxlength="90" placeholder="198.163.204.190:27031" autocomplete="off"></label></div>
+      <div class="field"><label>${L3("Nomi (bo'sh = serverning o'z nomi)", "Название (пусто = имя сервера)", "Name (empty = server's own name)")}<input id="svn" maxlength="60" autocomplete="off"></label></div>
+      <div class="field"><label>${L3("Belgi", "Метка", "Tag")}<input id="svt" maxlength="16" value="CLANWAR" autocomplete="off"></label></div></div>
+    <div class="btns"><button class="btn gold" type="submit">＋ ${L3("Server qo'shish", "Добавить сервер", "Add server")}</button></div></form>
+    <div id="srvadm" class="mt">${srvAdmList()}</div>
+    <p class="sub mt" style="font-size:13px">${L3("Server o'chirilsa, bosh sahifadan ham yo'qoladi. ★ — asosiy server: «Hozir o'ynash» tugmasi va yuqoridagi IP shu serverniki.", "Удалённый сервер исчезает и с главной. ★ — основной: кнопка «Играть» и IP вверху ведут на него.", "A removed server also disappears from the home page. ★ is the main one: the Play button and the IP at the top use it.")}</p>`;
+}
+function srvAdmList(){
+  const l = srvList(), M = srvMain();
+  return l.length ? l.map((v, i) => { const q = srvStat(v.addr); return `<div class="srvadmr ${q.st}" id="srvr${i}"><span class="srvst"><i></i></span><div><b>${esc(v.name || q.name || v.addr)}</b><small>${esc(v.addr)}${v.tag ? " · " + esc(v.tag) : ""}${q.st === "on" ? ` · ${q.p}/${q.max} · ${esc(q.map)}` : ""}</small></div>
+    <div class="btns"><button type="button" class="btn sm ghost" title="${L3("Tahrirlash", "Изменить", "Edit")}" onclick="srvEdit(${i})">✎</button><button type="button" class="btn sm ${v === M ? "gold" : "ghost"}" title="${L3("Asosiy", "Основной", "Main")}" onclick="srvSetMain(${i})">★</button>${i ? `<button type="button" class="btn sm ghost" title="↑" onclick="srvUp(${i})">↑</button>` : ""}<button type="button" class="btn sm ghost" onclick="srvDel(${i})">✕ ${L3("O'chirish", "Удалить", "Remove")}</button></div></div>`; }).join("")
+    : `<div class="empty">${L3("Server yo'q — bosh sahifada ham ko'rinmaydi.", "Серверов нет — на главной тоже ничего нет.", "No servers — nothing is shown on the home page.")}</div>`;
+}
+async function srvSave(list){ await saveSetting("servers", {list}); srvSync(); const a = $("#srvadm"); if (a) a.innerHTML = srvAdmList(); const m = $("#svm"); if (m) m.value = ADDRESS; srvPaint(); }
+// kiritilgan manzilni tekshiradi; i — tahrirlanayotgan qator (o'zi bilan takror hisoblanmaydi)
+function srvAddr(raw, l, i = -1){
+  const addr = String(raw).trim().replace(/^(steam:\/\/)?connect[\/ ]+/i, ""), port = +addr.split(":")[1];
+  if (!SRV_RE.test(addr) || port < 1 || port > 65535) { toast(L3("Manzil noto'g'ri (masalan 1.2.3.4:27015)", "Неверный адрес (пример 1.2.3.4:27015)", "Invalid address (e.g. 1.2.3.4:27015)")); return null; }
+  if (l.some((v, k) => k !== i && v.addr.toLowerCase() === addr.toLowerCase())) { toast(L3("Bu server ro'yxatda bor", "Этот сервер уже в списке", "This server is already listed")); return null; }
+  return addr;
+}
+function srvMainIp(){
+  const l = srvList().map(v => ({...v})), i = l.findIndex(v => v.addr === ADDRESS), addr = srvAddr($("#svm").value, l, i); if (!addr) return;
+  if (i < 0) l.unshift({addr, name: "", tag: "CLANWAR", main: true}); else l[i].addr = addr;
+  srvSave(l);
+}
+function srvEdit(i){
+  const v = srvList()[i], r = $("#srvr" + i); if (!v || !r) return;
+  r.innerHTML = `<form class="srved" onsubmit="event.preventDefault();srvEditSave(${i})"><input id="eda" value="${esc(v.addr)}" maxlength="90" aria-label="IP:port"><input id="edn" value="${esc(v.name || "")}" maxlength="60" placeholder="${L3("Nomi", "Название", "Name")}"><input id="edt" value="${esc(v.tag || "")}" maxlength="16" placeholder="${L3("Belgi", "Метка", "Tag")}"><button class="btn sm gold" type="submit">${x("save")}</button><button class="btn sm ghost" type="button" onclick="$('#srvadm').innerHTML=srvAdmList()">✕</button></form>`;
+  $("#eda").focus();
+}
+function srvEditSave(i){
+  const l = srvList().map(v => ({...v})), addr = srvAddr($("#eda").value, l, i); if (!addr) return;
+  Object.assign(l[i], {addr, name: $("#edn").value.trim(), tag: $("#edt").value.trim()}); srvSave(l);
+}
+function srvAdd(){
+  const l = srvList().map(v => ({...v})), addr = srvAddr($("#sva").value, l); if (!addr) return;
+  l.push({addr, name: $("#svn").value.trim(), tag: $("#svt").value.trim(), main: !l.length});
+  $("#sva").value = $("#svn").value = ""; srvSave(l);
+}
+function srvDel(i){
+  const l = srvList().map(v => ({...v})), v = l[i]; if (!v || !confirm(L3(`${v.name || v.addr} o'chirilsinmi?`, `Удалить ${v.name || v.addr}?`, `Remove ${v.name || v.addr}?`))) return;
+  l.splice(i, 1); if (l.length && !l.some(z => z.main)) l[0].main = true; srvSave(l);
+}
+function srvSetMain(i){ srvSave(srvList().map((v, k) => ({...v, main: k === i}))); }
+function srvUp(i){ const l = srvList().map(v => ({...v})); [l[i - 1], l[i]] = [l[i], l[i - 1]]; srvSave(l); }
+/* ===================================================================== yangi yil bezagi (15-dekabr – 14-yanvar; admin → E'lon) */
+function nySync(){ const m = SET.xmas?.mode; NY = m === "on" || (m !== "off" && nyAuto()); document.documentElement.classList.toggle("ny", NY); }
+const nyCap = () => NY ? `<svg class="nycap" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V13C1170 30 1140 9 1105 16S1040 35 1000 20 930 8 890 18 820 33 780 17 700 9 660 20 590 36 550 18 470 7 430 17 360 31 320 18 240 8 200 19 130 34 90 17 30 9 0 19Z"/></svg>` : "";
+function nyChip(){
+  if (!NY) return "";
+  const n = new Date(), y = n.getMonth() < 6 ? n.getFullYear() : n.getFullYear() + 1, ms = new Date(y, 0, 1) - n;
+  if (ms <= 0) return `<div class="nychip">❄ ${L3(`${y}-yil muborak!`, `С Новым ${y} годом!`, `Happy New Year ${y}!`)}</div>`;
+  const d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5);
+  return `<div class="nychip">❄ ${y} · ${d ? `${d} ${x("d")} ` : ""}${h} ${x("h")} ${L3("qoldi", "осталось", "left")}</div>`;
+}
+function nyAdmin(){
+  const m = SET.xmas?.mode || "auto";
+  return `<h3 class="mt2">❄ ${L3("Yangi yil bezagi", "Новогоднее оформление", "New Year theme")}</h3><div class="btns">${[["auto", L3("Avto (15-dek – 14-yan)", "Авто (15 дек – 14 янв)", "Auto (Dec 15 – Jan 14)")], ["on", L3("Yoqilgan", "Включено", "On")], ["off", L3("O'chirilgan", "Выключено", "Off")]].map(([k, n]) => `<button type="button" class="btn sm ${m === k ? "gold" : "ghost"}" onclick="saveSetting('xmas',{mode:'${k}'}).then(()=>{nySync();render(false)})">${n}</button>`).join("")}</div>`;
 }
 const PRIZES_DEFAULT = {
   uz: [{place: 1, prize: "Admin — 30 kun + shaxsiy prefiks"}, {place: 2, prize: "Admin — 7 kun"}, {place: 3, prize: "Moder — 30 kun"}, {place: "MVP", prize: "Moder — 7 kun"}],
@@ -3486,7 +3638,7 @@ const X = {
     myT: "Murojaatlarim", noT: "Hali murojaat yo'q", needLogin: "Yordam uchun avval akkauntga kiring.", reply: "Javob yozing…", close: "Yopish", closed: "Yopilgan",
     stt: {open: "ochiq", answered: "javob berildi", closed: "yopilgan"}, admin: "Admin", you: "Siz", pick: "Chapdan murojaatni tanlang",
     aT: "Admin panel", aL: "Chegirma, huquq berish, ban, sovrinlar, support va e'lon.", noAccess: "Bu sahifa faqat sayt adminlari uchun.",
-    tabs: ["Panel", "Tariflar va to'lov", "Huquq berish", "Ban", "Sovrinlar", "Support", "E'lon", "Banlar ro'yxati", "Sayt adminlari", "Premium buyurtmalar", "Statistika", "Reklama", "Foydalanuvchilar", "Shikoyatlar"],
+    tabs: ["Panel", "Tariflar va to'lov", "Huquq berish", "Ban", "Sovrinlar", "Support", "E'lon", "Banlar ro'yxati", "Sayt adminlari", "Premium buyurtmalar", "Statistika", "Reklama", "Foydalanuvchilar", "Shikoyatlar", "Serverlar"],
     loadBans: "Banlarni yuklash", rebans: "Qayta ban", noBansA: "Faol ban yo'q", accs: "Saytdagi akkauntlar", pend: "Kutilayotgan buyruqlar",
     disc: "Chegirma (%)", until: "Tugash sanasi", label: "Yozuv (masalan: Sezon ochilishi!)", save: "Saqlash", saved: "Saqlandi", off: "Chegirmani o'chirish",
     steam: "SteamID", level: "Daraja", days: "Kun (0 = abadiy)", nick: "Nik", grant: "Huquq berish", remove: "Huquqni olish", list: "Adminlar ro'yxati",
@@ -3500,7 +3652,7 @@ const X = {
     myT: "Мои обращения", noT: "Обращений пока нет", needLogin: "Чтобы написать в поддержку, войдите в аккаунт.", reply: "Напишите ответ…", close: "Закрыть", closed: "Закрыто",
     stt: {open: "открыто", answered: "есть ответ", closed: "закрыто"}, admin: "Админ", you: "Вы", pick: "Выберите обращение слева",
     aT: "Админ-панель", aL: "Скидки, выдача прав, баны, призы, поддержка и объявления.", noAccess: "Страница только для админов сайта.",
-    tabs: ["Панель", "Тарифы и оплата", "Выдача прав", "Бан", "Призы", "Поддержка", "Объявление", "Список банов", "Админы сайта", "Premium заказы", "Статистика", "Реклама", "Пользователи", "Жалобы"],
+    tabs: ["Панель", "Тарифы и оплата", "Выдача прав", "Бан", "Призы", "Поддержка", "Объявление", "Список банов", "Админы сайта", "Premium заказы", "Статистика", "Реклама", "Пользователи", "Жалобы", "Серверы"],
     loadBans: "Загрузить баны", rebans: "Перебанить", noBansA: "Активных банов нет", accs: "Аккаунтов на сайте", pend: "Ожидают выполнения",
     disc: "Скидка (%)", until: "Действует до", label: "Подпись (например: Открытие сезона!)", save: "Сохранить", saved: "Сохранено", off: "Выключить скидку",
     steam: "SteamID", level: "Уровень", days: "Дней (0 = навсегда)", nick: "Ник", grant: "Выдать права", remove: "Снять права", list: "Список админов",
@@ -3513,7 +3665,7 @@ const X = {
     myT: "My requests", noT: "No requests yet", needLogin: "Sign in to write to support.", reply: "Write a reply…", close: "Close", closed: "Closed",
     stt: {open: "open", answered: "answered", closed: "closed"}, admin: "Admin", you: "You", pick: "Choose a request on the left",
     aT: "Admin panel", aL: "Discounts, privileges, bans, prizes, support and announcements.", noAccess: "This page is for site admins only.",
-    tabs: ["Dashboard", "Plans and payment", "Grant rights", "Ban", "Prizes", "Support", "Announcement", "Ban list", "Site admins", "Premium orders", "Statistics", "Ads", "Users", "Reports"],
+    tabs: ["Dashboard", "Plans and payment", "Grant rights", "Ban", "Prizes", "Support", "Announcement", "Ban list", "Site admins", "Premium orders", "Statistics", "Ads", "Users", "Reports", "Servers"],
     loadBans: "Load bans", rebans: "Re-ban", noBansA: "No active bans", accs: "Accounts on the site", pend: "Pending",
     disc: "Discount (%)", until: "Valid until", label: "Label (e.g. Season opening!)", save: "Save", saved: "Saved", off: "Turn off discount",
     steam: "SteamID", level: "Level", days: "Days (0 = forever)", nick: "Nick", grant: "Grant rights", remove: "Remove rights", list: "Admin list",
@@ -3541,6 +3693,8 @@ function discounted(price){
 /* --- jonli panel (radar o'rniga) */
 function pingBars(ms){ const c = ms < 60 ? "g" : ms < 120 ? "y" : "r", f = ms < 60 ? 4 : ms < 120 ? 3 : ms < 200 ? 2 : 1;
   return `<span class="ping ${c}" title="${ms} ms">${[1, 2, 3, 4].map(i => `<i class="${i <= f ? "f" : ""}"></i>`).join("")}</span>`; }
+// server o'chiq yoki ma'lumot eski bo'lsa — bo'sh taxta ko'rsatilmaydi
+const liveBox = () => D?.server?.online ? livePanel() : "";
 function livePanel(){
   const s = D?.server || {}, L = s.live || {}, pl = s.players || [], max = s.max || 10, on = !!s.online;
   const active = ["knife", "knife_vote", "lo3", "live", "halftime"].includes(L.state);
@@ -3559,7 +3713,7 @@ function livePanel(){
     ${pl.length ? `<div class="lplayers">${pl.map(p => { const pr = IDX.sorted.find(q => q.name === p.name);
         return `<a class="lprow" ${pr ? `href="/p/${slug(pr.id)}"` : ""}><span class="pcell">${pr ? shield(pr.pts, pr.matches) : avatar(p.name)}<span class="nm">${esc(p.name)}</span></span><b class="num">${p.frags}</b>${pingBars(p.ping)}</a>`; }).join("")}</div>`
       : `<div class="empty" style="padding:14px 0 4px">${x("noOne")}</div>`}
-    <div class="lfoot"><span>${esc(IP_ADDR)}</span>${on ? `<a class="btn sm main" href="steam://connect/${IP_ADDR}">▶ ${t("connect")}</a>` : ""}<span>${s.updated ? x("upd") + " " + ago(s.updated) : ""}</span></div>
+    <div class="lfoot"><span>${esc(ADDRESS)}</span>${on ? `<a class="btn sm main" href="steam://connect/${ADDRESS}">▶ ${t("connect")}</a>` : ""}<span>${s.updated ? x("upd") + " " + ago(s.updated) : ""}</span></div>
   </div>`;
 }
 
@@ -3577,7 +3731,9 @@ function tickCountdown(){
   });
 }
 setInterval(tickCountdown, 1000);
+// sezon tugagan (yoki sana qo'yilmagan) bo'lsa — chiqmaydi; admin → Sovrinlar da yangi sana qo'yilsa qaytadi
 function prizesBlock(){
+  if (!(Date.parse((SET.season?.ends || "") + "T23:59:59") > Date.now())) return "";
   const list = (SET.prizes && SET.prizes.length ? SET.prizes : PRIZES_DEFAULT[LANG]);
   const medal = pl => ({1: "🥇", 2: "🥈", 3: "🥉", MVP: "⭐"}[pl] || "🎁");
   return `<div class="card mt2 przcard"><h3>🏆 <span>${x("prizesT")}</span></h3><p class="sub" style="margin:-6px 0 14px">${x("prizesL")}</p>
@@ -3998,8 +4154,8 @@ function pageAdmin(){
   if (!sb || !ME) return `<div class="card auth"><div class="big">🛡</div><h2 class="title">${x("aT")}</h2><p class="lead" style="margin:0 auto 16px">${x("needLogin")}</p><a class="btn main" href="/me">${t("login")}</a></div>`;
   if (!ME.admin) return `<div class="card empty">${x("noAccess")}</div>`;
   const ru = LANG === "ru", names = x("tabs"), openT = TK.list.filter(t2 => t2.status === "open").length;
-  const ICO = ["📊", "🛒", "🛡", "⛔", "🏆", "💬", "📢", "📋", "👤", "👑", "📈", "🪧", "👥", "🚩"];
-  const GROUPS = [[ru ? "Обзор" : LANG === "en" ? "Overview" : "Umumiy", [0, 10]], [ru ? "Сервер" : LANG === "en" ? "Server" : "Server", [13, 2, 3, 7, 6]], [ru ? "Сайт" : LANG === "en" ? "Website" : "Sayt", [12, 1, 9, 11, 4, 8]], [ru ? "Поддержка" : LANG === "en" ? "Support" : "Yordam", [5]]];
+  const ICO = ["📊", "🛒", "🛡", "⛔", "🏆", "💬", "📢", "📋", "👤", "👑", "📈", "🪧", "👥", "🚩", "🖥"];
+  const GROUPS = [[ru ? "Обзор" : LANG === "en" ? "Overview" : "Umumiy", [0, 10]], [ru ? "Сервер" : LANG === "en" ? "Server" : "Server", [14, 13, 2, 3, 7, 6]], [ru ? "Сайт" : LANG === "en" ? "Website" : "Sayt", [12, 1, 9, 11, 4, 8]], [ru ? "Поддержка" : LANG === "en" ? "Support" : "Yordam", [5]]];
   const side = `<aside class="aside">${GROUPS.map(([g, ids]) => `<div class="ag">${g}</div>${ids.map(i => `<button type="button" class="${i === aTab ? "on" : ""}" onclick="aTab=${i};render(false);bindAdmin()"><i>${ICO[i]}</i><span>${names[i]}</span>${i === 5 && openT ? `<em>${openT}</em>` : ""}${i === 13 && RPT.open ? `<em>${RPT.open}</em>` : ""}</button>`).join("")}`).join("")}</aside>`;
   const d = SET.discount || {}, pr = (SET.prizes && SET.prizes.length ? SET.prizes : PRIZES_DEFAULT[LANG]);
   const steamIn = id => `<div class="field"><label>${x("steam")}<input id="${id}" placeholder="STEAM_0:1:123456789" required title="STEAM_0:1:123 · STEAM_1:… · [U:1:…] · 7656119…"></label></div>`;
@@ -4023,7 +4179,7 @@ function pageAdmin(){
       <div class="field"><label>${x("ann")}<textarea id="an" rows="2" maxlength="200" placeholder="${ru ? "Например: Турнир в субботу в 20:00!" : LANG === "en" ? "For example: Tournament on Saturday at 20:00!" : "Masalan: Shanba kuni 20:00 da turnir!"}">${esc(SET.announce?.text || "")}</textarea></label></div>
       <div class="sub" style="font-size:12.5px;margin:-4px 0 10px">${SET.announce?.text ? `✓ ${ru ? "Сейчас на сайте:" : LANG === "en" ? "Now on the site:" : "Hozir saytda:"} <b style="color:var(--text)">📣 ${esc(SET.announce.text)}</b>` : `⚪ ${ru ? "Объявления нет — напишите текст и нажмите «Сохранить»" : LANG === "en" ? "No announcement — write the text and press “Save”" : "E'lon yo'q — matn yozib «Saqlash» ni bosing"}`}</div>
       <div class="btns"><button class="btn main" type="submit">${x("save")}</button>${SET.announce?.text ? `<button class="btn ghost" type="button" onclick="saveSetting('announce',{text:''}).then(()=>render(false))">✕ ${ru ? "Убрать" : LANG === "en" ? "Remove" : "Olib tashlash"}</button>` : ""}</div></form>
-      <form class="form2 mt2" onsubmit="event.preventDefault();act('say',{text:$('#sy').value.trim()})"><div class="field"><label>${x("annSay")}<input id="sy" maxlength="120" required></label></div><button class="btn" type="submit">${x("sendSrv")}</button></form>`
+      <form class="form2 mt2" onsubmit="event.preventDefault();act('say',{text:$('#sy').value.trim()})"><div class="field"><label>${x("annSay")}<input id="sy" maxlength="120" required></label></div><button class="btn" type="submit">${x("sendSrv")}</button></form>${nyAdmin()}`
 ,
     () => `<div class="btns"><button class="btn main" onclick="loadBanList()">🔄 ${x("loadBans")}</button></div><div id="banl" class="mt">${banListHTML()}</div>`
 ,
@@ -4046,7 +4202,8 @@ function pageAdmin(){
     () => `<div id="astat">${statsHTML()}</div>`,
     () => adsAdminHTML(),
     () => usersAdminHTML(),
-    () => reportsAdminHTML()
+    () => reportsAdminHTML(),
+    () => srvAdmin()
   ][aTab]();
   return `<div class="ahead"><div><div class="eyebrow" style="color:var(--gold)">CWHUB · ADMIN</div><h2 class="title" style="margin:6px 0 2px">🛡 ${x("aT")}</h2><p class="sub" style="margin:0">${x("aL")}</p></div>
       <div class="ahk"><span><b>${D?.server?.count || 0}</b>${ru ? "онлайн" : LANG === "en" ? "online" : "onlayn"}</span><span><b>${openT}</b>${ru ? "обращений" : LANG === "en" ? "tickets" : "murojaat"}</span><span><b>${ALOG.filter(a => a.status === "pending").length}</b>${ru ? "в очереди" : LANG === "en" ? "in queue" : "navbatda"}</span></div></div>
@@ -4201,6 +4358,7 @@ async function bindAdmin(){
   if (aTab === 9) { loadPremOrders(); loadPromos(); }
   if (aTab === 10) loadStats();
   if (aTab === 12) loadUsers();
+  if (aTab === 14) loadExt();
   loadReports();
 }
 async function bindSupport(){ if (!sb || !ME) return; await myChat(); render(false); scrollThread(); }
@@ -4286,14 +4444,14 @@ async function chatDel(id){ const r = await sb.from("chat_messages").delete().eq
 const ROUTES = ["#/", "#/top", "#/matches", "#/ranks", "#/rules", "#/bans", "#/premium"];
 function renderNav(){
   const h = curRoute() || "#/";
-  const isOn = i => h === ROUTES[i] || (i === 1 && /^#\/(p|vs)\//.test(h)) || (i === 2 && h.startsWith("#/m/"));
+  const isOn = i => h === ROUTES[i] || (i === 1 && /^#\/((p|vs)\/|(ranks|unvonlar)$)/.test(h)) || (i === 2 && h.startsWith("#/m/"));
   // asosiylari ko'rinib turadi, qolgani — "Ko'proq" menyusida (sarlavha bir qatorga sig'sin)
   const link = (href, label, on) => `<a href="${href}" class="${on ? "on" : ""}">${label}</a>`;
-  const extra = [link("/unvonlar", `🎖 ${LANG === "ru" ? "Звания" : LANG === "en" ? "Ranks" : "Unvonlar"}`, h === "#/unvonlar"), link("/adminlar", `🛡 ${LANG === "ru" ? "Админы" : LANG === "en" ? "Staff" : "Adminlar"}`, h === "#/adminlar"), link("/rules", t("nav")[4], isOn(4)), link("/bans", t("nav")[5], isOn(5)),
+  const extra = [link("/adminlar", `🛡 ${LANG === "ru" ? "Админы" : LANG === "en" ? "Staff" : "Adminlar"}`, h === "#/adminlar"), link("/rules", t("nav")[4], isOn(4)), link("/bans", t("nav")[5], isOn(5)),
     link("/support", LANG === "ru" ? "Поддержка" : LANG === "en" ? "Support" : "Yordam", h === "#/support"), link("/privacy", LANG === "ru" ? "Конфиденциальность" : LANG === "en" ? "Privacy" : "Maxfiylik", h === "#/privacy")]
     .concat(ME?.admin ? [link("/admin", "🛡 Admin", h === "#/admin")] : []);
   const extraOn = isOn(4) || isOn(5) || h === "#/support" || h === "#/admin";
-  $("#nav").innerHTML = [0, 1, 2, 3].map(i => link(ROUTES[i].slice(1), t("nav")[i], isOn(i))).join("")
+  $("#nav").innerHTML = [0, 1, 2].map(i => link(ROUTES[i].slice(1), t("nav")[i], isOn(i))).join("")
     + link("/chat", "💬 Chat", h === "#/chat")
     + link("/lobby", `🎮 Lobby<span class="nsoon" title="${LANG === "ru" ? "скоро" : LANG === "en" ? "soon" : "tez orada"}">${LANG === "ru" ? "скоро" : LANG === "en" ? "soon" : "soon"}</span>`, h === "#/lobby")
     + `<div class="more" onmouseleave="this.classList.remove('open')"><button type="button" class="${extraOn ? "on" : ""}" onclick="this.parentNode.classList.toggle('open')">${LANG === "ru" ? "Ещё" : LANG === "en" ? "More" : "Ko'proq"}<i>▾</i></button><div class="menu">${extra.join("")}</div></div>`
@@ -4310,7 +4468,7 @@ function renderNav(){
   document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.l === LANG));
   document.documentElement.lang = LANG;
   $("#fabout").textContent = t("about"); $("#f1").textContent = t("f1"); $("#f2").textContent = t("f2");
-  $("#fl1").innerHTML = [0, 1, 2, 3].map(i => `<a href="${ROUTES[i].slice(1)}">${t("nav")[i]}</a>`).join("");
+  $("#fl1").innerHTML = [0, 1, 2].map(i => `<a href="${ROUTES[i].slice(1)}">${t("nav")[i]}</a>`).join("");
   $("#fl2").innerHTML = `<a href="/privacy">🔒 ${pv("t")}</a><a href="${ROUTES[4].slice(1)}">${t("nav")[4]}</a><a href="${ROUTES[5].slice(1)}">${t("nav")[5]}</a><a href="/premium">👑 ${pt("nav")}</a><a href="/support">${x("supT")}</a><a href="/register">${t("authT")}</a><a href="#" onclick="installApp();return false">📲 ${LANG === "ru" ? "Установить на телефон" : LANG === "en" ? "Install on your phone" : "Telefonga o'rnatish"}</a>`;
   const shopBot = SHOP().bot || SHOP_DEFAULT.bot; $("#fshop").textContent = "@" + shopBot; $("#fshop").href = "https://t.me/" + shopBot;
   $("#fbot").textContent = "@" + botName(); $("#fbot").href = "https://t.me/" + botName();
@@ -4318,13 +4476,13 @@ function renderNav(){
 // har sahifaga o'z sarlavhasi va canonical havolasi (qidiruv tizimlari uchun)
 function setSeo(h){
   const ru = LANG === "ru", base = "CWhub.uz", T = {"#/": ru ? "CS 1.6 ClanWar сервер Узбекистан | PTS рейтинг" : LANG === "en" ? "CS 1.6 ClanWar server Uzbekistan | PTS rating" : "CS 1.6 ClanWar server O'zbekiston | PTS reyting",
-    "#/top": ru ? "Рейтинг игроков" : LANG === "en" ? "Player rating" : "O'yinchilar reytingi", "#/matches": ru ? "Матчи" : LANG === "en" ? "Matches" : "Matchlar", "#/ranks": ru ? "Ранги" : LANG === "en" ? "Ranks" : "Ranklar", "#/rules": ru ? "Правила" : LANG === "en" ? "Rules" : "Qoidalar",
+    "#/top": ru ? "Рейтинг игроков" : LANG === "en" ? "Player rating" : "O'yinchilar reytingi", "#/matches": ru ? "Матчи" : LANG === "en" ? "Matches" : "Matchlar", "#/ranks": L3("Rank va unvonlar", "Ранги и звания", "Ranks and titles"), "#/unvonlar": L3("Rank va unvonlar", "Ранги и звания", "Ranks and titles"), "#/rules": ru ? "Правила" : LANG === "en" ? "Rules" : "Qoidalar",
     "#/bans": ru ? "Баны" : LANG === "en" ? "Bans" : "Banlar", "#/premium": ru ? "Магазин" : LANG === "en" ? "Shop" : "Do'kon", "#/chat": ru ? "Общий чат" : LANG === "en" ? "Global chat" : "Umumiy chat", "#/live": "LIVE", "#/lobby": "Lobby", "#/privacy": ru ? "Конфиденциальность" : LANG === "en" ? "Privacy" : "Maxfiylik"};
   let t = T[h];
   if (h.startsWith("#/p/")) { const p = IDX?.byId[decodeURIComponent(h.slice(4))]; if (p) t = `${p.name} — ${p.pts} PTS (${rankName(p.pts)})`; }
   if (h.startsWith("#/m/")) { const m = IDX?.matches.find(x => String(x.t) === h.slice(4)); if (m) t = `${m.na} ${m.sa}:${m.sb} ${m.nb} · ${m.map}`; }
   document.title = (t ? t + " | " : "") + base;
-  let c = document.querySelector('link[rel="canonical"]'); if (c) c.href = "https://cwhub.uz" + (h.replace(/^#/, "") || "/");
+  let c = document.querySelector('link[rel="canonical"]'); if (c) c.href = "https://cwhub.uz" + (h === "#/unvonlar" ? "/ranks" : h.replace(/^#/, "") || "/");
   document.documentElement.lang = LANG;
 }
 function render(scroll = true){
@@ -4336,7 +4494,7 @@ function render(scroll = true){
   else if (h.startsWith("#/m/")) html = pageMatch(h.slice(4));
   else if (h === "#/live") html = pageLive();
   else if (h.startsWith("#/vs/")) { const [a, b] = h.slice(5).split("/").map(decodeURIComponent); html = pageVs(a, b); }
-  else html = ({"#/top": pageTop, "#/matches": pageMatches, "#/ranks": pageRanks, "#/bans": pageBans, "#/rules": pageRules, "#/me": pageMe, "#/login": () => { authTab = 0; return ME ? pageMe() : authPage(); }, "#/register": () => { authTab = 1; return ME ? pageMe() : authPage(); }, "#/premium": pagePremium, "#/lobby": pageLobby, "#/unvonlar": pageUnvon, "#/adminlar": pageAdmins, "#/privacy": pagePrivacy, "#/friends": pageFriends, "#/support": pageSupport, "#/admin": pageAdmin, "#/chat": pageChat, "#/auth": pageAuthCb}[h] || pageHome)();
+  else html = ({"#/top": pageTop, "#/matches": pageMatches, "#/ranks": pageRanks, "#/bans": pageBans, "#/rules": pageRules, "#/me": pageMe, "#/login": () => { authTab = 0; return ME ? pageMe() : authPage(); }, "#/register": () => { authTab = 1; return ME ? pageMe() : authPage(); }, "#/premium": pagePremium, "#/lobby": pageLobby, "#/unvonlar": pageRanks, "#/adminlar": pageAdmins, "#/privacy": pagePrivacy, "#/friends": pageFriends, "#/support": pageSupport, "#/admin": pageAdmin, "#/chat": pageChat, "#/auth": pageAuthCb}[h] || pageHome)();
   setTimeout(livePill, 0);
   const app = $("#app");
   app.innerHTML = html;
@@ -4353,7 +4511,7 @@ function render(scroll = true){
   renderBanners(); tickCountdown();
   onScroll();
   $("#upd").textContent = D?.updated ? `${t("updated")}: ${ago(D.updated)}` : "";
-  if (scroll) window.scrollTo(0, 0);
+  if (scroll) { window.scrollTo(0, 0); if (h === "#/unvonlar") requestAnimationFrame(() => lvGo("un")); }
 }
 // Server (cw_web.amxx) botsiz yozadigan jadval: o'yinchilar, matchlar, PTS tarixi, jonli holat, banlar
 function feedServer(row){
@@ -4379,7 +4537,8 @@ async function loadFeed(){
   if (ms.data?.length) D.mstats = rows(ms).reverse();
   if (rs.data?.length) D.results = rows(rs).reverse();
   (sv.data || []).forEach(x => {
-    if (x.kind === "bans" && x.k === "admins") D.admins = x.row.admins || [];
+    if (x.kind === "bans" && x.k === "servers") D.ext = x.row;
+    else if (x.kind === "bans" && x.k === "admins") D.admins = x.row.admins || [];
     else if (x.kind === "bans") D.bans = x.row.list || [];
     if (x.kind === "server") D.server = feedServer(x.row);
   });
@@ -4389,7 +4548,7 @@ async function refreshLive(){
   if (!sb || !IDX) return;
   try { const r = await sb.from("cw_feed").select("row").eq("kind", "server").maybeSingle();
     if (r.data?.row) { const was = liveActive(); D.server = feedServer(r.data.row);
-      const el = $("#livebox"); if (el) el.innerHTML = livePanel();
+      const el = $("#livebox"); if (el) el.innerHTML = liveBox();
       // /start bosildi — match boshlandi: bosh sahifa yoki matchlar ro'yxatidagilar /live'ga avtomatik o'tadi
       if (!was && liveActive()) { toast("🔴 " + (LANG === "ru" ? "Матч начался — LIVE" : LANG === "en" ? "Match started — LIVE" : "Match boshlandi — LIVE"));
         if (["#/", "#/matches", "#/live"].includes(curRoute() || "#/")) { go("/live"); return livePill(); } }
@@ -4418,14 +4577,16 @@ async function load(refresh){
   if (setP) await withTimeout(setP, 3000);
   if (!refresh) { render(true); setTimeout(() => window.preReady && window.preReady(), 250); }
   else {   // fon yangilanishi: sahifa qayta chizilmaydi — faqat server bloki va "yangilandi" yozuvi
-    const lb = $("#livebox"); if (lb) lb.innerHTML = livePanel();
+    const adr = ADDRESS; await withTimeout(loadSettings(), 5000); srvPaint();   // ro'yxat o'zgargan bo'lsa ochiq sahifada ham yangilanadi
+    if (adr !== ADDRESS && (curRoute() || "#/") === "#/") render(false);
+    const lb = $("#livebox"); if (lb) lb.innerHTML = liveBox();
     const u = $("#upd"); if (u) u.textContent = D.updated ? `${t("updated")}: ${ago(D.updated)}` : "";
     return;
   }
   if (!refresh || h === "#/me") await withTimeout(refreshMe(), 8000);
   const hadAds = !!document.querySelector(".adbox");
   await withTimeout(loadSettings(), 8000);
-  renderAcct(); renderNav(); renderBanners();
+  renderAcct(); renderNav(); renderBanners(); srvPaint();
   if (curRoute() === "#/auth") render(false); else if (window.__recov && ME) setTimeout(openNewPw, 400); else setTimeout(showMyAlerts, 1200);
   if (!hadAds && ["home", "match"].some(pl => adsActive(pl).length) && /^#\/(m\/.*|matches)?$/.test(curRoute() || "#/")) render(false);
   if (!refresh && /^#\/(me|login|register|support|admin|premium)$/.test(curRoute() || "")) { render(false); if (curRoute() === "#/support") bindSupport(); if (curRoute() === "#/admin") bindAdmin(); }

@@ -5034,7 +5034,7 @@ document.querySelectorAll(".lang button").forEach(b => b.onclick = () => { LANG 
 window.addEventListener("popstate", () => render());
 document.addEventListener("click", e => {
   const a2 = e.target.closest && e.target.closest('a[href^="/"]:not([href^="//"])');
-  if (!a2 || e.ctrlKey || e.metaKey || e.shiftKey || a2.target === "_blank" || /\.(html|jpg|png|sql|json)$/.test(a2.getAttribute("href"))) return;
+  if (!a2 || e.ctrlKey || e.metaKey || e.shiftKey || a2.target === "_blank" || a2.hasAttribute("download") || /\.(html|jpg|png|sql|json|exe)$/.test(a2.getAttribute("href"))) return;
   e.preventDefault(); go(a2.getAttribute("href"));
 });
 load(false);

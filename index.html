@@ -279,11 +279,11 @@ main.enter{animation:pageIn .55s var(--ease) both}
 @keyframes sk{to{background-position:-200% 0}}
 
 /* rank shield */
-.rank{display:inline-grid;place-items:center;position:relative;width:38px;height:42px;flex:none;transition:transform .3s var(--ease)}
+.rank{display:inline-grid;place-items:center;position:relative;width:42px;height:47px;flex:none;transition:transform .3s var(--ease)}
 .rank svg:not(.uic){position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 3px 6px rgba(0,0,0,.4))}
-.rank b{position:relative;font:700 15px Rajdhani,sans-serif;color:#0b0d11;margin-top:-2px;letter-spacing:.2px}
-.rank.cal{opacity:.75}
-.rank.lg{width:110px;height:124px;animation:float 4s ease-in-out infinite}.rank.lg b{font-size:42px;margin-top:-6px}
+.rank img{position:absolute;inset:0;width:100%;height:100%}.rank b{position:relative;font:700 21px/1 Rajdhani,sans-serif;margin-top:-4px;color:#fff}
+.rank.cal{opacity:.88}
+.rank.lg{width:110px;height:124px;animation:float 4s ease-in-out infinite}.rank.lg b{font-size:56px;margin-top:-11px}
 @keyframes float{50%{transform:translateY(-8px)}}
 tr:hover .rank,.rk:hover .rank{transform:scale(1.12) rotate(-4deg)}
 .tL{color:var(--tL)}.tM{color:var(--tM)}.tH{color:var(--tH)}.tP{color:var(--tP)}.tG{color:var(--tG)}
@@ -1337,6 +1337,27 @@ tr.elite.bH{--el:34,197,94} tr.elite.bP{--el:251,146,60}
 .lobs{list-style:none;counter-reset:l;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line2);border-radius:16px;overflow:hidden}.lobs li{counter-increment:l;padding:20px;display:grid;gap:6px;align-content:start;border-left:1px solid var(--line2)}.lobs li:first-child{border-left:0}.lobs li b:before{content:counter(l) ". ";color:var(--accent)}.lobs span{color:var(--muted);font-size:14px}.lobs a{color:var(--accent)}
 .lobbar,.lobbar:hover{text-decoration:none}.lobbar{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-top:10px;padding:16px 20px;border:1px solid var(--line2);border-radius:14px;background:#0f1116;color:var(--text)}.lobbar b{font:700 21px/1 Rajdhani,sans-serif}.lobbar span{color:var(--muted);font-size:14px}.lobbar i{margin-left:auto;font-style:normal;font-weight:650;font-size:14px;color:var(--accent)}
 @media(max-width:760px){.lobs{grid-template-columns:1fr}.lobs li{border-left:0;border-top:1px solid var(--line2)}.lobs li:first-child{border-top:0}.lobh h1{font-size:36px}}
+/* lobby: o'yinchi paneli */
+.lobw{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:26px;align-items:start}.lobw .rooms{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}.lobw .lobs{grid-template-columns:1fr}.lobw .lobs li{border-left:0;border-top:1px solid var(--line2)}.lobw .lobs li:first-child{border-top:0}
+.lpan{position:sticky;top:92px;border-radius:18px;background:#13151c;border:1px solid var(--line2);overflow:hidden}.lpan button{font-family:inherit;cursor:pointer}
+.lptabs{display:flex;align-items:center;background:#191c25;padding:0 18px}.lptabs button{background:none;border:0;border-bottom:2px solid transparent;margin-right:22px;padding:17px 0 15px;font-weight:700;font-size:14.5px;color:var(--muted)}.lptabs button.on{color:#fff;border-color:var(--accent)}.lptabs>span{margin-left:auto;font-weight:700;font-size:14.5px}
+.lpb{padding:18px}.lpme{display:flex;align-items:center;gap:12px}.lpme .av{width:44px;height:44px;flex:none;border-radius:12px}.lpme b{display:block;font:700 23px/1.1 Rajdhani,sans-serif;overflow-wrap:anywhere}
+.lprk{display:flex;align-items:center;gap:14px;margin:14px 0 16px}.lpme .rank{margin-left:auto}.lpbar{position:relative;flex:1;display:flex;align-items:center;gap:10px;height:28px;padding:0 11px;border-radius:8px;background:#20242f;overflow:hidden;font:600 13px Inter,sans-serif;font-variant-numeric:tabular-nums}.lpbar i{position:absolute;inset:0 auto 0 0;background:rgba(255,255,255,.09)}.lpbar em{position:relative;align-self:stretch;display:grid;place-items:center;min-width:36px;font:800 14px Inter,sans-serif}.lpbar span,.lpbar u{position:relative;text-decoration:none;color:#d5d8df}.lpbar u{margin-left:auto;color:var(--muted)}
+.lpst{display:flex;align-items:center;gap:6px;font:600 14px Inter,sans-serif;font-variant-numeric:tabular-nums}.lpst svg{width:17px;height:17px;color:var(--muted)}
+.lpgo{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;padding:8px 14px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--accent-ink);font:800 17px Inter,sans-serif;text-decoration:none;transition:filter .2s,transform .1s}.lpgo:hover{filter:brightness(1.08);color:var(--accent-ink);text-decoration:none}.lpgo:active{transform:scale(.985)}.lpgo svg{width:20px;height:20px}.lpgo:disabled{background:#2b2f3b;color:#a3a8b5;cursor:default;filter:none;transform:none}.lpgo.wait{background:#252935;color:#fff}.lpgo.wait small{font:600 13px Inter,sans-serif;color:var(--muted)}.lpgo.wait:before{content:"";width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.16);border-top-color:var(--accent);animation:lpsp .9s linear infinite}@keyframes lpsp{to{transform:rotate(1turn)}}.lpgo.wait time{font-variant-numeric:tabular-nums}
+.lperr{margin:12px 0 0;font-size:13.5px;line-height:1.5;color:#ffb4a8}.lperr a{color:var(--accent)}.lphint{margin:12px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.lppt{display:grid;gap:7px;margin:0 0 14px;padding:0;list-style:none}.lppt li{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 6px 0 10px;border-radius:10px;background:#1b1e28}.lppt li.nil{background:none;border:1px dashed rgba(255,255,255,.14);color:var(--dim);font-size:13.5px}.lppt .av,.lpfr .av{width:30px;height:30px;flex:none;border-radius:8px}.lppt b,.lpfr b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}.lppt b svg{width:15px;height:15px;color:var(--gold);vertical-align:-2px;margin-left:6px}.lppt small{color:var(--muted);font-size:12.5px;white-space:nowrap}.lppt small.no{color:#ffb4a8}
+.lpx{display:grid;place-items:center;width:34px;height:34px;flex:none;border:0;border-radius:8px;background:none;color:var(--muted)}.lpx:hover{background:rgba(255,255,255,.07);color:#fff}.lpx svg{width:16px;height:16px}
+.lpinv{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:13px 18px;background:rgba(255,159,28,.1);border-bottom:1px solid rgba(255,159,28,.25);font-size:14px}.lpinv span{flex:1 1 150px;overflow-wrap:anywhere}
+.lpm{margin:0;padding:6px 0;list-style:none;border-top:1px solid var(--line2)}.lpm a,.lpm button{display:flex;align-items:center;gap:16px;width:100%;min-height:46px;padding:0 20px;border:0;background:none;color:#cdd1da;font:500 15px Inter,sans-serif;text-align:left;text-decoration:none}.lpm a:hover,.lpm button:hover{background:rgba(255,255,255,.045);color:#fff}.lpm svg{width:19px;height:19px;color:#7d8494}.lpm em{margin-left:auto;font:700 12px Inter,sans-serif;padding:3px 8px;border-radius:99px;background:var(--accent);color:var(--accent-ink)}
+.lpfh{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;padding:0 20px;border:0;background:#191c25;color:#fff;font:700 14.5px Inter,sans-serif}.lpfh svg{width:16px;height:16px;color:var(--muted);transition:transform .2s}.lpfh[aria-expanded=true] svg{transform:rotate(180deg)}.lpfh small{color:var(--muted);font-weight:600;margin-left:7px}
+.lpfr{max-height:290px;overflow:auto;padding:6px 10px 10px}.lpfr>div{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 4px 0 8px;border-radius:10px}.lpfr>div:hover{background:rgba(255,255,255,.04)}.lpfr>div>span{position:relative;display:grid;flex:none}.lpfr .on:after{content:"";position:absolute;right:-3px;bottom:-3px;width:10px;height:10px;border-radius:50%;background:var(--win);border:2px solid #13151c}.lpfr .btn{padding:8px 12px;font-size:13px}.lpfr p{margin:8px;color:var(--muted);font-size:13.5px}.lpfr p a{color:var(--accent)}
+.lqm{padding:24px;margin-bottom:18px;border-radius:18px;background:#12141b;border:1px solid rgba(255,159,28,.35)}.lqm h2{margin:0;font:700 30px/1.1 Rajdhani,sans-serif}.lqm>p{margin:7px 0 0;color:var(--muted)}
+.lppop{position:fixed;z-index:90;right:18px;bottom:18px;width:min(340px,calc(100vw - 36px));padding:16px;border-radius:16px;background:#191c25;border:1px solid rgba(255,159,28,.4);box-shadow:0 18px 50px rgba(0,0,0,.6)}.lppop p{margin:0 0 12px;overflow-wrap:anywhere}.lppop div{display:flex;gap:8px}
+@media(max-width:980px){.lobw{grid-template-columns:minmax(0,1fr)}.lpan{position:static;order:-1}}@media(max-width:700px){.lpm{display:none}}
+@media(max-width:700px){.lppop{bottom:84px}}
+@media(max-width:420px){#hdr .hright{gap:3px}#hdr #acct{gap:3px}#hdr .lang button{padding-left:6px;padding-right:6px}#hdr .nbell{width:32px;height:32px}#hdr .who{padding:2px}#hdr .who span:last-child{display:none}}
+@media(prefers-reduced-motion:reduce){.lpgo.wait:before{animation-duration:3s}}
 /* kodlar va Guard sahifasi */
 .gar{padding:16px 0;border-top:1px solid var(--line)}.gar p{margin:8px 0 0;overflow-wrap:anywhere}.gah{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}.gah .btn{margin-left:auto}.gaf b{color:#ff7a80}.gau{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:9px}
 @media(max-width:700px){.emcard .emhd{display:flex;flex-wrap:wrap}.emcard .emhd>div:nth-child(2){flex:1 1 0;min-width:0}.emcard .emhd .st{flex:0 0 auto;margin:0}.emcard .emhd:after{content:"";order:1;flex-basis:100%;height:0}.emcard .emhd .st{order:2}.codes .hrow{flex-wrap:wrap;gap:2px 14px}}
@@ -1387,10 +1408,23 @@ html:not(.ny) .nyic,html:not(.ny) .nyft,html:not(.ny) .nyfr,html:not(.ny) .nysp,
 :hover>.nysp{opacity:1}
 @media(max-width:1099px){.nycr:before,.nycr:after{display:none}}
 @media print{.nyic,.nyfr,.nycr,.nyft,.nysp{display:none!important}}
+/* telefon: ekran bo'ylab xira qatlam va doimiy harakat yo'q */
+html.tch .bgfx .orb,html.tch .bgfx .grid,html.lite .bgfx .orb,html.lite .bgfx .grid{animation:none;filter:none;will-change:auto}html.tch .bgfx .grid,html.lite .bgfx .grid,html.lite .bgfx .noise,html.lite #fx,html.tch .nysp{display:none}html.tch .bgfx .orb,html.lite .bgfx .orb{background:radial-gradient(circle,rgba(var(--nya,255,140,40),.1),transparent 65%)}
+html.lite header.scrolled,html.lite nav.top .menu,html.lite nav.bottom,html.lite .card,html.lite .srvbox,html.lite .ss,html.lite .trust>div,html.lite .modal,html.lite #totop,html.lite .cookiebar,html.lite .qsr,html.lite .srva,html.lite .srvgo,html.lite .mcenter .tags span,html.lite .mpl,html.lite #bsheet{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.lite #app>*:nth-child(n+3){content-visibility:auto;contain-intrinsic-size:auto 500px}
+html.lite .cookiebar{background:#171a22}
+html.lite body.rdy *,html.lite body.rdy *:before,html.lite body.rdy *:after{animation:none!important}html.lite body.rdy .lpgo.wait:before{animation:lpsp .9s linear infinite!important}
+html.lite .rv{opacity:1!important;transform:none!important;transition:none!important}html.lite .nycr canvas,html.lite .nyic,html.lite .rank img,html.lite .av{filter:none!important}
+html.lite #hdr{background:#0d0f14}html.lite #bnav{background:#12141b}html.lite #bsheet{background:rgba(5,6,9,.86)}
+html.tch footer,html.lite footer{content-visibility:auto;contain-intrinsic-size:auto 600px}
 </style>
 </head>
 <body>
 <div id="pre"><div class="ld"><div class="logo bigl"><span class="cw">CW</span><span class="hub">hub</span></div><div class="bar"><i></i></div><b>CWHUB · LOADING</b><div class="sndq"><p id="sndqt">🔊 Saytga kirishda ovoz chalinsinmi?</p><div><button class="y" id="sndy" onclick="sndAnswer(1)">Ha, ovoz bilan</button><button id="sndn" onclick="sndAnswer(0)">Yo'q</button></div></div></div></div>
+<script>/* eski telefon va kuchsiz kompyuter: og'ir bezaklarsiz yengil rejim */
+(function(){var N=navigator,H=document.documentElement,T=false,L=false;try{T=matchMedia("(pointer:coarse)").matches;var c=N.connection||{};
+L=!!c.saveData||/(^|-)2g|3g/.test(c.effectiveType||"")||(T&&((N.deviceMemory||8)<=4||(N.hardwareConcurrency||8)<=4))||(N.deviceMemory||8)<=2||(N.hardwareConcurrency||8)<=2||sessionStorage.getItem("cw_lite")==="1"}catch(e){}
+if(T)H.classList.add("tch");if(L)H.classList.add("lite")})();</script>
 <audio id="introAud" src="/sfx/intro.mp3" preload="auto"></audio>
 <script>window.__authHash=location.hash+"&"+location.search.slice(1);window.__recov=/type=recovery/.test(window.__authHash);</script>
 <script>/* Telegram kartasi */if(/[?&]card=1/.test(location.search))document.documentElement.classList.add("cardmode");</script>
@@ -1835,12 +1869,15 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const rankIdx = p => RANKS.reduce((a, r, i) => p >= r[0] ? i : a, 0);
 const rankName = p => RANKS[rankIdx(p)][1];
 const tier = p => "t" + rankName(p)[0];
-let gid = 0;
+// rank belgisi: to'q qalqon, bitta rangli chiziq, harf; pastdagi 1-3 chiziqcha = minus, oddiy, plus. Bir marta yasaladi, keyin tayyor rasm
+const RKB = {L: "#9aa3b2", M: "#38a9f0", H: "#2fbf71", P: "#f2873a", G: "#9b5cf6"};
+const svgUrl = x => URL.createObjectURL(new Blob([x], {type: "image/svg+xml"}));
+const RKC = {}, rankImg = n => RKC[n] || (RKC[n] = (() => {
+  const c = RKB[n[0]], k = n.includes("-") ? 1 : n.includes("+") ? 3 : 2, d = "M17 2.2C21 4.9 25.6 6.3 29.5 6.6Q31 6.7 31 8.2V18.5C31 27 25.3 32.6 17 36 8.7 32.6 3 27 3 18.5V8.2Q3 6.7 4.5 6.6C8.4 6.3 13 4.9 17 2.2Z";
+  return svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 38" width="272" height="304"><path d="${d}" fill="#12141b"/><path d="${d}" fill="${c}" fill-opacity=".14"/><path d="${d}" fill="none" stroke="${c}" stroke-width="1.7"/>${[0, 1, 2].map(i => `<rect x="${10.6 + i * 4.5}" y="26.2" width="3.8" height="1.8" rx=".9" fill="${i < k ? c : "#fff"}" fill-opacity="${i < k ? 1 : .16}"/>`).join("")}</svg>`); })());
 function shield(p, m, lg){
-  const n = rankName(p), rc = RANKC[n], c = rc ? [rc[0], rc[0]] : TIERC[n[0]], id = "g" + (gid++);
-  return `<span class="rank ${lg ? "lg" : ""} ${m !== undefined && m < CAL ? "cal" : ""}" title="${n}${m !== undefined && m < CAL ? " · " + t("cal") : ""}">
-    <svg viewBox="0 0 34 38"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs>
-    <path d="M17 1 32 6v12c0 9.5-6.5 15.5-15 19C8.5 33.5 2 27.5 2 18V6Z" fill="url(#${id})" stroke="rgba(255,255,255,.35)" stroke-width="1"/></svg><b style="color:${rc ? rc[1] : "#0b0d11"}">${n.replace("-", "−")}</b></span>`;
+  const n = rankName(p), cal = m !== undefined && m < CAL;
+  return `<span class="rank ${lg ? "lg" : ""} ${cal ? "cal" : ""}" title="${n}${cal ? " · " + t("cal") : ""}" role="img" aria-label="${n}"><img src="${rankImg(n)}" alt="" width="42" height="47"><b>${n[0]}</b></span>`;
 }
 const kd = (k, d) => (k / Math.max(d, 1)).toFixed(2);
 const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
@@ -1932,7 +1969,12 @@ function unvOf(p){
 }
 const unvMini = p => { if (!p?.id) return ""; const u = unvOf(p), cls = u.i === 14 ? "mar" : u.i >= 11 ? "gen" : u.i >= 8 ? "sr" : u.i >= 4 ? "jr" : "sol";
   return `<span class="unvchip ${cls}" title="${esc(unvName(u.i))}">${unvSvg(u.i)}</span>`; };
-const unvSvg = i => `<svg viewBox="${i < 11 ? "16 16 88 88" : "0 0 120 120"}" class="${i === 14 ? "unvmar" : ""}">${window.UNVSVG ? window.UNVSVG(i) : ""}</svg>`;
+const UNC = {}, unvSvg = i => {
+  if (!TCH && !LITE || !window.UNVSVG) return unvRaw(i);
+  const vb = i < 11 ? "16 16 88 88" : "0 0 120 120", [x, y, w] = vb.split(" ");
+  UNC[i] = UNC[i] || svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="${vb}" width="240" height="240">${window.UNVSVG(i)}</svg>`);
+  return `<svg viewBox="${vb}"><image href="${UNC[i]}" x="${x}" y="${y}" width="${w}" height="${w}"/></svg>`; };
+const unvRaw = i => `<svg viewBox="${i < 11 ? "16 16 88 88" : "0 0 120 120"}" class="${i === 14 ? "unvmar" : ""}">${window.UNVSVG ? window.UNVSVG(i) : ""}</svg>`;
 const unvCell = p => { const u = unvOf(p), cls = u.i === 14 ? "mar" : u.i >= 11 ? "gen" : u.i >= 8 ? "sr" : u.i >= 4 ? "jr" : "sol";
   return `<span class="unvcell ${cls}" title="${esc(unvName(u.i))}">${unvSvg(u.i)}</span>`; };
 // profilda nik yonidagi premium unvon belgisi
@@ -2511,9 +2553,9 @@ function pageVs(a, b){
 const lvGo = id => { const e = $("#" + id); if (e) window.scrollTo({top: e.getBoundingClientRect().top + scrollY - 90, behavior: RM ? "auto" : "smooth"}); };
 function pageRanks(){
   const myPts = IDX.byId[mySteam()]?.pts, myR = myPts != null ? rankName(myPts) : null;
-  const legend = RANKS.map((r, i) => { const c = RANKC[r[1]];
-    return `<div class="rr ${r[1] === myR ? "me" : ""}"><div class="sq" style="background:${c[0]};color:${c[1]}">${r[1].replace("-", "−")}</div>
-      <div><b>${RANKD[LANG][i]}</b><span>PTS: ${r[0]}${RANKS[i + 1] ? "–" + (RANKS[i + 1][0] - 1) : "+"}</span></div></div>`; }).join("");
+  const legend = RANKS.map((r, i) => {
+    return `<div class="rr ${r[1] === myR ? "me" : ""}">${shield(r[0])}
+      <div><b>${r[1].replace("-", "−")} · ${RANKD.en[i]}</b><span>PTS: ${r[0]}${RANKS[i + 1] ? "–" + (RANKS[i + 1][0] - 1) : "+"}</span></div></div>`; }).join("");
   return `${rateHead(true)}
     <div class="lvls"><a href="#rk" onclick="lvGo('rk');return false"><small>${L3("Rank", "Ранг", "Rank")} · PTS</small><b>${L3("Qanchalik kuchli o'ynaysiz", "Насколько сильно вы играете", "How well you play")}</b><p>${L3("G'alaba oshiradi, mag'lubiyat tushiradi. L dan G+ gacha.", "Победа повышает, поражение понижает. От L до G+.", "Wins raise it, losses lower it. From L to G+.")}</p></a>
       <a href="#un" onclick="lvGo('un');return false"><small>${L3("Unvon", "Звание", "Title")} · XP</small><b>${L3("Qanchalik ko'p o'ynagansiz", "Сколько вы сыграли", "How much you have played")}</b><p>${L3("Faqat oshadi, hech qachon tushmaydi. Bronzadan Legendgacha.", "Только растёт и никогда не падает. От Бронзы до Легенды.", "Only goes up, never down. From Bronze to Legend.")}</p></a></div>
@@ -2715,7 +2757,7 @@ async function forgotPw(){
   if (!r.error) toast("✓ " + t("resetSent"));
   authMsg = r.error ? ["err", r.error.message] : ["ok", t("resetSent")]; render(false);
 }
-async function logout(){ if (sb) await sb.auth.signOut(); ME = null; renderAcct(); go("#/"); }
+async function logout(){ if (LQ.in || inParty()) try { await sb.rpc("party_leave"); await sb.rpc("lobby_ready", {p_on: false}); } catch (e) {} if (sb) await sb.auth.signOut(); ME = null; Object.assign(LQ, {in: false, match: null, party: null, inv: [], fon: [], err: ""}); renderAcct(); go("#/"); }
 
 const AT = {
   uz: {inT: "Xush kelibsiz", inL: "Akkauntingizga kiring", upT: "Ro'yxatdan o'tish", upL: "Bir daqiqada akkaunt oching",
@@ -3508,53 +3550,103 @@ function roomsHTML(){
   return rooms().map(r => { const busy = roomBusy(r), L = r.live || {}, n = r.count || 0, full = n >= 10, img = safeUrl(mapImg(r.map || "")), a = esc(r.address);
     const st = !r.online ? ["off", L3("Oflayn", "Офлайн", "Offline")] : busy ? ["live", L3("Match ketmoqda", "Идёт матч", "Match in progress")] : full ? ["full", L3("To'lgan", "Заполнена", "Full")] : ["free", n ? L3("Yig'ilmoqda", "Набор игроков", "Gathering") : L3("Bo'sh", "Свободна", "Empty")];
     const sc = ["lo3", "live", "halftime"].includes(L.state);
-    return `<article class="room ${st[0]}">${img ? `<div class="roombg" style="background-image:url('${img}')"></div>` : ""}<div class="roomh"><b>${L3("Xona", "Комната", "Room")} ${r.n}</b><span class="roomst"><i></i>${st[1]}</span></div>
+    return `<article class="room ${st[0]}">${img ? `<div class="roombg" style="background-image:url('${img}')"></div>` : ""}<div class="roomh"><b>Room ${r.n}</b><span class="roomst"><i></i>${st[1]}</span></div>
       <div class="roomm"><span>${r.online ? esc(r.map || "") : "—"}</span>${sc ? `<strong>${+L.sa || 0} : ${+L.sb || 0}</strong>` : `<strong>${r.online ? n : 0}<small>/10</small></strong>`}</div>
       <div class="roomb">${Array.from({length: 10}, (_, i) => `<i class="${r.online && i < n ? "on" : ""}"></i>`).join("")}</div>
       ${st[0] === "free" ? `<div class="rooma"><a class="btn main" href="steam://connect/${a}">${t("connect")}</a><button type="button" class="btn ghost" title="connect ${a}" onclick="copy('connect ${a}')">${I.copy}</button></div>` : `<div class="rooma"><span class="roomx">${!r.online ? L3("Server o'chiq", "Сервер выключен", "Server is down") : busy ? L3("Match tugagach ochiladi", "Откроется после матча", "Opens after the match") : L3("Boshqa xonani tanlang", "Выберите другую комнату", "Choose another room")}</span></div>`}</article>`; }).join("");
 }
-// ---- "Tayyorman" navbati (lobby_ready / lobby_state)
-let LQ = {in: false, list: [], match: null, err: "", busy: false};
-const lqErr = e => ({auth: L3(`Avval <a href="/me">akkauntga kiring</a>.`, `Сначала <a href="/me">войдите в аккаунт</a>.`, `<a href="/me">Log in</a> first.`),
+// ---- Podbor: Solo / Party (lobby_ready, lobby_state, party_*)
+let LQ = {in: false, list: [], match: null, party: null, inv: [], fon: [], err: "", who: "", busy: false, tab: "solo", fo: false, t0: 0, seen: {}};
+const LI = {aim: '<circle cx="12" cy="12" r="7"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/>', bars: '<path d="M5 20v-7M12 20V4M19 20v-11" stroke-width="4"/>', mail: NIC.dm[1], crown: NIC.ok[1], shield: '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>', help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.700M12 17h.01"/>', out: '<path d="M14 4h5v16h-5M4 12h11M11 8l4 4-4 4"/>', down: '<path d="m6 15 6-6 6 6"/>', x: '<path d="m6 6 12 12M18 6 6 18"/>'};
+const li = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LI[k]}</svg>`;
+const lqErr = (e, who) => who ? `<b>${esc(who)}</b>: ` + ({steam: L3("akkaunti o'yinga ulanmagan.", "аккаунт не привязан к игре.", "account is not linked to the game."), guard: L3("CWHUB Guard'ni yoqmagan.", "не запустил CWHUB Guard.", "has not started CWHUB Guard."), cheat: L3("Guard cheat topdi.", "Guard нашёл чит.", "Guard found a cheat."), ban: L3("lobbydan bloklangan.", "заблокирован в лобби.", "is blocked from the lobby."), match: L3("boshqa o'yinda.", "в другой игре.", "is in another match."), away: L3("saytda emas.", "не на сайте.", "is not on the site.")}[e] || L3("hozir o'ynay olmaydi.", "сейчас не может играть.", "cannot play right now.")) :
+  ({auth: L3(`Avval <a href="/login">akkauntga kiring</a>.`, `Сначала <a href="/login">войдите в аккаунт</a>.`, `<a href="/login">Log in</a> first.`),
   steam: L3(`Akkauntingizni o'yinga ulang: <a href="/me">profil</a> → /link kodi.`, `Привяжите аккаунт к игре: <a href="/me">профиль</a> → код /link.`, `Link your account to the game: <a href="/me">profile</a> → /link code.`),
   guard: L3(`Kompyuterda <a href="/guard">CWHUB Guard</a> ni yoqing va akkauntga ulang.`, `Запустите <a href="/guard">CWHUB Guard</a> на компьютере и привяжите аккаунт.`, `Start <a href="/guard">CWHUB Guard</a> on your PC and link your account.`),
-  cheat: L3("Guard cheat topdi. Uni o'chirib, qayta tekshiring.", "Guard нашёл чит. Удалите его и проверьте снова.", "Guard found a cheat. Remove it and check again."), ban: L3("Bu kompyuter lobbydan bloklangan.", "Этот компьютер заблокирован в лобби.", "This PC is blocked from the lobby.")}[e] || L3("Ulanib bo'lmadi, qayta urinib ko'ring.", "Не удалось подключиться, попробуйте снова.", "Could not connect, try again."));
-function lqTake(r){
-  const had = LQ.match?.id;
-  if (r.error || !r.data?.ok) { LQ.err = r.data?.err || "net"; }
-  else { LQ.in = r.data.in; LQ.list = r.data.list || []; LQ.match = r.data.match; LQ.err = ""; }
-  if (LQ.match && LQ.match.id !== had) { toast(L3("O'yin topildi! Xona ", "Игра найдена! Комната ", "Match found! Room ") + LQ.match.room); if (curRoute() !== "#/lobby") go("/lobby"); }
-  const e = $("#lq"); if (e) e.innerHTML = lqHTML();
+  cheat: L3("Guard cheat topdi. Uni o'chirib, qayta tekshiring.", "Guard нашёл чит. Удалите его и проверьте снова.", "Guard found a cheat. Remove it and check again."), ban: L3("Bu kompyuter lobbydan bloklangan.", "Этот компьютер заблокирован в лобби.", "This PC is blocked from the lobby."),
+  leader: L3("Buni faqat party sardori qila oladi.", "Это может сделать только лидер пати.", "Only the party leader can do this."), full: L3("Partyda 5 kishi bor, joy yo'q.", "В пати уже 5 человек.", "The party already has 5 players."), friend: L3("Faqat do'stlarni chaqirish mumkin.", "Пригласить можно только друзей.", "You can only invite friends."), gone: L3("Taklif muddati tugagan.", "Приглашение истекло.", "The invite has expired.")}[e] || L3("Ulanib bo'lmadi, qayta urinib ko'ring.", "Не удалось подключиться, попробуйте снова.", "Could not connect, try again."));
+const inParty = () => (LQ.party?.list || []).length > 1;
+function lqTake(r, quiet){
+  const had = LQ.match?.id, d = r.data;
+  if (r.error || !d?.ok) { LQ.err = d?.err || "net"; LQ.who = d?.who || ""; }
+  else {
+    const was = inParty();
+    Object.assign(LQ, {in: d.in, list: d.list || [], match: d.match, party: d.party || null, inv: d.inv || [], fon: d.fon || []});
+    if (!quiet || LQ.in || LQ.match) LQ.err = LQ.who = "";
+    LQ.t0 = LQ.in ? Date.now() - (d.wait || 0) * 1000 : 0;
+    if (inParty() && !was) LQ.tab = "party";
+  }
+  if (LQ.match && LQ.match.id !== had) { toast(L3("O'yin topildi! Room ", "Игра найдена! Room ", "Match found! Room ") + LQ.match.room); if (curRoute() !== "#/lobby") go("/lobby"); }
+  lqDraw();
 }
-async function lqSet(on){
-  if (!sb || !ME) { LQ.err = "auth"; const e = $("#lq"); if (e) e.innerHTML = lqHTML(); return; }
+const lqPut = (e, h) => { if (e && e._h !== h) { e._h = h; const f = e.querySelector(".lpfr"), y = f?.scrollTop || 0; e.innerHTML = h; const g = e.querySelector(".lpfr"); if (g) g.scrollTop = y; } };
+function lqDraw(){ lqPut($("#lpan"), lpHTML()); lqPut($("#lq"), lqHTML()); lqTime(); lpPop(); }
+function lqTime(){ const e = $("#lqtm"); if (e) { const n = Math.max(0, Math.floor((Date.now() - LQ.t0) / 1000)); e.textContent = Math.floor(n / 60) + ":" + String(n % 60).padStart(2, "0"); } }
+async function lqCall(fn, arg){
+  if (!sb || !ME) { LQ.err = "auth"; LQ.who = ""; return lqDraw(); }
   if (LQ.busy) return; LQ.busy = true;
-  try { lqTake(await sb.rpc("lobby_ready", {p_on: on})); } catch (e) { lqTake({error: e}); }
-  LQ.busy = false;
+  try { lqTake(await sb.rpc(fn, arg)); } catch (e) { lqTake({error: e}); }
+  LQ.busy = false; lqDraw();
 }
-async function lqPoll(){ if (!sb || LQ.busy) return; try { const r = await sb.rpc("lobby_state"); if (!r.error) { const er = LQ.err; lqTake(r); if (er && !LQ.in && !LQ.match) { LQ.err = er; const e = $("#lq"); if (e) e.innerHTML = lqHTML(); } } } catch (e) {} }
-// navbatda turganda boshqa sahifada yoki orqa fonda ham davom etadi
-let lqN = 0; setInterval(() => { lqN++; if (LQ.in || (curRoute() === "#/lobby" && !document.hidden && lqN % 2 === 0)) lqPoll(); }, 5000);
-function lqHTML(){
-  const m = LQ.match, n = Math.min(10, LQ.list.length);
+const lqSet = on => lqCall("lobby_ready", {p_on: on});
+const ptAsk = u => lqCall("party_invite", {p_user: u}), ptAns = (id, y) => { LQ.seen[id] = 1; return lqCall("party_answer", {p_id: id, p_yes: y}).then(() => { if (y && curRoute() !== "#/lobby" && inParty()) go("/lobby"); }); }, ptOut = u => lqCall("party_leave", u ? {p_user: u} : {});
+function lpTab(k){ if (k === "solo" && inParty()) return toast(L3("Avval partydan chiqing", "Сначала выйдите из пати", "Leave the party first")); LQ.tab = k; if (k === "party") LQ.fo = true; lqDraw(); }
+async function lqPoll(){ if (!sb || LQ.busy) return; try { const r = await sb.rpc("lobby_state"); if (!r.error && !LQ.busy) lqTake(r, true); } catch (e) {} }
+// navbatda yoki partyda boshqa sahifada ham davom etadi; qolgan paytda taklifni har 30 soniyada tekshiradi
+let lqN = 0; setInterval(() => { lqN++; if (LQ.in || inParty() || (!document.hidden && (curRoute() === "#/lobby" || (ME && lqN % 6 === 0)))) lqPoll(); }, 5000);
+setInterval(() => { if (LQ.in) lqTime(); }, 1000);
+function lpPop(){   // boshqa sahifada kelgan taklif
+  const v = curRoute() === "#/lobby" ? null : LQ.inv.find(x => !LQ.seen[x.id]); let e = $(".lppop"); if (!v) { e?.remove(); return; }
+  if (!e) { e = document.createElement("div"); e.className = "lppop"; e.setAttribute("role", "status"); document.body.append(e); }
+  lqPut(e, `<p><b>${esc(v.n || "—")}</b> ${L3("sizni partyga chaqirdi", "зовёт вас в пати", "invited you to a party")}</p><div><button type="button" class="btn sm main" onclick="ptAns(${+v.id},true)">${L3("Qo'shilish", "Вступить", "Join")}</button><button type="button" class="btn sm ghost" onclick="ptAns(${+v.id},false)">${L3("Rad etish", "Отклонить", "Decline")}</button></div>`);
+}
+function lpHTML(){
+  const solo = LQ.tab !== "party", open = rooms().length > 0, n = LQ.list.length, pt5 = LQ.party?.list || [], lead = !inParty() || LQ.party.lead;
+  const top = `<div class="lptabs" role="tablist"><button type="button" role="tab" aria-selected="${solo}" class="${solo ? "on" : ""}" onclick="lpTab('solo')">${L3("Solo", "Соло", "Solo")}</button><button type="button" role="tab" aria-selected="${!solo}" class="${solo ? "" : "on"}" onclick="lpTab('party')">${L3("Party", "Пати", "Party")}</button><span>5x5</span></div>`;
+  if (!ME) return top + `<div class="lpb"><div class="lpme">${avatar("?")}<b>${L3("Mehmon", "Гость", "Guest")}</b></div><p class="lphint" style="margin-bottom:16px">${L3("O'ynash uchun akkauntga kiring.", "Чтобы играть, войдите в аккаунт.", "Log in to play.")}</p><a class="lpgo" href="/login">${t("login")}</a><p class="lphint">${L3("Akkaunt yo'qmi?", "Нет аккаунта?", "No account?")} <a href="/register" style="color:var(--accent)">${t("signUp")}</a></p></div>`;
+  const p = IDX.byId[mySteam()], pts = p?.pts ?? 1000, i = rankIdx(pts), cur = RANKS[i], nx = RANKS[i + 1], played = p?.matches > 0, unread = Object.values(FUNREAD).reduce((x, y) => x + y, 0);
+  const me = `<div class="lpme">${avatar(myNick(), false, ME.acc?.avatar_url)}<b>${esc(myNick())}</b>${shield(pts)}</div>
+    <div class="lprk"><div class="lpbar" title="${nx ? L3(`${nx[1]} gacha ${nx[0] - pts} PTS`, `До ${nx[1]} осталось ${nx[0] - pts} PTS`, `${nx[0] - pts} PTS to ${nx[1]}`) : "PTS"}"><i style="width:${nx ? Math.round((pts - cur[0]) / (nx[0] - cur[0]) * 100) : 100}%"></i><span>${pts}${nx ? "/" + nx[0] : ""}</span>${nx ? `<u>${nx[1]}</u>` : ""}</div>
+      <span class="lpst" title="K/D">${li("aim")}${played ? kd(p.kills, p.deaths) : "—"}</span><span class="lpst" title="${t("wins")}">${li("bars")}${played ? pct(p.wins, p.matches) + "%" : "—"}</span></div>`;
+  const slots = solo ? "" : `<ul class="lppt">${Array.from({length: 5}, (_, k) => { const m = pt5[k] || (k === 0 ? {u: ME.id, n: myNick(), p: pts, l: true, on: true} : null);
+    if (!m) return `<li class="nil">${L3("Bo'sh joy", "Свободное место", "Empty slot")}</li>`;
+    const bad = !m.on ? L3("saytda emas", "не на сайте", "away") : m.e === "guard" ? L3("Guard o'chiq", "Guard выключен", "Guard is off") : "";
+    return `<li>${avatar(m.n || "?", false, m.u === ME.id ? ME.acc?.avatar_url : profByUid(m.u).avatar_url)}<b>${esc(m.n || "—")}${m.l ? li("crown") : ""}</b><small class="${bad ? "no" : ""}">${bad || (+m.p || 0) + " PTS"}</small>${inParty() && (m.u === ME.id || LQ.party.lead) ? `<button type="button" class="lpx" onclick="ptOut('${esc(m.u)}')" aria-label="${m.u === ME.id ? L3("Partydan chiqish", "Выйти из пати", "Leave the party") : L3("Chiqarish", "Исключить", "Remove")}" title="${m.u === ME.id ? L3("Partydan chiqish", "Выйти из пати", "Leave the party") : L3("Chiqarish", "Исключить", "Remove")}">${m.u === ME.id ? li("out") : li("x")}</button>` : ""}</li>`; }).join("")}</ul>`;
+  const go5 = LQ.match ? `<a class="lpgo" href="steam://connect/${esc(LQ.match.address)}">${I.play}${t("connect")}</a>`
+    : LQ.in ? `<button type="button" class="lpgo wait" onclick="lqSet(false)">${L3("Bekor qilish", "Отменить", "Cancel")} <time id="lqtm">0:00</time><small>${Math.min(10, n)}/10</small></button>`
+    : !open ? `<button type="button" class="lpgo" disabled>${L3("Tez orada", "Скоро", "Coming soon")}</button>`
+    : !lead ? `<button type="button" class="lpgo" disabled>${L3("Sardor boshlaydi", "Начинает лидер", "The leader starts")}</button>`
+    : `<button type="button" class="lpgo" onclick="lqSet(true)">${I.play}${L3("O'ynash", "Играть", "Play")}</button>`;
+  const hint = LQ.err ? `<p class="lperr" role="alert">${lqErr(LQ.err, LQ.who)}</p>` : LQ.in ? `<p class="lphint">${L3("Saytni yopmang. 10 kishi yig'ilsa, xona va jamoa o'zi chiqadi.", "Не закрывайте сайт. Когда наберётся 10 игроков, появятся комната и команда.", "Keep the site open. With 10 players in, you get a room and a team.")}</p>` : !solo && !inParty() ? `<p class="lphint">${L3("Pastdagi ro'yxatdan do'stingizni chaqiring. Party bitta jamoada o'ynaydi.", "Пригласите друга из списка ниже. Пати играет в одной команде.", "Invite a friend from the list below. A party plays on one team.")}</p>` : "";
+  const inv = LQ.inv.map(v => `<div class="lpinv"><span><b>${esc(v.n || "—")}</b> ${L3("partyga chaqirdi", "зовёт в пати", "invited you")}</span><button type="button" class="btn sm main" onclick="ptAns(${+v.id},true)">${L3("Qo'shilish", "Вступить", "Join")}</button><button type="button" class="lpx" onclick="ptAns(${+v.id},false)" aria-label="${L3("Rad etish", "Отклонить", "Decline")}">${li("x")}</button></div>`).join("");
+  const row = (href, ic, tx, n5) => `<li><a href="${href}">${ic}${tx}${n5 ? `<em>${n5}</em>` : ""}</a></li>`;
+  const menu = `<ul class="lpm">${row("/premium", li("crown"), L3("Do'kon", "Магазин", "Shop"))}${row("/me", I.user, L3("Profil", "Профиль", "Profile"))}${row(p ? "/p/" + slug(p.id) : "/matches", I.sword, L3("Mening matchlarim", "Мои матчи", "My matches"))}${row("/friends", li("mail"), L3("Xabarlar", "Диалоги", "Messages"), unread)}${row("/guard", li("shield"), "CWHUB Guard")}${row("/support", li("help"), L3("Yordam", "Техническая поддержка", "Support"))}<li><button type="button" onclick="logout()">${li("out")}${L3("Chiqish", "Выход", "Log out")}</button></li></ul>`;
+  const fr = FR.filter(f => f.status === "accepted").map(f => f.requester === ME.id ? f.addressee : f.requester).map(u => ({u, pr: profByUid(u), on: LQ.fon.includes(u)})).sort((x, y) => y.on - x.on);
+  const can = open && lead && !LQ.in && !LQ.match && pt5.length < 5;
+  const friends = `<button type="button" class="lpfh" aria-expanded="${LQ.fo}" onclick="LQ.fo=!LQ.fo;lqDraw()"><span>${L3("Do'stlar", "Друзья", "Friends")}<small>${fr.length}</small></span>${li("down")}</button>${LQ.fo ? `<div class="lpfr">${fr.length ? fr.map(f => { const here = pt5.some(m => m.u === f.u), sent = (LQ.party?.sent || []).includes(f.u);
+    return `<div><span class="${f.on ? "on" : ""}" ${f.on ? `title="${L3("Guard yoniq", "Guard запущен", "Guard is running")}"` : ""}>${avatar(f.pr.nick || "?", false, f.pr.avatar_url)}</span><b>${esc(f.pr.nick || "—")}</b>${here ? `<small class="sub">${L3("partyda", "в пати", "in party")}</small>` : sent ? `<small class="sub">${L3("chaqirildi", "приглашён", "invited")}</small>` : can ? `<button type="button" class="btn sm ghost" onclick="ptAsk('${esc(f.u)}')">${L3("Chaqirish", "Позвать", "Invite")}</button>` : ""}</div>`; }).join("") : `<p>${L3(`Hali do'st yo'q. O'yinchi profilida do'stlikka taklif yuboring: <a href="/top">reyting</a>.`, `Друзей пока нет. Добавьте их из профиля игрока: <a href="/top">рейтинг</a>.`, `No friends yet. Add them from a player's profile: <a href="/top">ranking</a>.`)}</p>`}</div>` : ""}`;
+  return inv + top + `<div class="lpb">${me}${slots}${go5}${hint}</div>${menu}${friends}`;
+}
+function lqHTML(){   // topilgan o'yin yoki navbatdagilar
+  const m = LQ.match;
   if (m) { const a = esc(m.address), tm = k => (m.players || []).filter(p => p.t === k).map(p => `<li>${esc(p.n || "—")}<span>${+p.p || 0}</span></li>`).join("");
-    return `<div class="lqf"><div class="lqt"><h2>${L3("O'yin topildi", "Игра найдена", "Match found")}: ${L3("xona", "комната", "room")} ${+m.room}</h2><p>${L3("5 daqiqa ichida kiring. Jamoangiz:", "Зайдите в течение 5 минут. Ваша команда:", "Join within 5 minutes. Your team:")} <b>${m.team === 1 ? "TT" : "CT"}</b></p></div>
-      <div class="lqb"><a class="btn main" href="steam://connect/${a}">${t("connect")}</a><button type="button" class="btn ghost" title="connect ${a}" onclick="copy('connect ${a}')">${I.copy}</button></div></div>
-      <div class="lqteams"><div><b>TT</b><ul>${tm(1)}</ul></div><div><b>CT</b><ul>${tm(2)}</ul></div></div>`; }
-  return `<div class="lqf"><div class="lqt"><h2>${LQ.in ? L3("O'yinchilar kutilmoqda", "Ждём игроков", "Waiting for players") : L3("O'yinga tayyormisiz?", "Готовы играть?", "Ready to play?")}</h2><p>${LQ.err ? `<span class="lqe">${lqErr(LQ.err)}</span>` : LQ.in ? L3("Sahifani yopmang. 10 kishi yig'ilsa, xona o'zi tanlanadi.", "Не закрывайте сайт. Когда наберётся 10 игроков, комната выберется сама.", "Keep the site open. Once 10 players are in, a room is picked for you.") : L3("Tugmani bosing. 10 kishi yig'ilishi bilan xona va jamoangiz chiqadi.", "Нажмите кнопку. Как только наберётся 10 игроков, появятся комната и команда.", "Press the button. Once 10 players are in, you get a room and a team.")}</p></div>
-    <div class="lqb"><strong>${n}<small>/10</small></strong><button type="button" class="btn ${LQ.in ? "ghost" : "main"}" onclick="lqSet(${!LQ.in})">${LQ.in ? L3("Bekor qilish", "Отменить", "Cancel") : L3("Tayyorman", "Готов", "I'm ready")}</button></div></div>
-    <div class="roomb">${Array.from({length: 10}, (_, i) => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</div>${n ? `<p class="lqn">${LQ.list.slice(0, 20).map(p => esc(p.n || "—")).join(", ")}</p>` : ""}`;
+    return `<section class="lqm"><h2>${L3("O'yin topildi", "Игра найдена", "Match found")}: Room ${+m.room}</h2><p>${L3("5 daqiqa ichida kiring. Jamoangiz:", "Зайдите в течение 5 минут. Ваша команда:", "Join within 5 minutes. Your team:")} <b>${m.team === 1 ? "TT" : "CT"}</b></p>
+      <div class="lqb" style="margin-top:16px"><a class="btn main" href="steam://connect/${a}">${t("connect")}</a><button type="button" class="btn ghost" title="connect ${a}" aria-label="connect ${a}" onclick="copy('connect ${a}')">${I.copy}</button></div>
+      <div class="lqteams"><div><b>TT</b><ul>${tm(1)}</ul></div><div><b>CT</b><ul>${tm(2)}</ul></div></div></section>`; }
+  const n = Math.min(10, LQ.list.length); if (!n) return "";
+  return `<section class="lqm"><h2>${L3("Navbatda", "В очереди", "In the queue")}: ${n}/10</h2><div class="roomb" style="margin-top:16px">${Array.from({length: 10}, (_, i) => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</div><p class="lqn">${LQ.list.slice(0, 20).map(p => esc(p.n || "—")).join(", ")}</p></section>`;
 }
 function pageLobby(){
-  if (!rooms().length) return pageLobbySoon();
+  const main = !rooms().length ? pageLobbySoon() : (() => {
   const on = rooms().filter(r => r.online), free = on.filter(r => !roomBusy(r) && (r.count || 0) < 10).length, pl = on.reduce((s, r) => s + (r.count || 0), 0);
   const steps = [[L3("Guard'ni yoqing", "Включите Guard", "Turn on Guard"), L3(`Lobbyga faqat <a href="/guard">CWHUB Guard</a> bilan kiriladi.`, `В лобби пускает только с <a href="/guard">CWHUB Guard</a>.`, `The lobby only lets you in with <a href="/guard">CWHUB Guard</a>.`)],
-    [L3("Tayyorman ni bosing", "Нажмите «Готов»", "Press I'm ready"), L3("10 kishi yig'ilsa, xona va PTS bo'yicha teng jamoalar chiqadi. Ulanishni bosing.", "Когда наберётся 10 игроков, появятся комната и равные по PTS команды. Нажмите «Подключиться».", "Once 10 players are in, you get a room and teams balanced by PTS. Press Connect.")],
+    [L3("O'ynashni bosing", "Нажмите «Играть»", "Press Play"), L3("Yolg'iz yoki 5 kishigacha party bilan. 10 kishi yig'ilsa, xona va PTS bo'yicha teng jamoalar chiqadi.", "Один или в пати до 5 человек. Когда наберётся 10 игроков, появятся комната и равные по PTS команды.", "Alone or in a party of up to 5. With 10 players in, you get a room and teams balanced by PTS.")],
     [L3("O'yin o'zi boshlanadi", "Игра начнётся сама", "The game starts itself"), L3("Serverda 10 kishi bo'lishi bilan 10 soniyadan keyin pichoq raundi, undan keyin match boshlanadi.", "Как только соберутся 10 игроков, через 10 секунд начнётся ножевой раунд, а затем матч.", "Once 10 players have joined, the knife round starts in 10 seconds, followed by the match.")]];
   return `<div class="lobh"><div><h1>Lobby</h1><p class="sub">${L3("5x5, MR15. PTS hamma xonada bitta.", "5x5, MR15. PTS общий для всех комнат.", "5v5, MR15. PTS is shared across all rooms.")}</p></div><div class="lobk"><span><b>${free}</b>${L3("ochiq xona", "открыто", "open rooms")}</span><span><b>${pl}</b>${L3("o'yinchi", "игроков", "players")}</span></div></div>
-    <section class="lq" id="lq">${lqHTML()}</section>
+    <div id="lq" aria-live="polite"></div>
     <div class="rooms" id="rooms">${roomsHTML()}</div>
-    <ol class="lobs">${steps.map(v => `<li><b>${v[0]}</b><span>${v[1]}</span></li>`).join("")}</ol>`;
+    <ol class="lobs">${steps.map(v => `<li><b>${v[0]}</b><span>${v[1]}</span></li>`).join("")}</ol>`; })();
+  return `<div class="lobw"><div>${main}</div><aside class="lpan" id="lpan" aria-label="${L3("O'yin qidirish", "Поиск игры", "Matchmaking")}"></aside></div>`;
 }
 function pageLobbySoon(){
   const ru = LANG === "ru";
@@ -3656,7 +3748,16 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") closeMore();
 window.addEventListener("scroll", closeMore, {passive: true});
 
 /* ===================================================================== animatsiyalar */
-const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const HC = document.documentElement.classList, TCH = HC.contains("tch"); let LITE = HC.contains("lite");
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches || LITE;
+// sayt ochilgach kadrlar sekin chiqsa, yengil rejim shu tashrifga o'zi yoqiladi
+function perfWatch(){
+  if (LITE) return; let n = 0, slow = 0, last = 0;
+  requestAnimationFrame(function f(now){ if (document.hidden) { last = 0; return setTimeout(() => requestAnimationFrame(f), 1000); }
+    if (last) { n++; if (now - last > 45) slow++; } last = now;
+    if (n < 90) return requestAnimationFrame(f);
+    if (slow > 45) { LITE = true; HC.add("lite"); try { sessionStorage.setItem("cw_lite", "1"); } catch (e) {} } });
+}
 let revealObs = null;
 function fxBind(root, instant){
   root = root || document;
@@ -3748,14 +3849,15 @@ document.documentElement.classList.toggle("ny", NY);
 (function embers(){
   const cv = $("#fx"); if (!cv || RM) return;
   const cx = cv.getContext("2d"); let W, H, P = [], snow = NY;
-  const size = () => { const d = Math.min(devicePixelRatio || 1, 2); W = cv.width = innerWidth * d; H = cv.height = innerHeight * d; cv.style.width = innerWidth + "px"; cv.style.height = innerHeight + "px";
+  const size = () => { const d = TCH ? 1 : Math.min(devicePixelRatio || 1, 2); W = cv.width = innerWidth * d; H = cv.height = innerHeight * d; cv.style.width = innerWidth + "px"; cv.style.height = innerHeight + "px";
     const n = Math.round(snow ? Math.min(85, innerWidth / 15) : Math.min(70, innerWidth / 22)); P = Array.from({length: n}, () => mk(true)); };
   const mk = init => snow ? mkS(init) : ({x: Math.random() * W, y: init ? Math.random() * H : H + 10, r: (Math.random() * 1.6 + .4) * (devicePixelRatio || 1), v: Math.random() * .35 + .12, w: Math.random() * 2 * Math.PI, a: Math.random() * .5 + .2, h: Math.random() < .75 ? 30 : 0});
   // z — uzoqlik: yaqin parchalar katta, tez va yorug'roq
-  const mkS = init => { const d = Math.min(devicePixelRatio || 1, 2), z = Math.random(); return {x: Math.random() * W, y: init ? Math.random() * H : -10, z, r: (z * z * 1.5 + .55) * d, v: (z * .5 + .14) * d, w: Math.random() * 6.283, a: z * .5 + .3, s: .008 + Math.random() * .018}; };
+  const mkS = init => { const d = TCH ? 1 : Math.min(devicePixelRatio || 1, 2), z = Math.random(); return {x: Math.random() * W, y: init ? Math.random() * H : -10, z, r: (z * z * 1.5 + .55) * d, v: (z * .5 + .14) * d, w: Math.random() * 6.283, a: z * .5 + .3, s: .008 + Math.random() * .018}; };
   addEventListener("resize", size); size();
   let last = 0;
   (function tick(now){
+    if (LITE) { cx.clearRect(0, 0, W, H); return; }
     requestAnimationFrame(tick);
     if (document.hidden || now - last < 33) return; last = now;
     if (snow !== NY) { snow = NY; size(); }
@@ -3953,12 +4055,12 @@ float ed=smoothstep(.0,.006,abs(d));col=col/(1.+col*.42);col=pow(col,vec3(.8));f
   };
   // kichik kristallar bir marta chiziladi va rasm qilib saqlanadi
   const pics = {}, pic = (key, px, spec, tint) => pics[key] || (draw(px, spec, -.42, .5, .16, tint), pics[key] = cv.toDataURL());
-  return {get ok(){ return ok === null ? ok = init() : ok; }, get cv(){ return cv; }, off(){ ok = false; }, draw, pic};
+  return {get ok(){ return ok === null ? ok = !TCH && !LITE && init() : ok; }, get cv(){ return cv; }, off(){ ok = false; }, draw, pic};
 })();
 const NYBIG = [.058, .19, 1, [[.33, .2], [.5, .34], [.67, .25], [.82, .13]]];
 let nyLast = 0, nyRes = 2, nySlow = 0, nyMx = 0, nyMy = 0, nyCx = 0, nyCy = 0;
 function nyHero(now){
-  const box = $(".nycr"); if (!box) return; const t = now / 1000, w = box.clientWidth; if (!w) return;
+  const box = $(".nycr"); if (!box) return; if (TCH || LITE) now = 9000; const t = now / 1000, w = box.clientWidth; if (!w) return;
   nyCx += (nyMx - nyCx) * .06; nyCy += (nyMy - nyCy) * .06;
   const rx = -.42 + Math.sin(t * .23) * .15 + nyCy * .28, ry = Math.sin(t * .29) * .55 + nyCx * .4, rz = t * .04;
   if (NYGL.ok) { if (NYGL.cv.parentNode !== box) box.replaceChildren(NYGL.cv); NYGL.draw(Math.round(Math.min(w * nyRes * Math.min(devicePixelRatio || 1, 1.25), 1200)), NYBIG, rx, ry, rz); return; }
@@ -3967,7 +4069,7 @@ function nyHero(now){
 }
 let nyPrev = 0;
 requestAnimationFrame(function nyLoop(now){
-  requestAnimationFrame(nyLoop); if (!NY || RM || document.hidden || now - nyLast < 30) return; const box = $(".nycr"); if (!box || box.getBoundingClientRect().bottom < 0) return;
+  if (TCH || LITE) return; requestAnimationFrame(nyLoop); if (!NY || RM || document.hidden || now - nyLast < 30) return; const box = $(".nycr"); if (!box || box.getBoundingClientRect().bottom < 0) return;
   // sekin videokartada sifat o'zi pasayadi, baribir sekin bo'lsa oddiy chizmaga o'tadi
   if (now - nyPrev < 1000 && now - nyLast > 70) nySlow++; else if (nySlow > 0) nySlow -= .25; nyPrev = now;
   if (nySlow > 12 && NYGL.ok) { nySlow = 0; if (nyRes > .8) nyRes -= .4; else NYGL.off(); }
@@ -3989,8 +4091,8 @@ function nyDress(){
   if (nyW !== innerWidth) { if (!nyW) nyFacet(); nyW = innerWidth; const f = $("footer"); if (f) { let cv = $(".nyft"); if (!cv) { cv = document.createElement("canvas"); cv.className = "nyft"; cv.setAttribute("aria-hidden", "true"); f.prepend(cv); } const [c, w] = nyBox(cv); if (NYGL.ok) { const im = new Image(); im.onload = () => c.drawImage(im, 0, 0, w, w); im.src = NYGL.pic("ft", 900, NYBIG); } else nyDraw(c, NYF, w / 2, w / 2, w * .44, -.3, .35, .2); } }
   nyTick(); const app = $("#app"), p = document.body.dataset.p; if (!app) return;
   nyHero(nyLast || 9000);
-  if (!app.querySelector(".nyfr")) [...app.querySelectorAll(".card,.scard,.shero,.gdhero,.lq,.admbox")].filter(e => { const g = getComputedStyle(e); return e.offsetWidth > 300 && !e.parentElement.closest(".card") && g.position === "relative" && (g.backdropFilter !== "none" || g.isolation === "isolate"); }).slice(0, 12).forEach(e => e.insertAdjacentHTML("beforeend", '<i class="nyfr" aria-hidden="true"></i>'));
-  if (!app.querySelector(".nysp")) [...app.querySelectorAll(".card,.scard,.ss,.shero,.admbox,.lq,.room")].filter(e => !e.parentElement.closest(".card") && getComputedStyle(e).position === "relative").slice(0, 24).forEach(e => { e.classList.add("nyhas"); e.insertAdjacentHTML("beforeend", '<i class="nysp" aria-hidden="true"></i>'); });
+  if (!LITE && !app.querySelector(".nyfr")) [...app.querySelectorAll(".card,.scard,.shero,.gdhero,.lq,.admbox")].filter(e => { const g = getComputedStyle(e); return e.offsetWidth > 300 && !e.parentElement.closest(".card") && g.position === "relative" && (g.backdropFilter !== "none" || g.isolation === "isolate"); }).slice(0, 12).forEach(e => e.insertAdjacentHTML("beforeend", '<i class="nyfr" aria-hidden="true"></i>'));
+  if (!TCH && !LITE && !app.querySelector(".nysp")) [...app.querySelectorAll(".card,.scard,.ss,.shero,.admbox,.lq,.room")].filter(e => !e.parentElement.closest(".card") && getComputedStyle(e).position === "relative").slice(0, 24).forEach(e => { e.classList.add("nyhas"); e.insertAdjacentHTML("beforeend", '<i class="nysp" aria-hidden="true"></i>'); });
   if (p === "home" || p === "m" || p === "p" || app.querySelector(".nyic")) return;
   const h = app.querySelector("h2.title, h1, h2"); if (!h) return; h.insertAdjacentHTML("beforeend", '<canvas class="nyic" aria-hidden="true"></canvas>');
   const [w, core, pl, br] = NYS[p] || NYS.me, [c, z] = nyBox(h.lastElementChild), tint = getComputedStyle(document.body).getPropertyValue("--nya").split(",").map(Number);
@@ -4930,7 +5032,7 @@ function render(scroll = true){
   const app = $("#app");
   app.innerHTML = html;
   setSeo(h);
-  if (scroll) { app.classList.remove("enter"); void app.offsetWidth; app.classList.add("enter"); }
+  if (scroll && !LITE) { app.classList.remove("enter"); void app.offsetWidth; app.classList.add("enter"); }
   fxBind(app, !scroll);
   if (h === "#/top") bindTop();
   if (h === "#/premium") bindPremium();
@@ -4939,7 +5041,9 @@ function render(scroll = true){
   if ((h === "#/me" || h.startsWith("#/p/")) && scroll && sb && ME) loadFriends().then(() => { const hh = curRoute(); if (hh === h) render(false); });
   if (h === "#/admin" && scroll) bindAdmin();
   if (h === "#/friends" && scroll) bindFriends();
-  renderBanners(); tickCountdown(); nyDress();
+  lqDraw();
+  if (h === "#/lobby" && scroll && sb) { lqPoll(); if (ME) Promise.all([loadFriends(), loadFUnread()]).then(lqDraw, () => {}); }
+  renderBanners(); tickCountdown(); if (LITE) { clearTimeout(nyDress.t); nyDress.t = setTimeout(nyDress, 120); } else nyDress();
   onScroll();
   $("#upd").textContent = D?.updated ? `${t("updated")}: ${ago(D.updated)}` : "";
   if (scroll) { window.scrollTo(0, 0); if (h === "#/unvonlar") requestAnimationFrame(() => lvGo("un")); }
@@ -4961,7 +5065,7 @@ async function loadFeed(){
   const q = (kind, n) => sb.from("cw_feed").select("row,t").eq("kind", kind).order("t", {ascending: false}).limit(n);
   sb.from("cw_feed").select("row").eq("kind", "banlog").order("t", {ascending: false}).limit(300).then(r => { D.banlog = (r.data || []).map(x => x.row); if (curRoute() === "#/bans") render(false); });
   const [pl, hi, ms, rs, sv] = await Promise.all([q("player", 2000), q("hist", 2000), q("mstat", 2000), q("result", 30), sb.from("cw_feed").select("kind,k,row,t").in("kind", ["server", "bans"])]);
-  if (pl.error) return;
+  if (pl.error || hi.error || ms.error || rs.error || sv.error) return false;
   const rows = r => (r.data || []).map(x => x.row);
   if (pl.data?.length) D.players = rows(pl);
   if (hi.data?.length) D.history = rows(hi).reverse();
@@ -4975,6 +5079,7 @@ async function loadFeed(){
   });
   D.rooms = roomSet((sv.data || []).filter(x => x.kind === "server"));
   D.updated = Math.max(D.updated || 0, ...(sv.data || []).map(x => x.t || 0));
+  return true;
 }
 async function refreshLive(){
   if (!sb || !IDX) return;
@@ -4992,16 +5097,18 @@ setInterval(refreshLive, 8000);
 const withTimeout = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms))]);
 async function load(refresh){
   const setP = refresh ? null : loadSettings();   // reklama/chegirma — ma'lumot bilan parallel
-  for (const u of DATA_URLS){
-    try { const r = await fetch(u + "?t=" + Math.floor(Date.now() / 60000), {cache: "no-store"}); if (r.ok){ D = await r.json(); break; } } catch (e) {}
-  }
-  D = D || {players: [], results: []};
-  if (sb) {   // bot har daqiqada yozadigan jonli ma'lumot (GitHub'dagidan yangi bo'lsa — shuni olamiz)
-    try { const r = await withTimeout(sb.from("site_data").select("value").eq("key", "data").maybeSingle(), 5000);
-      if (r?.data?.value && (r.data.value.updated || 0) >= (D.updated || 0)) D = r.data.value; } catch (e) {}
+  const js = Promise.all(DATA_URLS.map(u => fetch(u + "?t=" + Math.floor(Date.now() / 60000), {cache: "no-store"}).then(r => r.ok ? r.json() : null).catch(() => null))).then(a => a.filter(Boolean).sort((x, y) => (y.updated || 0) - (x.updated || 0))[0]);
+  const prof = sb ? withTimeout(loadProfiles(), 6000).catch(() => {}) : null;
+  // bot har daqiqada yozadigan jonli ma'lumot (GitHub'dagidan yangi bo'lsa — shuni olamiz)
+  const live = sb ? withTimeout(sb.from("site_data").select("value").eq("key", "data").maybeSingle(), 5000).catch(() => null) : null;
+  D = (await js) || D || {players: [], results: []};
+  if (sb) {
+    const r = await live; if (r?.data?.value && (r.data.value.updated || 0) >= (D.updated || 0)) D = r.data.value;
     D = Object.assign({}, D);
-    try { await withTimeout(loadFeed(), 6000); } catch (e) {}
-    await withTimeout(loadProfiles(), 5000);
+    let ok = false; try { ok = await withTimeout(loadFeed(), 6000); } catch (e) {}
+    await prof;
+    // baza birinchi so'rovga javob bermasa eski nusxa qolib ketmaydi: orqada yana urinadi
+    if (!ok && !refresh) (function again(n){ setTimeout(async () => { try { ok = await withTimeout(loadFeed(), 9000); } catch (e) {} if (ok) { buildIndex(); render(false); } else if (n < 4) again(n + 1); }, 1500 * n); })(1);
   }
   buildIndex();
   const h = curRoute() || "#/";
@@ -5021,7 +5128,7 @@ async function load(refresh){
   renderAcct(); renderNav(); renderBanners(); srvPaint();
   if (curRoute() === "#/auth") render(false); else if (window.__recov && ME) setTimeout(openNewPw, 400); else setTimeout(showMyAlerts, 1200);
   if (!hadAds && ["home", "match"].some(pl => adsActive(pl).length) && /^#\/(m\/.*|matches)?$/.test(curRoute() || "#/")) render(false);
-  if (!refresh && /^#\/(me|login|register|support|admin|premium)$/.test(curRoute() || "")) { render(false); if (curRoute() === "#/support") bindSupport(); if (curRoute() === "#/admin") bindAdmin(); }
+  if (!refresh && /^#\/(me|login|register|support|admin|premium|lobby)$/.test(curRoute() || "")) { render(false); if (curRoute() === "#/support") bindSupport(); if (curRoute() === "#/admin") bindAdmin(); }
 }
 // Diqqat: bu callback ichida Supabase'ni kutish (await) deadlock beradi — shuning uchun setTimeout
 if (sb) sb.auth.onAuthStateChange((ev) => {
@@ -5054,10 +5161,10 @@ const CARD = document.documentElement.classList.contains("cardmode");
   const a = $("#introAud");
   let soundDone = false, dataReady = false, closed = false;
   if (!document.documentElement.classList.contains("introsnd")) { soundDone = true; setTimeout(() => close(), 2500); }   // ovoz faqat bosh sahifada; boshqa sahifalar tez ochiladi
-  const close = () => { if (closed) return; closed = true; pre.classList.add("done"); };
+  const close = () => { if (closed) return; closed = true; pre.classList.add("done"); setTimeout(() => document.body.classList.add("rdy"), 700); setTimeout(perfWatch, 2500); };
   const tryClose = () => { if (soundDone && dataReady) close(); };
   const finish = () => { if (soundDone) return; soundDone = true; tryClose(); setTimeout(close, 3000); };   // ma'lumot sekin bo'lsa ham ochiladi
-  window.preReady = () => { dataReady = true; tryClose(); };
+  window.preReady = () => { dataReady = true; if (LITE && !document.documentElement.classList.contains("sndask")) soundDone = true; tryClose(); };
   a.addEventListener("ended", finish);
   a.addEventListener("error", finish);
   if (soundDone) return;

@@ -280,7 +280,7 @@ main.enter{animation:pageIn .55s var(--ease) both}
 
 /* rank shield */
 .rank{display:inline-grid;place-items:center;position:relative;width:38px;height:42px;flex:none;transition:transform .3s var(--ease)}
-.rank svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 3px 6px rgba(0,0,0,.4))}
+.rank svg:not(.uic){position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 3px 6px rgba(0,0,0,.4))}
 .rank b{position:relative;font:700 15px Rajdhani,sans-serif;color:#0b0d11;margin-top:-2px;letter-spacing:.2px}
 .rank.cal{opacity:.75}
 .rank.lg{width:110px;height:124px;animation:float 4s ease-in-out infinite}.rank.lg b{font-size:42px;margin-top:-6px}
@@ -787,7 +787,7 @@ a.adbox:hover img{transform:scale(1.025)}
 .qres{max-height:60vh;overflow:auto;padding:6px}
 .qrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;text-decoration:none;color:var(--text)}
 .qrow:hover,.qrow.on{background:rgba(255,159,28,.08)}.qpts{display:flex;align-items:center;gap:8px;color:var(--muted);font-weight:700;font-size:13px}
-.schart{border:1px solid var(--line);border-radius:16px;padding:12px;background:rgba(255,255,255,.015)}.schart svg{width:100%;height:auto;display:block}
+.schart{border:1px solid var(--line);border-radius:16px;padding:12px;background:rgba(255,255,255,.015)}.schart svg:not(.uic){width:100%;height:auto;display:block}
 .sleg{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:6px}.sleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
 html.cardmode #hdr,html.cardmode #bnav,html.cardmode footer,html.cardmode #gbar,html.cardmode #livepill,html.cardmode .cookiebar,html.cardmode #pre,html.cardmode .stars,html.cardmode #totop{display:none!important}
 html.cardmode main,html.cardmode main.wrap{padding:22px 24px 18px!important;max-width:1360px}
@@ -1236,7 +1236,7 @@ tr.elite.bH{--el:34,197,94} tr.elite.bP{--el:251,146,60}
 .mstat .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
 .mstat .hd h3{margin:0;font-size:22px;text-transform:uppercase}
 .mstat .ax{font-size:12px;color:var(--dim);font-weight:700;letter-spacing:1px}
-.mstat svg{width:100%;height:auto;display:block}
+.mstat svg:not(.uic){width:100%;height:auto;display:block}
 .mstat .dot{cursor:pointer;transition:r .2s;transform-box:fill-box;transform-origin:center;animation:dotIn .6s var(--ease) both}
 .mstat .dot:hover{filter:brightness(1.25)}
 .mstat .ln{cursor:pointer;transition:opacity .25s}.mstat .ln.dim{opacity:.15}

@@ -2498,7 +2498,7 @@ function lvTabs(){
 function lvPick(k){ LV.k = k; LV.q = []; LV.t = 0; LV.kills = []; LV.killT = 0; LV.ang = {}; const p = $("#lvpl"); if (p) p.innerHTML = ""; if (LV.v) { LV.v.map = ""; LV.v.pl.clear(); LV.v.clock = 0; } lvTabs(); clearTimeout(LV.timer); lvTick(); }
 function lvStop(){ window.lvOn = false; clearTimeout(LV.timer); LV.v?.destroy(); LV.v = null; LV.q = []; LV.t = 0; LV.kills = []; LV.killT = 0; }
 async function lv3d(){ window.lvOn = true;
-  if (LV.no3d === undefined) { try { if (!window.CW3D) await new Promise((r, j) => { const s = document.createElement("script"); s.src = "/3d/live3d.js?v=3"; s.onload = r; s.onerror = j; document.head.appendChild(s); }); LV.no3d = !CW3D.ok(); } catch (e) { LV.no3d = true; } }
+  if (LV.no3d === undefined) { try { if (!window.CW3D) await new Promise((r, j) => { const s = document.createElement("script"); s.src = "/3d/live3d.js?v=4"; s.onload = r; s.onerror = j; document.head.appendChild(s); }); LV.no3d = !CW3D.ok(); } catch (e) { LV.no3d = true; } }
   if (!$("#lvc1") || LV.v) return;
   if (!LV.no3d) try { LV.v = new CW3D.View($("#lvc1"), $("#lvc2")); LV.v.onframe = lvHud; LV.v.onlost = () => { LV.no3d = true; LV.v = null; lvCam("map"); }; LV.q.slice(-3).forEach(s => LV.v.push(s)); } catch (e) { LV.no3d = true; }
   lvCam(LV.no3d ? "map" : LV.mode === "map" ? "auto" : LV.mode);

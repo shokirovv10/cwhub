@@ -964,15 +964,18 @@ html.cardmode .mside .mpl,html.cardmode .mcenter,html.cardmode .aw,html.cardmode
 button.srvwho{cursor:pointer}button.srvwho:after{content:"";flex:none;width:7px;height:7px;margin:0 3px 3px;border:solid #a2a9b8;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .2s}button.srvwho[aria-expanded=true]:after{transform:rotate(-135deg);margin-bottom:-3px}
 .srvft{display:flex;gap:8px;padding:13px 16px 15px}.srvft .srva{flex:1}.srvft .srvgo,.srvwt{flex:none}.srvwt{display:inline-flex;align-items:center;height:42px;padding:0 14px;border-radius:11px;font:600 14px Inter,sans-serif;color:#e9ecf3;text-decoration:none;border:1px solid rgba(255,255,255,.16)}
 .srvwho .srvavs{display:flex;flex:none;overflow:visible}.srvwho .srvavs .av{flex:none;width:28px;height:28px;margin-left:-7px;border:2px solid #0e1015;border-radius:50%;overflow:hidden}.srvwho .srvavs .av:first-child{margin-left:0}.srvavs .av img{width:100%;height:100%;object-fit:cover}button.srvwho:after{transform:rotate(-45deg);margin:0 3px 0}
-.sdw{position:fixed;inset:0;z-index:900;background:rgba(5,6,9,.66);opacity:0;transition:opacity .22s}.sdw.in{opacity:1}
-.sdp{position:absolute;top:0;right:0;bottom:0;width:min(420px,100%);display:flex;flex-direction:column;background:#0d0f14;box-shadow:-24px 0 60px rgba(0,0,0,.5);transform:translateX(28px);transition:transform .26s cubic-bezier(.2,.8,.2,1);font-family:Inter,sans-serif}.sdw.in .sdp{transform:none}
+.sdw{position:fixed;inset:0;z-index:900;background:rgba(5,6,9,.66);animation:sdFade .3s ease-out both;contain:strict;touch-action:none}.sdw.out{animation:sdFade .2s ease-in reverse both;pointer-events:none}
+.sdp{position:absolute;top:0;right:0;bottom:0;width:min(420px,100%);display:flex;flex-direction:column;background:#0d0f14;box-shadow:-24px 0 60px rgba(0,0,0,.5);will-change:transform;contain:layout paint;animation:sdIn .46s cubic-bezier(.16,1,.3,1) both;font-family:Inter,sans-serif}.sdw.out .sdp{animation:sdOut .2s cubic-bezier(.5,0,.9,.4) both}
+@keyframes sdFade{from{opacity:0}to{opacity:1}}@keyframes sdIn{from{transform:translate3d(100%,0,0)}to{transform:none}}@keyframes sdOut{from{transform:none}to{transform:translate3d(100%,0,0)}}@keyframes sdRow{from{opacity:0;transform:translate3d(34px,0,0)}to{opacity:1;transform:none}}@keyframes sdBar{from{transform:scaleX(0)}to{transform:none}}@keyframes sdPop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+.sdp.first .sdl>*{animation:sdRow .42s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(140ms + min(var(--i,0),14)*34ms)}.sdp.first .sdm{animation:sdPop .42s .1s cubic-bezier(.16,1,.3,1) both}.sdp.first .sdr i{transform-origin:0 50%;animation:sdBar .7s .16s cubic-bezier(.16,1,.3,1) both}
+button.srvwho:after{transition:transform .2s}button.srvwho:hover:after{transform:translateX(4px) rotate(-45deg)}button.srvwho:active{opacity:.75}
 .sdh{display:flex;align-items:center;gap:12px;padding:18px 18px 14px}.sdm{flex:none;width:52px;height:52px;border-radius:12px;background:#1a1d25 center/cover}.sdh>div:nth-child(2){flex:1;min-width:0}.sdh h4{margin:0 0 4px;font:700 20px/1.15 Rajdhani,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sdh p{margin:0;font-size:13px;color:#a2a9b8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sdx{flex:none;width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.06);color:#e8ebf2;font-size:17px;cursor:pointer}.sdx:hover{background:rgba(255,255,255,.12)}
 .sdb{display:grid;grid-template-columns:1.2fr 1fr;gap:10px;padding:0 18px 16px}.sdb>*{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border:0;border-radius:12px;font:600 14px Inter,sans-serif;text-decoration:none;cursor:pointer;background:rgba(255,255,255,.07);color:#e8ebf2}.sdb a{background:var(--accent);color:#14100a}.sdb svg{width:16px;height:16px}
 .sdc{display:flex;justify-content:space-between;padding:0 18px 8px;font-size:13px;color:#a2a9b8}.sdc b{color:#e8ebf2;font-variant-numeric:tabular-nums}.sdr{height:4px;margin:0 18px 14px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden}.sdr i{display:block;height:100%;border-radius:2px;background:var(--win)}
-.sdq{margin:0 18px 8px;min-height:44px;padding:0 14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.04);color:#e8ebf2;font:500 15px Inter,sans-serif}.sdl{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 18px 22px}
+.sdq{margin:0 18px 8px;min-height:44px;padding:0 14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.04);color:#e8ebf2;font:500 15px Inter,sans-serif}.sdl{flex:1;overflow-x:hidden;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;padding:0 18px 22px}
 .sdl>*{display:flex;align-items:center;gap:12px;padding:10px 0;color:#e8ebf2;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.06)}.sdl>:nth-child(n+0) .n{width:20px;text-align:center;font:600 13px Inter,sans-serif;color:#a2a9b8;font-variant-numeric:tabular-nums}.sdl .av{flex:none;width:42px;height:42px;border-radius:12px;overflow:hidden}.sdl .av img{width:100%;height:100%;object-fit:cover}.sdl .i{flex:1;min-width:0}.sdl .i b{display:block;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sdl .i small{font-size:12.5px;color:#a2a9b8;font-variant-numeric:tabular-nums}.sdl .tt b{color:#ffb347}.sdl .ct b{color:#7db8ff}.sdl .no{justify-content:center;color:#a2a9b8;border:0;padding:30px 0}
-.sdw :focus-visible{outline:2px solid #f3d08a;outline-offset:2px}@media(prefers-reduced-motion:reduce){.sdw,.sdp{transition:none}}
+.sdw :focus-visible{outline:2px solid #f3d08a;outline-offset:2px}@media(prefers-reduced-motion:reduce){.sdw,.sdp,.sdp *{animation-duration:.01ms!important;animation-delay:0s!important}}
 .on:not(.main) .srvgo{border-color:color-mix(in srgb,var(--accent) 55%,transparent);color:#ffc37a}
 .livewrap:empty{display:none}
 .srvip{display:flex;align-items:flex-end;gap:12px;padding:18px;border-radius:16px;border:1px solid rgba(255,196,92,.35);background:radial-gradient(400px 140px at 0 0,rgba(255,159,28,.10),transparent 70%),var(--panel2)}.srvip label{flex:1;min-width:0;font-weight:600;font-size:13px;color:var(--muted)}
@@ -1490,6 +1493,13 @@ html.lite body.rdy *,html.lite body.rdy *:before,html.lite body.rdy *:after{anim
 html.lite .rv{opacity:1!important;transform:none!important;transition:none!important}html.lite .nycr canvas,html.lite .nyic,html.lite .rank img,html.lite .av{filter:none!important}
 html.lite #hdr{background:#0d0f14}html.lite #bnav{background:#12141b}html.lite #bsheet{background:rgba(5,6,9,.86)}
 html.tch footer,html.lite footer{content-visibility:auto;contain-intrinsic-size:auto 600px}
+/* keng monitor: ikki chet bo'sh qolmasin */
+@media(min-width:1440px){.wrap{max-width:1380px}}
+@media(min-width:1680px){.wrap{max-width:1600px}html:not(.cardmode) .hero{grid-template-columns:minmax(0,1fr) 400px;padding:66px 72px}.hero h1{font-size:98px}.hero .tag{font-size:18px;max-width:600px}.nycr{width:600px;height:600px;left:55%}}
+nav.top [hidden]{display:none!important}
+@media(min-width:1440px){nav.top{gap:4px;justify-content:space-evenly;padding:0 18px}nav.top a,nav.top .more>button{font-size:15px;padding:11px 9px}.logo{font-size:27px}}
+@media(min-width:1680px){nav.top{padding:0 26px}nav.top a,nav.top .more>button{font-size:15.5px;padding:12px 10px}.logo{font-size:29px}.lang button{padding:7px 10px}}
+@media(min-width:2200px){.wrap{max-width:1840px}.nycr{width:660px;height:660px}}
 </style>
 </head>
 <body>
@@ -3979,7 +3989,7 @@ document.documentElement.classList.toggle("ny", NY);
   (function tick(now){
     if (LITE) { cx.clearRect(0, 0, W, H); return; }
     requestAnimationFrame(tick);
-    if (document.hidden || now - last < 33) return; last = now;
+    if (document.hidden || window.sdOn || now - last < 33) return; last = now;
     if (snow !== NY) { snow = NY; size(); }
     cx.clearRect(0, 0, W, H);
     if (snow) {
@@ -4045,11 +4055,12 @@ const srvTime = s => { s = Math.max(0, s | 0); const p = v => String(v).padStart
 function sdList(){
   const q = srvStat(SDW.addr), f = SDW.q.trim().toLowerCase(), l = (q.pl || []).filter(p => p?.n).slice(0, 32).sort((a, b) => (b.f || 0) - (a.f || 0)).map((p, i) => ({...p, i: i + 1})).filter(p => p.n.toLowerCase().includes(f));
   return l.map(p => { const pr = IDX?.sorted?.find(z => p.id ? z.id === p.id : z.name === p.n), g = pr ? "a" : "div";
-    return `<${g} ${pr ? `href="/p/${slug(pr.id)}" onclick="sdClose()"` : ""} class="${p.t === 1 ? "tt" : p.t === 2 ? "ct" : ""}"><span class="n">${p.i}</span>${avatar(p.n, false, photoOf(p.id || pr?.id))}<span class="i"><b>${esc(p.n)}</b><small>${p.tm != null ? srvTime(p.tm) + " · " : ""}${L3("Kill", "Убийства", "Kills")}: ${p.f ?? 0}</small></span>${p.ping != null ? pingBars(p.ping) : ""}</${g}>`; }).join("")
+    return `<${g} ${pr ? `href="/p/${slug(pr.id)}" onclick="sdClose()"` : ""} style="--i:${p.i - 1}" class="${p.t === 1 ? "tt" : p.t === 2 ? "ct" : ""}"><span class="n">${p.i}</span>${avatar(p.n, false, photoOf(p.id || pr?.id))}<span class="i"><b>${esc(p.n)}</b><small>${p.tm != null ? srvTime(p.tm) + " · " : ""}${L3("Kill", "Убийства", "Kills")}: ${p.f ?? 0}</small></span>${p.ping != null ? pingBars(p.ping) : ""}</${g}>`; }).join("")
     || `<div class="no">${f ? L3("Bunday o'yinchi yo'q", "Такого игрока нет", "No such player") : L3("Hozir hech kim yo'q", "Сейчас никого нет", "Nobody here now")}</div>`;
 }
-function sdPaint(){
-  const e = $("#sdw"); if (!e || !SDW) return;
+const sdPaint = () => sdPaintIn($("#sdw"));
+function sdPaintIn(e){
+  if (!e || !SDW) return;
   const q = srvStat(SDW.addr), v = srvAll().find(z => z.addr === SDW.addr) || {}, on = q.st === "on", img = safeUrl(mapImg(q.map || ""));
   e.querySelector("h4").textContent = v.name || String(q.name || "").replace(/^\s*cwhub(\.uz)?\s*\|\s*/i, "") || SDW.addr;
   e.querySelector(".sdh p").textContent = [on ? q.map : srvState(q), SDW.addr].filter(Boolean).join(" · ");
@@ -4061,18 +4072,21 @@ function sdPaint(){
 function srvTog(a){
   sdClose(true); SDW = {addr: a, q: "", from: a};
   const e = document.createElement("div"); e.id = "sdw"; e.className = "sdw"; e.setAttribute("data-noico", "");
-  e.innerHTML = `<div class="sdp" role="dialog" aria-modal="true" aria-label="${t("players")}"><div class="sdh"><div class="sdm"></div><div><h4></h4><p></p></div><button type="button" class="sdx" aria-label="${L3("Yopish", "Закрыть", "Close")}" onclick="sdClose()">✕</button></div>
+  e.innerHTML = `<div class="sdp first" role="dialog" aria-modal="true" aria-label="${t("players")}"><div class="sdh"><div class="sdm"></div><div><h4></h4><p></p></div><button type="button" class="sdx" aria-label="${L3("Yopish", "Закрыть", "Close")}" onclick="sdClose()">✕</button></div>
     <div class="sdb"><a href="steam://connect/${esc(a)}">${I.play}${t("connect")}</a><button type="button" onclick="copy('connect ${esc(a)}')">${I.copy}${L3("IP nusxalash", "Копировать IP", "Copy IP")}</button></div>
     <div class="sdc"><span>${t("players")}</span><b></b></div><div class="sdr"><i></i></div>
     <input class="sdq" type="search" maxlength="32" placeholder="${L3("O'yinchini topish", "Найти игрока", "Find a player")}" aria-label="${L3("O'yinchini topish", "Найти игрока", "Find a player")}"><div class="sdl"></div></div>`;
   e.addEventListener("click", ev => { if (ev.target === e) sdClose(); });
   e.querySelector(".sdq").addEventListener("input", ev => { SDW.q = ev.target.value; sdPaint(); });
-  document.body.appendChild(e); document.documentElement.style.overflow = "hidden"; sdPaint();
-  requestAnimationFrame(() => e.classList.add("in")); e.querySelector(".sdx").focus({preventScroll: true});
+  // orqadagi sahifa joylashuvi o'zgarmaydi (scroll chizig'i yo'qolmaydi): faqat aylantirish to'xtatiladi, shunda oyna silliq ochiladi
+  e.addEventListener("wheel", ev => { if (!ev.target.closest(".sdl")) ev.preventDefault(); }, {passive: false});
+  window.sdOn = true; sdPaintIn(e); document.body.appendChild(e);
+  setTimeout(() => { if (e.isConnected && SDW) e.querySelector(".sdx").focus({preventScroll: true}); }, 60);
+  setTimeout(() => e.querySelector(".sdp").classList.remove("first"), 1200);
 }
 function sdClose(now){
   const e = $("#sdw"), a = SDW?.addr; SDW = null; if (!e) return;
-  document.documentElement.style.overflow = ""; e.removeAttribute("id"); e.classList.remove("in"); setTimeout(() => e.remove(), now ? 0 : 240);
+  window.sdOn = false; e.removeAttribute("id"); e.classList.add("out"); now ? e.remove() : setTimeout(() => e.remove(), 210);
   if (!now) document.querySelector(`button.srvwho[data-a="${CSS.escape(a || "")}"]`)?.focus({preventScroll: true});
 }
 addEventListener("keydown", e => {
@@ -4080,6 +4094,17 @@ addEventListener("keydown", e => {
   if (e.key === "Tab") { const f = [...document.querySelectorAll("#sdw a,#sdw button,#sdw input")], i = f.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0]?.focus(); } }
 });
 addEventListener("popstate", () => sdClose(true));
+// Ulanish: Steam havolasiga domen emas, IP kerak. O'yin ochiq bo'lsa Steam uni ulay olmaydi, shuning uchun konsol buyrug'i ham nusxalanadi
+const SRV_IP = "79.108.120.181";
+document.addEventListener("click", e => {
+  const l = e.target.closest?.('a[href^="steam://connect/"]'); if (!l) return;
+  const addr = l.getAttribute("href").slice(16).replace(SRV_IP, "cwhub.uz");
+  l.href = "steam://connect/" + addr.replace(/^cwhub\.uz(?=:)/i, SRV_IP);
+  navigator.clipboard?.writeText("connect " + addr).catch(() => {});
+  const m = $("#toast"); clearTimeout(window.cnT);
+  m.textContent = L3("CS ochilmoqda. O'yin allaqachon ochiq bo'lsa: konsolni oching (~), Ctrl+V va Enter", "Запускаем CS. Если игра уже открыта: откройте консоль (~), Ctrl+V и Enter", "Starting CS. If the game is already open: open the console (~), Ctrl+V and Enter");
+  m.classList.add("show"); window.cnT = setTimeout(() => m.classList.remove("show"), 7000);
+}, true);
 function srvCard(v, q, main){
   const img = safeUrl(mapImg(q.map || "")), on = q.st === "on", pl = on ? (q.pl || []).filter(p => p?.n).slice(0, 32) : [], a = esc(v.addr), L = q.live || {};
   const full = on && q.max && q.p >= q.max, go = on && ["knife", "knife_vote", "lo3", "live", "halftime"].includes(L.state);
@@ -4237,7 +4262,7 @@ function nyHero(now){
 }
 let nyPrev = 0;
 requestAnimationFrame(function nyLoop(now){
-  if (TCH || LITE) return; requestAnimationFrame(nyLoop); if (!NY || RM || document.hidden || now - nyLast < 30) return; const box = $(".nycr"); if (!box || box.getBoundingClientRect().bottom < 0) return;
+  if (TCH || LITE) return; requestAnimationFrame(nyLoop); if (!NY || RM || document.hidden || window.sdOn || now - nyLast < 30) return; const box = $(".nycr"); if (!box || box.getBoundingClientRect().bottom < 0) return;
   // sekin videokartada sifat o'zi pasayadi, baribir sekin bo'lsa oddiy chizmaga o'tadi
   if (now - nyPrev < 1000 && now - nyLast > 70) nySlow++; else if (nySlow > 0) nySlow -= .25; nyPrev = now;
   if (nySlow > 12 && NYGL.ok) { nySlow = 0; if (nyRes > .8) nyRes -= .4; else NYGL.off(); }
@@ -5119,6 +5144,16 @@ function bMenu(on){
   on = on ?? !b.classList.contains("open"); b.classList.toggle("open", on); $("#bmore")?.setAttribute("aria-expanded", on);
 }
 addEventListener("keydown", e => { if (e.key === "Escape") bMenu(false); });
+// sarlavhada joy bo'lsa "Ko'proq" ichidagi bo'limlar qatorga chiqadi, sig'magani menyuda qoladi
+function fitNav(){
+  const n = $("#nav"); if (!n || !n.offsetWidth) return;
+  const X = [...n.querySelectorAll("[data-x]")], M = i => n.querySelector(`[data-m="${i}"]`), more = n.querySelector(".more"); if (!more) return;
+  const set = k => { X.forEach((e, i) => { e.hidden = i >= k; M(i).hidden = i < k; }); more.hidden = k === X.length; };
+  const wide = () => { const v = [...n.children].filter(e => !e.hidden), g = parseFloat(getComputedStyle(n).columnGap) || 0; return v.reduce((s, e) => s + e.offsetWidth, 0) + g * (v.length - 1); };
+  const st = getComputedStyle(n), room = n.clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight);
+  let k = X.length; set(k); while (k > 0 && wide() > room) set(--k);
+}
+if (window.ResizeObserver) addEventListener("load", () => { const n = $("#nav"); let w = 0; if (n) new ResizeObserver(() => { if (n.clientWidth !== w) { w = n.clientWidth; fitNav(); } }).observe(n); document.fonts?.ready.then(fitNav); });
 function renderNav(){
   const h = curRoute() || "#/";
   const isOn = i => h === ROUTES[i] || (i === 1 && /^#\/((p|vs)\/|(ranks|unvonlar)$)/.test(h)) || (i === 2 && h.startsWith("#/m/"));
@@ -5131,8 +5166,10 @@ function renderNav(){
   $("#nav").innerHTML = [0, 1, 2].map(i => link(ROUTES[i].slice(1), t("nav")[i], isOn(i))).join("")
     + link("/chat", "💬 Chat", h === "#/chat")
     + link("/lobby", `🎮 Lobby`, h === "#/lobby")
-    + `<div class="more" onmouseleave="this.classList.remove('open')"><button type="button" class="${extraOn ? "on" : ""}" onclick="this.parentNode.classList.toggle('open')">${LANG === "ru" ? "Ещё" : LANG === "en" ? "More" : "Ko'proq"}<i>▾</i></button><div class="menu">${extra.join("")}</div></div>`
+    + extra.slice(0, 5).map((x, i) => x.replace("<a ", `<a data-x="${i}" `)).join("")
+    + `<div class="more" onmouseleave="this.classList.remove('open')"><button type="button" class="${extraOn ? "on" : ""}" onclick="this.parentNode.classList.toggle('open')">${LANG === "ru" ? "Ещё" : LANG === "en" ? "More" : "Ko'proq"}<i>▾</i></button><div class="menu">${extra.map((x, i) => i < 5 ? x.replace("<a ", `<a data-m="${i}" `) : x).join("")}</div></div>`
     + `<a href="/premium" class="prem ${h === "#/premium" ? "on" : ""}">👑 <span class="pl">${pt("nav")}</span></a>`;
+  fitNav();
   const crown = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 7 4.5 4L12 4l4.5 7L21 7l-2 12H5Z"/></svg>';
   const dots = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
   const bn = [["#/", I.home, t("nav")[0]], ["#/top", I.list, t("nav")[1]], ["#/matches", I.sword, t("nav")[2]], ["#/premium", crown, pt("nav")], [ME ? "#/me" : "#/login", I.user, ME ? t("myProfile").split(" ")[0] : t("login")]];

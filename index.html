@@ -5159,15 +5159,14 @@ function renderNav(){
   const isOn = i => h === ROUTES[i] || (i === 1 && /^#\/((p|vs)\/|(ranks|unvonlar)$)/.test(h)) || (i === 2 && h.startsWith("#/m/"));
   // asosiylari ko'rinib turadi, qolgani — "Ko'proq" menyusida (sarlavha bir qatorga sig'sin)
   const link = (href, label, on) => `<a href="${href}" class="${on ? "on" : ""}">${label}</a>`;
-  const extra = [link("/guard", "🛡 Guard", h === "#/guard"), link("/adminlar", `🛡 ${LANG === "ru" ? "Команда" : LANG === "en" ? "Team" : "Jamoa"}`, h === "#/adminlar"), link("/rules", t("nav")[4], isOn(4)), link("/bans", t("nav")[5], isOn(5)),
-    link("/support", LANG === "ru" ? "Поддержка" : LANG === "en" ? "Support" : "Yordam", h === "#/support"), link("/privacy", LANG === "ru" ? "Конфиденциальность" : LANG === "en" ? "Privacy" : "Maxfiylik", h === "#/privacy")]
-    .concat(ME?.admin ? [link("/admin", "🛡 Admin", h === "#/admin")] : []);
+  const extra = (ME?.admin ? [link("/admin", "🛡 Admin", h === "#/admin")] : []).concat([link("/guard", "🛡 Guard", h === "#/guard"), link("/adminlar", `🛡 ${LANG === "ru" ? "Команда" : LANG === "en" ? "Team" : "Jamoa"}`, h === "#/adminlar"), link("/rules", t("nav")[4], isOn(4)), link("/bans", t("nav")[5], isOn(5)),
+    link("/support", LANG === "ru" ? "Поддержка" : LANG === "en" ? "Support" : "Yordam", h === "#/support"), link("/privacy", LANG === "ru" ? "Конфиденциальность" : LANG === "en" ? "Privacy" : "Maxfiylik", h === "#/privacy")]);
   const extraOn = isOn(4) || isOn(5) || h === "#/support" || h === "#/admin";
   $("#nav").innerHTML = [0, 1, 2].map(i => link(ROUTES[i].slice(1), t("nav")[i], isOn(i))).join("")
     + link("/chat", "💬 Chat", h === "#/chat")
     + link("/lobby", `🎮 Lobby`, h === "#/lobby")
-    + extra.slice(0, 5).map((x, i) => x.replace("<a ", `<a data-x="${i}" `)).join("")
-    + `<div class="more" onmouseleave="this.classList.remove('open')"><button type="button" class="${extraOn ? "on" : ""}" onclick="this.parentNode.classList.toggle('open')">${LANG === "ru" ? "Ещё" : LANG === "en" ? "More" : "Ko'proq"}<i>▾</i></button><div class="menu">${extra.map((x, i) => i < 5 ? x.replace("<a ", `<a data-m="${i}" `) : x).join("")}</div></div>`
+    + extra.slice(0, -1).map((x, i) => x.replace("<a ", `<a data-x="${i}" `)).join("")
+    + `<div class="more" onmouseleave="this.classList.remove('open')"><button type="button" class="${extraOn ? "on" : ""}" onclick="this.parentNode.classList.toggle('open')">${LANG === "ru" ? "Ещё" : LANG === "en" ? "More" : "Ko'proq"}<i>▾</i></button><div class="menu">${extra.map((x, i) => i < extra.length - 1 ? x.replace("<a ", `<a data-m="${i}" `) : x).join("")}</div></div>`
     + `<a href="/premium" class="prem ${h === "#/premium" ? "on" : ""}">👑 <span class="pl">${pt("nav")}</span></a>`;
   fitNav();
   const crown = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 7 4.5 4L12 4l4.5 7L21 7l-2 12H5Z"/></svg>';

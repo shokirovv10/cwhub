@@ -1841,7 +1841,11 @@ window.UNVSVG = i => badge(B[i]);
 <script>
 /* ===================================================================== sozlamalar */
 let ADDRESS = "";   // asosiy server IP:port — admin → Serverlar dan keladi; bo'sh bo'lsa saytda IP va ulanish tugmasi chiqmaydi
-const SEASON = 1;
+// settings.season = {n, starts, ends, min}. pre = yangi sezon hali boshlanmagan, live = ketyapti, cur = hozir yoki oxirgi o'ynalgan sezon
+const seas = () => {
+  const s = SET.season || {}, n = +s.n || 1, st = Date.parse((s.starts || "2026-10-01") + "T00:00:00+05:00"), en = Date.parse((s.ends || "") + "T23:59:59+05:00"), now = Date.now();
+  return {n, st, en, min: +s.min || 0, pre: now < st, live: now >= st && now <= en, cur: now < st && n > 1 ? n - 1 : n};
+};
 const CAL = 5;
 const BOT_DEFAULT = "cwhub_statsbot";
 // Supabase (sayt akkauntlari). anon kalit ochiq — u faqat RLS ruxsat bergan narsani qila oladi.
@@ -2244,11 +2248,12 @@ function buildIndex(){
     p.lastT = Math.max(0, ...games.map(g => g.t));
     p.verified = verifiedSteam(p.id);
   });
-  const sorted = Object.values(byId).filter(p => !HIDDEN_STEAM.includes(p.id) && (p.matches > 0 || p.hist.length || p.ms.length)).sort((a, b) => b.pts - a.pts || b.matches - a.matches);
+  const all = Object.values(byId).filter(p => !HIDDEN_STEAM.includes(p.id) && (p.matches > 0 || p.hist.length || p.ms.length)).sort((a, b) => b.pts - a.pts || b.matches - a.matches);
+  const sorted = all.filter(p => p.matches > 0).sort((a, b) => b.pts - a.pts || b.matches - a.matches);
   sorted.forEach((p, i) => p.place = i + 1);
   // "Ranklar" sahifasi uchun — server egasi ham (sezon reytingida o'rin olmaydi)
-  const ranked = Object.values(byId).filter(p => p.matches > 0 || p.hist.length || p.ms.length || HIDDEN_STEAM.includes(p.id)).sort((a, b) => b.pts - a.pts || b.matches - a.matches);
-  IDX = {byId, sorted, ranked, matches: Object.values(matches).sort((a, b) => b.t - a.t)};
+  const ranked = Object.values(byId).filter(p => p.matches > 0 || HIDDEN_STEAM.includes(p.id)).sort((a, b) => b.pts - a.pts || b.matches - a.matches);
+  IDX = {byId, all, sorted, ranked, matches: Object.values(matches).sort((a, b) => b.t - a.t)};
 }
 const pcell = (p, name, noUnv) => `<span class="pcell ${hasG(p) ? "gn " + badgeTier(p) : ""}">${avatar(name || p.name, false, photoOf(p?.id))}<span class="nm" style="${nickStyle(p?.id)}">${esc(name || p.name)}</span>${premCrown(p?.id)}${noUnv ? "" : unvMini(p)}${gBadge(p)}${p?.verified ? `<span class="verified" title="${t("verified")}">${I.check}</span>` : ""}</span>`;
 
@@ -2270,18 +2275,25 @@ function heroLead(p, second){
     <div class="hlpts"><b>${p.pts}</b><span>PTS</span></div>
     <div class="hls"><div><b>${kd(p.kills, p.deaths)}</b><span>K/D</span></div><div><b>${pct(p.wins, p.matches)}%</b><span>${t("wins")}</span></div><div><b>${p.adr}</b><span>ADR</span></div></div></a>`;
 }
+// yangi sezonda hali hech kim o'ynamagan bo'lsa: o'tgan sezon g'olibi
+function heroChamp(){
+  const s = (Array.isArray(SET.seasons) ? SET.seasons : []).slice(-1)[0], w = s?.top?.[0]; if (!w) return "";
+  return `<a class="hlead" href="/p/${slug(w.id)}"><span class="hl1" aria-hidden="true">1</span><div class="hlav">${avatar(w.name, true, photoOf(w.id))}</div>
+    <div class="hln"><small>${L3(`${+s.n}-sezon g'olibi`, `Победитель ${+s.n} сезона`, `Season ${+s.n} winner`)}</small><b>${esc(w.name)}</b></div>
+    <div class="hlpts"><b>${+w.pts}</b><span>PTS</span></div></a>`;
+}
 function pageHome(){
   let s = D?.server || {};
   if (!s.online) { const q = srvStat(ADDRESS); if (q.st === "on") s = {online: true, map: q.map, count: q.p, max: q.max}; }   // plagin ma'lumoti yo'q — A2S holati
   const on = !!s.online, max = s.max || 10;
-  const totalKills = (D?.players || []).reduce((a, p) => a + p.kills, 0);
+  const totalKills = IDX.matches.reduce((a, m) => a + m.rows.reduce((c, r) => c + r.k, 0), 0);
   const totalMatches = IDX.matches.length || (D?.results || []).length;
   const top3 = IDX.sorted.slice(0, 3);
   return `
   <section class="hero">${NY ? `<i class="nycr" aria-hidden="true"></i><i class="nyrim" aria-hidden="true"></i>` : ""}
     
     <div>
-      ${nyChip()}<div class="eyebrow">ClanWar · ${t("season")} ${SEASON} · Genesis</div>
+      ${nyChip()}<div class="eyebrow">ClanWar · ${t("season")} ${seas().cur}${seas().pre ? ` · ${L3(`${seas().n}-sezon tez orada`, `скоро сезон ${seas().n}`, `season ${seas().n} soon`)}` : ""}</div>
       <h1><span class="ln"><span>Cwhub<em>UZ</em></span></span><span class="ln"><span class="grad">ClanWar</span></span></h1>
       <p class="tag">${t("tag")}</p>
       <div class="kv">
@@ -2290,10 +2302,10 @@ function pageHome(){
         <div><span>${t("address")}</span><b class="addr">${esc(ADDRESS)}</b></div>` : ""}
       </div>
       <div class="btns">${connectBtns(true)}<a class="btn tg" href="https://t.me/CwhubUZ" target="_blank" rel="noopener">${I.tg} Telegram</a><a class="btn ig" href="https://www.instagram.com/cwhub.uz" target="_blank" rel="noopener">${I.ig} Instagram</a></div>
-    </div>${heroLead(top3[0], top3[1])}
+    </div>${top3[0] ? heroLead(top3[0], top3[1]) : heroChamp()}
   </section>
   <div class="statstrip">
-    <div class="ss"><div class="ic">${I.users}</div><div><b data-count="${IDX.sorted.length}">0</b><span>${t("sPlayers")}</span></div></div>
+    <div class="ss"><div class="ic">${I.users}</div><div><b data-count="${IDX.all.length}">0</b><span>${t("sPlayers")}</span></div></div>
     <div class="ss"><div class="ic">${I.sword}</div><div><b data-count="${totalMatches}">0</b><span>${t("sMatches")}</span></div></div>
     <div class="ss"><div class="ic">${I.skull}</div><div><b data-count="${totalKills}">0</b><span>${t("sKills")}</span></div></div>
     <div class="ss"><div class="ic">${I.trophy}</div><div><b ${IDX.sorted[0] ? `data-count="${IDX.sorted[0].pts}"` : ""}>${IDX.sorted[0] ? 0 : "—"}</b><span>${t("sTop")}</span></div></div>
@@ -2348,7 +2360,7 @@ function pageTop(){
   return `${rateHead(false)}<div class="card">
     <input class="search" id="q" placeholder="${t("search")}" autocomplete="off">
     <div class="tabs">${t("tabs").map((x, i) => `<button class="${i === topTab ? "on" : ""}" data-tab="${i}">${x}</button>`).join("")}</div>
-    <div id="list">${topRows(topList())}</div><div class="sub mt" style="font-size:13px">${t("rankNote")}</div></div>${prizesBlock()}`;
+    <div id="list">${topRows(topList())}</div><div class="sub mt" style="font-size:13px">${t("rankNote")}</div></div>${prizesBlock()}${pastSeasons()}`;
 }
 function bindTop(){
   $("#q")?.addEventListener("input", () => $("#list").innerHTML = topRows(topList()));
@@ -2483,7 +2495,7 @@ const liveActive = () => LIVE_STATES.includes(D?.server?.live?.state);
 function liveMatch(){
   const S = D?.server || {}, L = S.live || {};
   const sideA = L.sideA === "CT" ? "CT" : "T", tA = sideA === "T" ? 1 : 2;
-  const rows = (S.players || []).filter(p => p.team === 1 || p.team === 2).map(p => { const pr = IDX.sorted.find(q => q.name === p.name);
+  const rows = (S.players || []).filter(p => p.team === 1 || p.team === 2).map(p => { const pr = IDX.all.find(q => q.name === p.name);
     return {id: pr ? pr.id : p.name, name: p.name, team: p.team === tA ? "A" : "B", k: p.frags, d: p.deaths, a: "–", delta: null}; });
   return {t: S.updated || 0, map: S.map || "", sa: L.sa || 0, sb: L.sb || 0, na: L.na || (sideA === "T" ? "TT" : "CT"), nb: L.nb || (sideA === "T" ? "CT" : "TT"),
     winner: null, rows};
@@ -2797,7 +2809,7 @@ function pageProfile(id){
   <section class="phero ${PROF[p.id]?.banner_url ? "hasbanner" : ""}" style="--glow:${c[1]}55;${PROF[p.id]?.banner_url ? `background-image:url('${esc(safeUrl(PROF[p.id].banner_url))}')` : ""}"><div class="prof">
     <div style="display:flex;gap:16px;align-items:center">${photoOf(p.id) ? avatar(p.name, true, photoOf(p.id)) : ""}${shield(p.pts, p.matches, true)}</div>
     <div style="min-width:0">
-      <div class="eyebrow">${HIDDEN_STEAM.includes(p.id) ? `👑 ${LANG === "ru" ? "Владелец сервера" : LANG === "en" ? "Server owner" : "Server egasi"}` : cal ? t("calLeft")(CAL - p.matches) : `#${p.place} ${t("place")} · ${t("season")} ${SEASON}`}</div>
+      <div class="eyebrow">${HIDDEN_STEAM.includes(p.id) ? `👑 ${LANG === "ru" ? "Владелец сервера" : LANG === "en" ? "Server owner" : "Server egasi"}` : cal ? t("calLeft")(CAL - p.matches) : `#${p.place} ${t("place")} · ${t("season")} ${seas().cur}`}</div>
       <h1 style="font-size:44px;word-break:break-word;margin:6px 0;${nickStyle(p.id)}">${esc(p.name)}${premCrown(p.id)}${gBadge(p)}${unvNick(p)}</h1>
       <div class="sub" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
         ${p.verified ? `<span class="verified">${I.check} ${t("verified")}</span>` : ""}
@@ -2827,7 +2839,7 @@ function pageVs(a, b){
   const A = IDX.byId[a], B = IDX.byId[b];
   if (!A) return `<div class="card empty">${t("notFound")}</div>`;
   const sel = `<select class="search" onchange="go('#/vs/${slug(a)}/'+encodeURIComponent(this.value))"><option value="">${t("choose")}</option>
-    ${IDX.sorted.filter(p => p.id !== a).map(p => `<option value="${esc(p.id)}" ${p.id === b ? "selected" : ""}>${esc(p.name)} (${p.pts})</option>`).join("")}</select>`;
+    ${IDX.all.filter(p => p.id !== a).map(p => `<option value="${esc(p.id)}" ${p.id === b ? "selected" : ""}>${esc(p.name)} (${p.pts})</option>`).join("")}</select>`;
   const gt = (x, y) => parseFloat(x) > parseFloat(y);
   const row = (label, f, better) => { const x = f(A), y = B ? f(B) : null, bx = B && better(x, y), by = B && better(y, x);
     return `<tr><td class="num ${bx ? "W" : ""}"><b>${x}</b></td><td style="text-align:center" class="sub">${label}</td><td class="${by ? "W" : ""}"><b>${B ? y : "—"}</b></td></tr>`; };
@@ -4577,12 +4589,12 @@ function pingBars(ms){ const c = ms < 60 ? "g" : ms < 120 ? "y" : "r", f = ms < 
   return `<span class="ping ${c}" title="${ms} ms">${[1, 2, 3, 4].map(i => `<i class="${i <= f ? "f" : ""}"></i>`).join("")}</span>`; }
 /* --- Sezon 1 sovrinlari */
 function countdownHTML(){
-  const end = SET.season?.ends; if (!end) return "";
+  const q = seas(), end = q.pre ? SET.season?.starts + "T00:00:00+05:00" : (SET.season?.ends || "") + "T23:59:59+05:00"; if (isNaN(Date.parse(end))) return "";
   return `<div class="countdown" data-end="${esc(end)}"></div>`;
 }
 function tickCountdown(){
   document.querySelectorAll(".countdown[data-end]").forEach(el => {
-    const ms = new Date(el.dataset.end + "T23:59:59").getTime() - Date.now();
+    const ms = Date.parse(el.dataset.end) - Date.now();
     if (isNaN(ms)) { el.remove(); return; }
     const v = Math.max(0, ms / 1000), parts = [[Math.floor(v / 86400), x("d")], [Math.floor(v % 86400 / 3600), x("h")], [Math.floor(v % 3600 / 60), x("m")], [Math.floor(v % 60), x("s")]];
     el.innerHTML = parts.map(p => `<div><b>${String(p[0]).padStart(2, "0")}</b><span>${p[1]}</span></div>`).join("");
@@ -4591,14 +4603,25 @@ function tickCountdown(){
 setInterval(tickCountdown, 1000);
 // sezon tugagan (yoki sana qo'yilmagan) bo'lsa — chiqmaydi; admin → Sovrinlar da yangi sana qo'yilsa qaytadi
 function prizesBlock(){
-  if (!(Date.parse((SET.season?.ends || "") + "T23:59:59") > Date.now())) return "";
+  const q = seas(); if (!q.pre && !q.live) return "";
+  const lead = IDX.sorted.filter(p => p.matches >= q.min), best = lead.slice().sort((a, b) => b.kills / Math.max(b.deaths, 1) - a.kills / Math.max(a.deaths, 1))[0];
+  const dt = v => new Date(v).toLocaleDateString("ru-RU", {timeZone: "Asia/Tashkent"});
   const list = (SET.prizes && SET.prizes.length ? SET.prizes : PRIZES_DEFAULT[LANG]);
   const medal = pl => ({1: "🥇", 2: "🥈", 3: "🥉", MVP: "⭐"}[pl] || "🎁");
-  return `<div class="card mt2 przcard"><h3>🏆 <span>${x("prizesT")}</span></h3><p class="sub" style="margin:-6px 0 14px">${x("prizesL")}</p>
-    ${SET.season?.ends ? `<div class="sub" style="text-align:center;font-size:13px">${x("endsIn")}</div>${countdownHTML()}` : ""}
-    <div class="prizes">${list.map(p => { const lead = typeof p.place === "number" || /^\d+$/.test(p.place) ? IDX.sorted[+p.place - 1] : null;
+  return `<div class="card mt2 przcard"><h3>🏆 <span>${L3(`${q.n}-sezon sovrinlari`, `Призы ${q.n} сезона`, `Season ${q.n} prizes`)}</span></h3><p class="sub" style="margin:-6px 0 14px">${dt(q.st)} – ${dt(q.en)}. ${L3(`Hamma 1000 PTS dan boshlaydi${q.min > 1 ? `, sovrin uchun kamida ${q.min} ta match kerak` : ""}. MVP: eng yaxshi K/D.`, `Все начинают с 1000 PTS${q.min > 1 ? `, для приза нужно минимум ${q.min} матчей` : ""}. MVP: лучший K/D.`, `Everyone starts at 1000 PTS${q.min > 1 ? `, at least ${q.min} matches are needed for a prize` : ""}. MVP: best K/D.`)}</p>
+    <div class="sub" style="text-align:center;font-size:13px">${q.pre ? L3("Boshlanishiga", "До начала", "Starts in") : x("endsIn")}</div>${countdownHTML()}
+    <div class="prizes">${list.map(p => { const w = q.pre ? null : /^\d+$/.test(p.place) ? lead[+p.place - 1] : p.place === "MVP" ? best : null;
       return `<div class="prize p${p.place}"><div class="medal">${medal(p.place)}</div><div class="pl">${x("place")(isNaN(+p.place) ? p.place : +p.place)}</div><b>${esc(p.prize)}</b>
-        ${lead ? `<div class="who2">${x("now")}: <a href="/p/${slug(lead.id)}" class="pwho">${esc(lead.name)}</a> · ${lead.pts} PTS</div>` : ""}</div>`; }).join("")}</div></div>`;
+        ${w ? `<div class="who2">${x("now")}: <a href="/p/${slug(w.id)}" class="pwho">${esc(w.name)}</a> · ${p.place === "MVP" ? "K/D " + kd(w.kills, w.deaths) : w.pts + " PTS"}</div>` : ""}</div>`; }).join("")}</div></div>`;
+}
+
+// yopilgan sezonlar g'oliblari (settings.seasons — season_close yozadi)
+function pastSeasons(){
+  const l = (Array.isArray(SET.seasons) ? SET.seasons : []).filter(s => s?.top?.length).slice().reverse(); if (!l.length) return "";
+  return l.map(s => `<div class="card mt2 przcard"><h3>🏅 <span>${L3(`${+s.n}-sezon g'oliblari`, `Победители ${+s.n} сезона`, `Season ${+s.n} winners`)}</span></h3>
+    <div class="prizes">${s.top.slice(0, 3).map((p, i) => `<a class="prize p${i + 1}" href="/p/${slug(p.id)}" style="text-decoration:none;color:inherit"><div style="display:grid;place-items:center">${avatar(p.name, true, photoOf(p.id))}</div>
+      <div class="pl">${x("place")(i + 1)}</div><b>${esc(p.name)}</b><div class="who2">${+p.pts} PTS · ${+p.matches} match · K/D ${esc(p.kd)}</div></a>`).join("")}</div>
+    ${s.mvp ? `<p class="sub" style="margin:14px 0 0;text-align:center">⭐ MVP: <a href="/p/${slug(s.mvp.id)}"><b>${esc(s.mvp.name)}</b></a> · K/D ${esc(s.mvp.kd)}</p>` : ""}</div>`).join("");
 }
 
 /* --- umumiy bannerlar: e'lon va "akkaunt ulanmagan" */
@@ -5057,7 +5080,7 @@ function pageAdmin(){
   const d = SET.discount || {}, pr = (SET.prizes && SET.prizes.length ? SET.prizes : PRIZES_DEFAULT[LANG]);
   const steamIn = id => `<div class="field"><label>${x("steam")}<input id="${id}" placeholder="STEAM_0:1:123456789" required title="STEAM_0:1:123 · STEAM_1:… · [U:1:…] · 7656119…"></label></div>`;
   const body = [
-    () => `<div class="kpis"><div class="tile"><b>${IDX.sorted.length}</b><span>${x("kPlayers")}</span></div><div class="tile"><b>${IDX.matches.length || (D?.results || []).length}</b><span>${x("kMatches")}</span></div>
+    () => `<div class="kpis"><div class="tile"><b>${IDX.all.length}</b><span>${x("kPlayers")}</span></div><div class="tile"><b>${IDX.matches.length || (D?.results || []).length}</b><span>${x("kMatches")}</span></div>
       <div class="tile"><b>${TK.list.filter(t2 => t2.status === "open").length}</b><span>${x("kOpen")}</span></div><div class="tile"><b>${D?.server?.count || 0}</b><span>${x("kOnline")}</span></div>
       <div class="tile"><b>${Object.keys(PROF).length}</b><span>${x("accs")}</span></div><div class="tile"><b>${ALOG.filter(a => a.status === "pending").length}</b><span>${x("pend")}</span></div></div>
       <h3 class="mt2">${x("log")}</h3><div class="alog" id="alog">${logHTML()}</div><p class="sub mt" style="font-size:13px">${x("needBot")}</p>`,
@@ -5068,7 +5091,11 @@ function pageAdmin(){
       <div class="btns"><button class="btn main" type="submit">${x("ban")}</button><button class="btn" type="button" onclick="const s=$('#bs').value.trim();if(s)act('unban',{steam:s})">${x("unban")}</button></div></form>
       <h3 class="mt2">${x("log")}</h3><div class="alog" id="alog">${logHTML()}</div>`,
     () => `<form class="form2" onsubmit="event.preventDefault();savePrizes()">
-      <div class="field"><label>${x("seasonEnd")}<input id="se" type="date" value="${esc(SET.season?.ends || "")}"></label></div>
+      <div class="row2"><div class="field"><label>${L3("Sezon raqami", "Номер сезона", "Season number")}<input id="sn" type="number" min="1" max="99" required value="${seas().n}"></label></div>
+        <div class="field"><label>${L3("Sovrin uchun kamida match", "Минимум матчей для приза", "Minimum matches for a prize")}<input id="sm" type="number" min="0" max="99" value="${seas().min}"></label></div></div>
+      <div class="row2"><div class="field"><label>${L3("Boshlanish sanasi", "Дата начала", "Start date")}<input id="ss" type="date" required value="${esc(SET.season?.starts || "")}"></label></div>
+        <div class="field"><label>${x("seasonEnd")}<input id="se" type="date" required value="${esc(SET.season?.ends || "")}"></label></div></div>
+      <p class="sub" style="margin:0;font-size:13px">⚠ ${L3("Sezon raqami oshirilsa, boshlanish kuni hammaning PTS'i 1000 ga qaytadi. Tugagan sezon g'oliblari o'zi saqlanadi.", "Если увеличить номер, в день начала PTS всех игроков вернётся к 1000. Победители прошедшего сезона сохраняются сами.", "If you raise the number, everyone's PTS returns to 1000 on the start date. Winners of a finished season are saved automatically.")}</p>
       <div id="prz" class="form2">${pr.map(p => prizeRow(p)).join("")}</div>
       <div class="btns"><button class="btn ghost" type="button" onclick="$('#prz').insertAdjacentHTML('beforeend',prizeRow({place:'',prize:''}))">${x("addRow")}</button><button class="btn main" type="submit">${x("save")}</button></div></form>`,
     () => `<div class="split"><div><div id="atl">${ticketList(true)}</div></div><div class="card flat" id="atv">${threadHTML(true)}</div></div>`,
@@ -5111,7 +5138,7 @@ const prizeRow = p => `<div class="row2" data-prize><div class="field"><label>#<
 async function savePrizes(){
   const rows = [...document.querySelectorAll("[data-prize]")].map(r => { const i = r.querySelectorAll("input"); const pl = i[0].value.trim(); return {place: /^\d+$/.test(pl) ? +pl : pl, prize: i[1].value.trim()}; }).filter(r => r.place !== "" && r.prize);
   await saveSetting("prizes", rows);
-  await saveSetting("season", {ends: $("#se").value});
+  await saveSetting("season", {n: Math.max(1, +$("#sn").value || 1), starts: $("#ss").value, ends: $("#se").value, min: Math.max(0, +$("#sm").value || 0)});
 }
 let BANS = null, SA = {q: "", list: null};
 const SAT = {

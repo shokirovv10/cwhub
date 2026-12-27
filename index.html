@@ -671,6 +671,14 @@ ol.rules li b{margin-left:auto;white-space:nowrap}
 .lfoot{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);margin-top:12px}
 
 /* ---------------- prizes */
+.sstrip{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:14px 28px;margin:18px 0;padding:18px 24px;border-radius:20px;text-decoration:none;color:var(--text);background:linear-gradient(100deg,rgba(255,181,71,.13),rgba(255,181,71,.02) 45%),#101218;border:1px solid rgba(255,181,71,.32);transition:border-color .2s,transform .2s}
+.sstrip:hover{border-color:rgba(255,181,71,.7);transform:translateY(-2px)}
+.sstrip .sn b{display:block;font:700 27px/1 Rajdhani,sans-serif;letter-spacing:.6px;text-transform:uppercase}.sstrip .sn span{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
+.sstrip .sp{display:flex;flex-wrap:wrap;gap:8px}.sstrip .sp i{font:600 13px Inter,sans-serif;color:var(--muted);padding:7px 12px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);white-space:nowrap}.sstrip .sp i b{color:#ffc46b;margin-right:6px}
+.sstrip .sc{text-align:center}.sstrip .sc>span{font-size:12px;color:var(--muted)}.sstrip .countdown{margin:5px 0 0;gap:6px;justify-content:center}.sstrip .countdown>div{min-width:46px;padding:6px 4px;border-radius:10px}.sstrip .countdown b{font-size:20px;line-height:1.1}.sstrip .countdown span{font-size:9.5px}
+.sstrip .go{font:700 14px Inter,sans-serif;color:#1a1204;background:#ffb547;padding:11px 18px;border-radius:12px;white-space:nowrap}
+@media(max-width:1080px){.sstrip{grid-template-columns:1fr auto}.sstrip .sp{grid-column:1/-1;grid-row:2}.sstrip .go{grid-column:1/-1;text-align:center}}
+@media(max-width:560px){.sstrip{grid-template-columns:1fr;padding:18px 16px;text-align:center}.sstrip .sp{grid-row:auto;justify-content:center}}
 .prizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
 .prize{--tone:#9aa0ad;position:relative;overflow:hidden;border-radius:22px;padding:24px 18px 20px;text-align:center;
   background:radial-gradient(260px 150px at 50% 0%,color-mix(in srgb,var(--tone) 20%,transparent),transparent 70%),linear-gradient(180deg,#15171e,#0f1116);
@@ -2275,6 +2283,20 @@ function heroLead(p, second){
     <div class="hlpts"><b>${p.pts}</b><span>PTS</span></div>
     <div class="hls"><div><b>${kd(p.kills, p.deaths)}</b><span>K/D</span></div><div><b>${pct(p.wins, p.matches)}%</b><span>${t("wins")}</span></div><div><b>${p.adr}</b><span>ADR</span></div></div></a>`;
 }
+// bosh sahifa: sezon qatori (boshlanishi, tugashi yoki o'tgan sezon g'olibi)
+function seasonStrip(){
+  const q = seas(), dt = v => new Date(v).toLocaleDateString("ru-RU", {timeZone: "Asia/Tashkent", day: "2-digit", month: "2-digit"});
+  const go = `<span class="go">${L3("Batafsil", "Подробнее", "Details")}</span>`;
+  if (!q.pre && !q.live) {
+    const s = (Array.isArray(SET.seasons) ? SET.seasons : []).slice(-1)[0]; if (!s?.top?.length) return "";
+    return `<a class="sstrip" href="/top"><div class="sn"><b>${L3(`${+s.n}-sezon yakunlandi`, `Сезон ${+s.n} завершён`, `Season ${+s.n} is over`)}</b><span>${L3("G'oliblar", "Победители", "Winners")}</span></div>
+      <div class="sp">${s.top.slice(0, 3).map((p, i) => `<i><b>${i + 1}</b>${esc(p.name)}</i>`).join("")}</div><span></span>${go}</a>`;
+  }
+  const pr = (SET.prizes && SET.prizes.length ? SET.prizes : PRIZES_DEFAULT[LANG]).slice(0, 4);
+  return `<a class="sstrip" href="/top"><div class="sn"><b>${L3(`${q.n}-sezon`, `Сезон ${q.n}`, `Season ${q.n}`)}</b><span>${dt(q.st)} – ${dt(q.en)}${q.min > 1 ? `, ${L3(`kamida ${q.min} match`, `минимум ${q.min} матчей`, `at least ${q.min} matches`)}` : ""}</span></div>
+    <div class="sp">${pr.map(p => `<i><b>${isNaN(+p.place) ? esc(p.place) : L3(`${+p.place}-o'rin`, `${+p.place} место`, `Place ${+p.place}`)}</b>${esc(p.prize)}</i>`).join("")}</div>
+    <div class="sc"><span>${q.pre ? L3("Boshlanishiga", "До начала", "Starts in") : x("endsIn")}</span>${countdownHTML()}</div>${go}</a>`;
+}
 // yangi sezonda hali hech kim o'ynamagan bo'lsa: o'tgan sezon g'olibi
 function heroChamp(){
   const s = (Array.isArray(SET.seasons) ? SET.seasons : []).slice(-1)[0], w = s?.top?.[0]; if (!w) return "";
@@ -2304,6 +2326,7 @@ function pageHome(){
       <div class="btns">${connectBtns(true)}<a class="btn tg" href="https://t.me/CwhubUZ" target="_blank" rel="noopener">${I.tg} Telegram</a><a class="btn ig" href="https://www.instagram.com/cwhub.uz" target="_blank" rel="noopener">${I.ig} Instagram</a></div>
     </div>${top3[0] ? heroLead(top3[0], top3[1]) : heroChamp()}
   </section>
+  ${seasonStrip()}
   <div class="statstrip">
     <div class="ss"><div class="ic">${I.users}</div><div><b data-count="${IDX.all.length}">0</b><span>${t("sPlayers")}</span></div></div>
     <div class="ss"><div class="ic">${I.sword}</div><div><b data-count="${totalMatches}">0</b><span>${t("sMatches")}</span></div></div>

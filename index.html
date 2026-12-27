@@ -942,32 +942,45 @@ html.cardmode .mside .mpl,html.cardmode .mcenter,html.cardmode .aw,html.cardmode
 /* ---- serverlar ro'yxati ---- */
 .srvs{margin-top:18px}.srvh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 4px 12px}.srvh h3{margin:0;font:700 24px Rajdhani,sans-serif;letter-spacing:.5px}
 .srvsum{display:inline-flex;align-items:center;gap:8px;font:600 13px Inter,sans-serif;color:var(--muted)}.srvsum i{width:8px;height:8px;border-radius:50%;background:var(--win);box-shadow:0 0 10px var(--win)}
-.srvl{display:grid;gap:10px}
 .srv{position:relative;isolation:isolate;overflow:hidden;border-radius:18px;background:#0e1015;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:box-shadow .35s}
 .srv:before{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;padding:1px;background:linear-gradient(100deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 45%,rgba(255,255,255,.09));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
 .srv.main:before{background:linear-gradient(100deg,#f3d08a,rgba(243,208,138,.16) 38%,rgba(243,208,138,.10) 65%,rgba(243,208,138,.55))}
 .srv:hover{box-shadow:0 16px 44px rgba(0,0,0,.5)}
 .srvbg{position:absolute;inset:0;z-index:-1;background-size:cover;background-position:center 60%;opacity:.42;filter:saturate(.7);-webkit-mask-image:linear-gradient(90deg,transparent 22%,#000 60%,transparent 96%);mask-image:linear-gradient(90deg,transparent 22%,#000 60%,transparent 96%);transition:opacity .5s,transform 1.2s var(--ease)}.srv:hover .srvbg{opacity:.6;transform:scale(1.03)}
-.srvrow{display:grid;grid-template-columns:56px minmax(0,1fr) 216px 128px auto;align-items:center;gap:20px;padding:12px 14px 12px 12px}
-.srvpic{width:56px;height:56px;border-radius:12px;overflow:hidden;display:grid;place-items:center;background:#171a21;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}.srvpic img{width:100%;height:100%;object-fit:cover;display:block}.srvpic span{font:800 17px Inter,sans-serif;letter-spacing:-1px;color:#4b5263}
 .srvinf{min-width:0}.srvinf h4{margin:0;font:650 17px/1.25 Inter,sans-serif;letter-spacing:-.2px;color:#f6f7fa;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .srvinf p{display:flex;align-items:center;gap:0;margin:5px 0 0;font:500 13px Inter,sans-serif;color:#a2a9b8;white-space:nowrap;overflow:hidden}.srvinf p>span+span:before{content:"";display:inline-block;width:3px;height:3px;margin:0 9px;border-radius:50%;background:#596073;vertical-align:middle}
 .srvst{display:inline-flex;align-items:center;gap:7px}.srvst i{width:7px;height:7px;border-radius:50%;background:var(--dim)}.on .srvst i{background:var(--win);box-shadow:0 0 0 3px rgba(61,220,132,.16)}.off .srvst i{background:var(--loss)}
 .srva{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;height:42px;padding:0 13px;border-radius:11px;border:1px solid rgba(255,255,255,.09);background:rgba(8,9,12,.66);backdrop-filter:blur(8px);color:#dfe3ec;font:500 13.5px ui-monospace,Consolas,monospace;cursor:pointer;transition:border-color .2s,color .2s}.srva:hover{border-color:rgba(243,208,138,.55);color:#fff}.srva span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.srva svg{width:14px;height:14px;color:#8d95a6;flex:none}
-.srvcnt{display:block;width:100%;padding:4px 0;border:0;background:none;color:inherit;text-align:left}button.srvcnt{cursor:pointer}
-.srvnum{display:flex;align-items:baseline;gap:3px;font-family:Inter,sans-serif;font-variant-numeric:tabular-nums;text-shadow:0 1px 8px #000}.srvnum b{font-weight:700;font-size:20px;color:#fff}.srvnum i{font-style:normal;font-weight:500;font-size:14px;color:#a2a9b8}button.srvcnt .srvnum:after{content:"";width:6px;height:6px;margin:0 3px 3px auto;border:solid #a2a9b8;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);align-self:center;transition:transform .25s}button.srvcnt[aria-expanded=true] .srvnum:after{transform:rotate(-135deg);margin-bottom:-3px}
-.srvbar{display:block;height:3px;margin-top:6px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden}.srvbar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#d9a441,#ffe2a3);transition:width .6s}
+.srvnum{display:flex;align-items:baseline;gap:3px;font-family:Inter,sans-serif;font-variant-numeric:tabular-nums;text-shadow:0 1px 8px #000}.srvnum b{font-weight:700;font-size:20px;color:#fff}.srvnum i{font-style:normal;font-weight:500;font-size:14px;color:#a2a9b8}
 .srvgo,.srvgo:hover{text-decoration:none}.srvgo{display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 22px;border-radius:11px;font:650 14px Inter,sans-serif;color:#e9ecf3;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px);transition:background .2s,transform .2s}.srvgo:hover{background:rgba(255,255,255,.14)}.srvgo:active{transform:scale(.97)}
 .main.on .srvgo{color:#1d1503;background:linear-gradient(180deg,#ffe6ae,#e6b34f);border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 6px 18px rgba(230,179,79,.22)}.main.on .srvgo:hover{background:linear-gradient(180deg,#fff0c9,#efc065)}
 .srv button:focus-visible,.srvgo:focus-visible{outline:2px solid #f3d08a;outline-offset:2px}
-.srvpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:0 26px;padding:10px 18px 14px;border-top:1px solid rgba(255,255,255,.08);background:rgba(8,9,12,.72)}.srvpl span{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font:500 13px Inter,sans-serif;color:#cfd5e2;border-bottom:1px solid rgba(255,255,255,.05);overflow:hidden;white-space:nowrap}.srvpl b{font-weight:600;color:#f3d08a;font-variant-numeric:tabular-nums}
+.srvl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}.srvl>.srv:only-child{grid-column:1/-1}
+.srv .srvbg{opacity:.3;-webkit-mask-image:linear-gradient(200deg,#000,transparent 75%);mask-image:linear-gradient(200deg,#000,transparent 75%)}.srv:hover .srvbg{opacity:.42;transform:none}
+.srvtp{display:flex;align-items:flex-start;gap:14px;padding:15px 16px 0}.srvtp .srvinf{flex:1}.srv .srvnum b{font:700 27px/1 Rajdhani,sans-serif}.srv .srvnum i{font-size:14px}.srvnum.full b{color:var(--accent)}
+.srvlive{display:inline-flex;align-items:center;gap:6px;color:#ff7b82;font-weight:700}.srvlive i{width:7px;height:7px;border-radius:50%;background:var(--red)}.srvlive b{color:#fff}
+.srvseg{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4px;padding:13px 16px 0}.srvseg i{height:5px;border-radius:3px;background:rgba(255,255,255,.12)}.srvseg i.on{background:var(--win)}
+.srvwho{display:flex;align-items:center;gap:10px;width:100%;padding:10px 16px 0;border:0;background:none;text-align:left;font:500 13px/1.4 Inter,sans-serif;color:#cfd5e2}.srvwho.no{color:#a2a9b8}.srvwho span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+button.srvwho{cursor:pointer}button.srvwho:after{content:"";flex:none;width:7px;height:7px;margin:0 3px 3px;border:solid #a2a9b8;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .2s}button.srvwho[aria-expanded=true]:after{transform:rotate(-135deg);margin-bottom:-3px}
+.srvft{display:flex;gap:8px;padding:13px 16px 15px}.srvft .srva{flex:1}.srvft .srvgo,.srvwt{flex:none}.srvwt{display:inline-flex;align-items:center;height:42px;padding:0 14px;border-radius:11px;font:600 14px Inter,sans-serif;color:#e9ecf3;text-decoration:none;border:1px solid rgba(255,255,255,.16)}
+.srvwho .srvavs{display:flex;flex:none;overflow:visible}.srvwho .srvavs .av{flex:none;width:28px;height:28px;margin-left:-7px;border:2px solid #0e1015;border-radius:50%;overflow:hidden}.srvwho .srvavs .av:first-child{margin-left:0}.srvavs .av img{width:100%;height:100%;object-fit:cover}button.srvwho:after{transform:rotate(-45deg);margin:0 3px 0}
+.sdw{position:fixed;inset:0;z-index:900;background:rgba(5,6,9,.66);opacity:0;transition:opacity .22s}.sdw.in{opacity:1}
+.sdp{position:absolute;top:0;right:0;bottom:0;width:min(420px,100%);display:flex;flex-direction:column;background:#0d0f14;box-shadow:-24px 0 60px rgba(0,0,0,.5);transform:translateX(28px);transition:transform .26s cubic-bezier(.2,.8,.2,1);font-family:Inter,sans-serif}.sdw.in .sdp{transform:none}
+.sdh{display:flex;align-items:center;gap:12px;padding:18px 18px 14px}.sdm{flex:none;width:52px;height:52px;border-radius:12px;background:#1a1d25 center/cover}.sdh>div:nth-child(2){flex:1;min-width:0}.sdh h4{margin:0 0 4px;font:700 20px/1.15 Rajdhani,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sdh p{margin:0;font-size:13px;color:#a2a9b8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sdx{flex:none;width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.06);color:#e8ebf2;font-size:17px;cursor:pointer}.sdx:hover{background:rgba(255,255,255,.12)}
+.sdb{display:grid;grid-template-columns:1.2fr 1fr;gap:10px;padding:0 18px 16px}.sdb>*{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border:0;border-radius:12px;font:600 14px Inter,sans-serif;text-decoration:none;cursor:pointer;background:rgba(255,255,255,.07);color:#e8ebf2}.sdb a{background:var(--accent);color:#14100a}.sdb svg{width:16px;height:16px}
+.sdc{display:flex;justify-content:space-between;padding:0 18px 8px;font-size:13px;color:#a2a9b8}.sdc b{color:#e8ebf2;font-variant-numeric:tabular-nums}.sdr{height:4px;margin:0 18px 14px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden}.sdr i{display:block;height:100%;border-radius:2px;background:var(--win)}
+.sdq{margin:0 18px 8px;min-height:44px;padding:0 14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.04);color:#e8ebf2;font:500 15px Inter,sans-serif}.sdl{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 18px 22px}
+.sdl>*{display:flex;align-items:center;gap:12px;padding:10px 0;color:#e8ebf2;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.06)}.sdl>:nth-child(n+0) .n{width:20px;text-align:center;font:600 13px Inter,sans-serif;color:#a2a9b8;font-variant-numeric:tabular-nums}.sdl .av{flex:none;width:42px;height:42px;border-radius:12px;overflow:hidden}.sdl .av img{width:100%;height:100%;object-fit:cover}.sdl .i{flex:1;min-width:0}.sdl .i b{display:block;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sdl .i small{font-size:12.5px;color:#a2a9b8;font-variant-numeric:tabular-nums}.sdl .tt b{color:#ffb347}.sdl .ct b{color:#7db8ff}.sdl .no{justify-content:center;color:#a2a9b8;border:0;padding:30px 0}
+.sdw :focus-visible{outline:2px solid #f3d08a;outline-offset:2px}@media(prefers-reduced-motion:reduce){.sdw,.sdp{transition:none}}
+.on:not(.main) .srvgo{border-color:color-mix(in srgb,var(--accent) 55%,transparent);color:#ffc37a}
 .livewrap:empty{display:none}
 .srvip{display:flex;align-items:flex-end;gap:12px;padding:18px;border-radius:16px;border:1px solid rgba(255,196,92,.35);background:radial-gradient(400px 140px at 0 0,rgba(255,159,28,.10),transparent 70%),var(--panel2)}.srvip label{flex:1;min-width:0;font-weight:600;font-size:13px;color:var(--muted)}
 .srvip input,.srved input{width:100%;min-width:0;margin-top:7px;padding:12px 14px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);color:var(--text);font:600 15px ui-monospace,Consolas,monospace}.srvip input:focus,.srved input:focus{outline:0;border-color:var(--accent)}
 .srved{display:grid;grid-template-columns:1.4fr 1.4fr .8fr auto auto;gap:8px;width:100%;flex:1}.srved input{margin:0;font-size:13.5px}
 .srvadmr{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;border:1px solid var(--line2);background:var(--panel2);margin-bottom:10px}.srvadmr>div:nth-child(2){flex:1;min-width:0}.srvadmr b,.srvadmr small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.srvadmr small{color:var(--muted);margin-top:2px}
 .srvadmr .srvst{position:static;padding:0;border:0;background:none}
-@media(max-width:900px){.srvrow{grid-template-columns:48px minmax(0,1fr) 100px;gap:10px;padding:12px}.srvpic{width:48px;height:48px}.srvinf h4{font-size:15px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.srvinf .srvtag{display:none}.srva{grid-column:1/3;order:4}.srvgo{order:5;padding:0 2px;font-size:12.5px}.srva{padding:0 10px;font-size:12.5px}.srvinf p{font-size:12px}.srvinf p>span+span:before{margin:0 6px}.srvbg{-webkit-mask-image:linear-gradient(90deg,transparent,#000);mask-image:linear-gradient(90deg,transparent,#000);opacity:.28}}
+@media(max-width:820px){.srvl{grid-template-columns:minmax(0,1fr)}}@media(max-width:420px){.srva{padding:0 10px;font-size:12.5px}.srvgo{padding:0 15px}.srvseg{gap:3px}}
 @media(max-width:760px){.srvip{flex-direction:column;align-items:stretch}.srved{grid-template-columns:1fr}.srvadmr{flex-wrap:wrap}.srvadmr>div:nth-child(2){flex-basis:70%}}
 .rseg{display:inline-flex;gap:4px;margin:14px 0 18px;padding:4px;border-radius:14px;border:1px solid var(--line2);background:var(--panel2);max-width:100%}.rseg a{padding:10px 20px;border-radius:10px;font:600 14px Inter,sans-serif;color:var(--muted);text-decoration:none;text-align:center;transition:color .2s,background .2s}.rseg a:hover{color:var(--text)}.rseg a.on{color:#1d1503;background:linear-gradient(180deg,#ffe6ae,#e6b34f)}
 .lvls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.lvls a{display:block;padding:20px 22px;border-radius:18px;border:1px solid var(--line2);background:linear-gradient(160deg,#171922,#0c0e13 70%);color:var(--text);text-decoration:none;transition:border-color .2s}.lvls a:hover{border-color:rgba(243,208,138,.5)}.lvls small{font:600 13px Inter,sans-serif;color:#f3d08a}.lvls b{display:block;margin:6px 0 5px;font:700 19px/1.25 Inter,sans-serif}.lvls p{margin:0;font-size:14px;line-height:1.55;color:var(--muted)}
@@ -1971,7 +1984,7 @@ function avatar(name, big, photo){
   // rasm yo'q bo'lsa — oddiy foydalanuvchi siluet rasmi (harf emas)
   const h = hue(name);
   const user = '<circle cx="12" cy="8.6" r="4.4" fill="#fff" fill-opacity=".92"/><path d="M3.6 22c.6-4.6 4.2-7.6 8.4-7.6s7.8 3 8.4 7.6z" fill="#fff" fill-opacity=".92"/>';
-  return `<span class="av ${big ? "lg" : ""}" style="background:linear-gradient(135deg,hsl(${h} 45% 40%),hsl(${(h + 40) % 360} 50% 22%))">${photo ? `<img src="${esc(photo)}" alt="">` : `<svg viewBox="0 0 24 24" width="100%" height="100%" style="margin-top:18%">${user}</svg>`}</span>`;
+  return `<span class="av ${big ? "lg" : ""}" style="background:linear-gradient(135deg,hsl(${h} 45% 40%),hsl(${(h + 40) % 360} 50% 22%))">${photo ? `<img src="${esc(photo)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : `<svg viewBox="0 0 24 24" width="100%" height="100%" style="margin-top:18%">${user}</svg>`}</span>`;
 }
 function toast(m){ const e = $("#toast"); e.textContent = m; e.classList.add("show"); setTimeout(() => e.classList.remove("show"), 1800); }
 function copy(txt, msg){ navigator.clipboard?.writeText(txt).then(() => toast(msg || t("copied")), () => toast(txt)); }
@@ -2123,7 +2136,8 @@ function pageAdmins(){
 async function loadProfiles(){
   try { const r = await sb.rpc("public_profiles"); if (!r.error) { PROF = {}; (r.data || []).forEach(x => { if (x.steam) PROF[x.steam] = x; }); } } catch (e) {}
 }
-const photoOf = steam => PROF[steam]?.avatar_url || null;
+// saytda qo'yilgan rasm, bo'lmasa Steam avatari (telegram/cw_servers.py haqiqiy Steam o'yinchilar uchun oladi)
+const photoOf = steam => { if (!steam) return null; const a = PROF[steam]?.avatar_url, h = a ? "" : D?.av?.[steam]?.[0]; return a || (/^[0-9a-f]{40}$/.test(h || "") ? `https://avatars.steamstatic.com/${h}_medium.jpg` : null); };
 // Sayt Premium: GIF banner, nik shrifti (3 xil), 👑 belgi
 const PREM_PRICE = {site: 49000, site3: 129000, site6: 239000, prefix: 7000, color: 15000};
 const PREM_DAYS = {site: 30, site3: 90, site6: 180};
@@ -2230,7 +2244,7 @@ function pageHome(){
     <div class="ss"><div class="ic">${I.trophy}</div><div><b ${IDX.sorted[0] ? `data-count="${IDX.sorted[0].pts}"` : ""}>${IDX.sorted[0] ? 0 : "—"}</b><span>${t("sTop")}</span></div></div>
   </div>
   <div id="srvbox">${srvHTML()}</div>
-  <div class="livewrap" id="livebox">${liveBox()}</div>
+  
   ${adHTML("home") ? `<div class="mt2">${adHTML("home")}</div>` : ""}
   <div class="grid2 mt2">
     <div class="card"><div class="hrow"><h3>${t("top")}</h3><a href="/top">${t("allRank")} →</a></div>
@@ -2421,7 +2435,7 @@ function liveMatch(){
 }
 function pageLive(){
   const ru = LANG === "ru", S = D?.server || {}, L = S.live || {};
-  if (!liveActive()) return `<h2 class="title">🔴 LIVE</h2><p class="lead">${ru ? "Сейчас матч не идёт. Как только начнётся — здесь появится live-статистика." : LANG === "en" ? "No match is running right now. Live stats will appear here as soon as one starts." : "Hozir match ketmayapti. Boshlanishi bilan shu yerda jonli statistika chiqadi."}</p><div id="livebox">${livePanel()}</div>`;
+  if (!liveActive()) return `<h2 class="title">🔴 LIVE</h2><p class="lead">${ru ? "Сейчас матч не идёт. Как только начнётся — здесь появится live-статистика." : LANG === "en" ? "No match is running right now. Live stats will appear here as soon as one starts." : "Hozir match ketmayapti. Boshlanishi bilan shu yerda jonli statistika chiqadi."}</p><div id="srvbox">${srvHTML()}</div>`;
   const m = liveMatch();
   const st = {knife: ru ? "Ножевой раунд" : LANG === "en" ? "Knife round" : "Pichoq raund", knife_vote: ru ? "Выбор стороны" : LANG === "en" ? "Side selection" : "Tomon tanlash", lo3: "LO3", halftime: ru ? "Перерыв" : LANG === "en" ? "Halftime" : "Tanaffus", live: x("half")(L.half || 1)}[L.state] || "";
   const top = m.rows.slice().sort((a, b) => b.k - a.k || a.d - b.d)[0];
@@ -3995,44 +4009,92 @@ async function loadSettings(){
 const L3 = (uz, ru, en) => LANG === "ru" ? ru : LANG === "en" ? en : uz;
 const srvList = () => Array.isArray(SET.servers?.list) ? SET.servers.list.filter(v => SRV_RE.test(v?.addr || "")) : [];
 const SRV_RE = /^[a-z0-9][a-z0-9.-]{2,80}:\d{2,5}$/i;
-const srvMain = () => { const l = srvList(); return l.find(v => v.main) || l[0] || null; };
+// Yoniq serverlar o'zi chiqadi (cw_feed kind=server), admin ro'yxati nom, belgi yoki boshqa manzil uchun
+const srvHost = a => String(a || "").replace(/^79\.108\.120\.181:/, "cwhub.uz:");
+const srvFeed = () => (D?.srv || []).filter(s => SRV_RE.test(s.address || ""));
+function srvAll(){
+  const l = srvList(), have = new Set(l.map(v => srvHost(v.addr)));
+  return l.concat(srvFeed().filter(s => !have.has(srvHost(s.address))).map(s => ({addr: srvHost(s.address), auto: 1}))
+    .sort((a, b) => (+a.addr.split(":")[1]) - (+b.addr.split(":")[1])));
+}
+const srvMain = () => { const l = srvAll(), m = srvFeed().find(s => s.k === "main" || s.key === "main") || srvFeed().slice().sort((a, b) => a.address < b.address ? -1 : 1)[0]; return l.find(v => v.main) || (m && l.find(v => srvHost(v.addr) === srvHost(m.address))) || l[0] || null; };
 function srvSync(){   // asosiy server manzili: bosh sahifa, "Hozir o'ynash", /link qadamlari
   ADDRESS = srvMain()?.addr || "";
   ["uz", "ru", "en"].forEach(l => { const h = T[l]?.how?.[1]; if (h) h[1] = h[1].replace(/connect .*$/, "connect " + (ADDRESS || "IP:port")); });
 }
 function srvStat(addr){
-  const e = D?.ext, v = e?.servers?.[addr], m = D?.server;
+  const e = D?.ext, v = e?.servers?.[addr], m = D?.server, w = srvFeed().find(s => srvHost(s.address) === srvHost(addr));
+  if (w) return w.online ? {st: "on", name: w.name, map: w.map, p: w.count || 0, max: w.max || 0, live: w.live, pl: (w.players || []).map(p => ({n: p.name, f: p.frags, t: p.team, ping: p.ping, id: p.id || null, tm: p.tm}))} : {st: "off", name: w.name};
   if (v && Date.now() / 1000 - (e.t || 0) < 600) return v.on ? {st: "on", name: v.name, map: v.map, p: +v.p || 0, max: +v.max || 0, pl: Array.isArray(v.pl) ? v.pl : []} : {st: "off"};
   if (addr && addr === ADDRESS && m?.online) return {st: "on", name: m.name, map: m.map, p: m.count || 0, max: m.max || 10, pl: (m.players || []).map(p => ({n: p.name, f: p.k ?? p.frags}))};
   return {st: "na"};
 }
 function srvHTML(){
-  const l = srvList(), R = rooms().filter(r => r.online);
+  const l = srvAll(), R = rooms().filter(r => r.online);
   const lob = R.length ? `<a class="lobbar" href="/lobby"><b>Lobby</b><span>${R.filter(r => !roomBusy(r) && (r.count || 0) < 10).length}/${R.length} ${L3("xona ochiq", "комнат открыто", "rooms open")} · ${R.reduce((s, r) => s + (r.count || 0), 0)} ${L3("o'yinchi", "игроков", "players")}</span><i>${L3("Xonani tanlash", "Выбрать комнату", "Choose a room")}</i></a>` : "";
   if (!l.length) return lob;
   const M = srvMain(), st = l.map(v => srvStat(v.addr)), tot = st.reduce((a, q) => a + (q.p || 0), 0), onl = st.filter(q => q.st === "on").length;
   return `<section class="srvs"><div class="srvh"><h3>${L3("Serverlar", "Серверы", "Servers")}</h3>
     <span class="srvsum">${onl ? `<i></i>${onl}/${l.length} ${L3("onlayn", "онлайн", "online")} · ${tot} ${L3("o'yinchi", "игроков", "players")}` : `${l.length} ${L3("ta server", "серв.", "servers")}`}</span></div>
-    <div class="srvl">${l.map((v, i) => srvCard(v, st[i], v === M)).join("")}</div>${lob}</section>`;
+    <div class="srvl">${l.map((v, i) => srvCard(v, st[i], v.addr === M?.addr)).join("")}</div>${lob}</section>`;
 }
 const srvState = q => ({on: L3("Onlayn", "Онлайн", "Online"), off: L3("Oflayn", "Офлайн", "Offline"), na: L3("Holat noma'lum", "Нет данных", "No data")}[q.st]);
-const srvOpen = new Set();   // niklari ochilgan kartalar (qayta chizilganda ham ochiq qoladi)
-function srvTog(a){ srvOpen.has(a) ? srvOpen.delete(a) : srvOpen.add(a); srvPaint(); }
-function srvCard(v, q, main){
-  const img = safeUrl(mapImg(q.map || "")), on = q.st === "on", pl = on ? (q.pl || []).filter(p => p?.n).slice(0, 32) : [], a = esc(v.addr);
-  const pc = on && q.max ? Math.min(100, Math.round(100 * q.p / q.max)) : 0, open = pl.length > 0 && srvOpen.has(v.addr);
-  const num = `<span class="srvnum"><b>${on ? q.p : "—"}</b>${on && q.max ? `<i>/${q.max}</i>` : ""}</span><span class="srvbar"><i style="width:${pc}%"></i></span>`;
-  return `<article class="srv ${q.st} ${main ? "main" : ""}">${img ? `<div class="srvbg" style="background-image:url('${img}')"></div>` : ""}
-    <div class="srvrow">
-      <div class="srvpic">${img ? `<img src="${img}" alt="" loading="lazy">` : `<span>CW</span>`}</div>
-      <div class="srvinf"><h4>${esc(v.name || q.name || v.addr)}</h4><p><span class="srvst"><i></i>${srvState(q)}</span>${on && q.map ? `<span>${esc(q.map)}</span>` : ""}${v.tag ? `<span class="srvtag">${esc(v.tag)}</span>` : ""}</p></div>
-      <button type="button" class="srva" title="${L3("Nusxalash", "Скопировать", "Copy")}" onclick="copy('connect ${a}')"><span>${a}</span>${I.copy}</button>
-      ${pl.length ? `<button type="button" class="srvcnt" aria-expanded="${open}" title="${t("players")}" onclick="srvTog('${a}')">${num}</button>` : `<div class="srvcnt" title="${t("players")}">${num}</div>`}
-      <a class="srvgo" href="steam://connect/${a}">${t("connect")}</a>
-    </div>${open ? `<div class="srvpl">${pl.map(p => `<span>${esc(p.n)}${p.f != null && Number.isFinite(+p.f) ? `<b>${+p.f}</b>` : ""}</span>`).join("")}</div>` : ""}</article>`;
+// ---- o'yinchilar oynasi (server kartasidagi niklar bosilganda)
+let SDW = null;   // {addr, q}
+const srvTime = s => { s = Math.max(0, s | 0); const p = v => String(v).padStart(2, "0"); return (s >= 3600 ? p(s / 3600 | 0) + ":" : "") + p((s % 3600) / 60 | 0) + ":" + p(s % 60); };
+function sdList(){
+  const q = srvStat(SDW.addr), f = SDW.q.trim().toLowerCase(), l = (q.pl || []).filter(p => p?.n).slice(0, 32).sort((a, b) => (b.f || 0) - (a.f || 0)).map((p, i) => ({...p, i: i + 1})).filter(p => p.n.toLowerCase().includes(f));
+  return l.map(p => { const pr = IDX?.sorted?.find(z => p.id ? z.id === p.id : z.name === p.n), g = pr ? "a" : "div";
+    return `<${g} ${pr ? `href="/p/${slug(pr.id)}" onclick="sdClose()"` : ""} class="${p.t === 1 ? "tt" : p.t === 2 ? "ct" : ""}"><span class="n">${p.i}</span>${avatar(p.n, false, photoOf(p.id || pr?.id))}<span class="i"><b>${esc(p.n)}</b><small>${p.tm != null ? srvTime(p.tm) + " · " : ""}${L3("Kill", "Убийства", "Kills")}: ${p.f ?? 0}</small></span>${p.ping != null ? pingBars(p.ping) : ""}</${g}>`; }).join("")
+    || `<div class="no">${f ? L3("Bunday o'yinchi yo'q", "Такого игрока нет", "No such player") : L3("Hozir hech kim yo'q", "Сейчас никого нет", "Nobody here now")}</div>`;
 }
-function srvPaint(){ const b = $("#srvbox"); if (b) b.innerHTML = srvHTML(); const a = $("#srvadm"); if (a && !a.querySelector("form")) a.innerHTML = srvAdmList(); }
-async function loadExt(){ if (!sb || !D) return; try { const r = await sb.from("cw_feed").select("row").eq("kind", "bans").eq("k", "servers").maybeSingle(); if (r.data?.row) { D.ext = r.data.row; srvPaint(); } } catch (e) {} }
+function sdPaint(){
+  const e = $("#sdw"); if (!e || !SDW) return;
+  const q = srvStat(SDW.addr), v = srvAll().find(z => z.addr === SDW.addr) || {}, on = q.st === "on", img = safeUrl(mapImg(q.map || ""));
+  e.querySelector("h4").textContent = v.name || String(q.name || "").replace(/^\s*cwhub(\.uz)?\s*\|\s*/i, "") || SDW.addr;
+  e.querySelector(".sdh p").textContent = [on ? q.map : srvState(q), SDW.addr].filter(Boolean).join(" · ");
+  e.querySelector(".sdm").style.backgroundImage = img ? `url('${img}')` : "";
+  e.querySelector(".sdc b").textContent = on ? `${q.p} / ${q.max}` : "—";
+  e.querySelector(".sdr i").style.width = on && q.max ? Math.min(100, q.p / q.max * 100) + "%" : "0";
+  const l = e.querySelector(".sdl"), h = sdList(); if (l._h !== h) { l._h = h; l.innerHTML = h; }
+}
+function srvTog(a){
+  sdClose(true); SDW = {addr: a, q: "", from: a};
+  const e = document.createElement("div"); e.id = "sdw"; e.className = "sdw"; e.setAttribute("data-noico", "");
+  e.innerHTML = `<div class="sdp" role="dialog" aria-modal="true" aria-label="${t("players")}"><div class="sdh"><div class="sdm"></div><div><h4></h4><p></p></div><button type="button" class="sdx" aria-label="${L3("Yopish", "Закрыть", "Close")}" onclick="sdClose()">✕</button></div>
+    <div class="sdb"><a href="steam://connect/${esc(a)}">${I.play}${t("connect")}</a><button type="button" onclick="copy('connect ${esc(a)}')">${I.copy}${L3("IP nusxalash", "Копировать IP", "Copy IP")}</button></div>
+    <div class="sdc"><span>${t("players")}</span><b></b></div><div class="sdr"><i></i></div>
+    <input class="sdq" type="search" maxlength="32" placeholder="${L3("O'yinchini topish", "Найти игрока", "Find a player")}" aria-label="${L3("O'yinchini topish", "Найти игрока", "Find a player")}"><div class="sdl"></div></div>`;
+  e.addEventListener("click", ev => { if (ev.target === e) sdClose(); });
+  e.querySelector(".sdq").addEventListener("input", ev => { SDW.q = ev.target.value; sdPaint(); });
+  document.body.appendChild(e); document.documentElement.style.overflow = "hidden"; sdPaint();
+  requestAnimationFrame(() => e.classList.add("in")); e.querySelector(".sdx").focus({preventScroll: true});
+}
+function sdClose(now){
+  const e = $("#sdw"), a = SDW?.addr; SDW = null; if (!e) return;
+  document.documentElement.style.overflow = ""; e.removeAttribute("id"); e.classList.remove("in"); setTimeout(() => e.remove(), now ? 0 : 240);
+  if (!now) document.querySelector(`button.srvwho[data-a="${CSS.escape(a || "")}"]`)?.focus({preventScroll: true});
+}
+addEventListener("keydown", e => {
+  if (!SDW) return; if (e.key === "Escape") return sdClose();
+  if (e.key === "Tab") { const f = [...document.querySelectorAll("#sdw a,#sdw button,#sdw input")], i = f.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0]?.focus(); } }
+});
+addEventListener("popstate", () => sdClose(true));
+function srvCard(v, q, main){
+  const img = safeUrl(mapImg(q.map || "")), on = q.st === "on", pl = on ? (q.pl || []).filter(p => p?.n).slice(0, 32) : [], a = esc(v.addr), L = q.live || {};
+  const full = on && q.max && q.p >= q.max, go = on && ["knife", "knife_vote", "lo3", "live", "halftime"].includes(L.state);
+  const st = go ? `<span class="srvlive"><i></i>LIVE <b>${L.sa || 0}:${L.sb || 0}</b></span>` : `<span class="srvst"><i></i>${on && L.state ? x("warm") : srvState(q)}</span>`;
+  return `<article class="srv ${q.st} ${main ? "main" : ""}">${img ? `<div class="srvbg" style="background-image:url('${img}')"></div>` : ""}
+    <div class="srvtp"><div class="srvinf"><h4>${esc(v.name || String(q.name || "").replace(/^\s*cwhub(\.uz)?\s*\|\s*/i, "") || v.addr)}</h4><p>${st}${on && q.map ? `<span>${esc(q.map)}</span>` : ""}${v.tag ? `<span class="srvtag">${esc(v.tag)}</span>` : ""}</p></div>
+      <div class="srvnum ${full ? "full" : ""}" title="${t("players")}"><b>${on ? q.p : "—"}</b>${on && q.max ? `<i>/${q.max}</i>` : ""}</div></div>
+    ${on && q.max ? `<div class="srvseg" style="--n:${Math.min(q.max, 32)}">${Array.from({length: Math.min(q.max, 32)}, (_, i) => `<i class="${i < q.p ? "on" : ""}"></i>`).join("")}</div>` : ""}
+    ${pl.length ? `<button type="button" class="srvwho" data-a="${a}" aria-haspopup="dialog" onclick="srvTog('${a}')"><span class="srvavs">${pl.slice(0, 5).map(p => avatar(p.n, false, photoOf(p.id))).join("")}</span><span>${pl.map(p => esc(p.n)).join(", ")}</span></button>` : `<div class="srvwho no">${on ? L3("Hozir bo'sh, birinchi bo'lib kiring", "Сейчас пусто, зайдите первым", "Empty now, be the first to join") : "&nbsp;"}</div>`}
+    <div class="srvft"><button type="button" class="srva" title="${L3("Nusxalash", "Скопировать", "Copy")}" onclick="copy('connect ${a}')"><span>${a}</span>${I.copy}</button>
+      ${go && main ? `<a class="srvwt" href="/live">${L3("Kuzatish", "Смотреть", "Watch")}</a>` : ""}<a class="srvgo" href="steam://connect/${a}">${t("connect")}</a></div>
+  </article>`;
+}
+function srvPaint(){ sdPaint(); const b = $("#srvbox"); if (b) b.innerHTML = srvHTML(); const a = $("#srvadm"); if (a && !a.querySelector("form")) a.innerHTML = srvAdmList(); }
+async function loadExt(){ if (!sb || !D) return; try { const r = await sb.from("cw_feed").select("k,row").eq("kind", "bans").in("k", ["servers", "avatars"]); for (const x of r.data || []) { if (x.k === "servers") D.ext = x.row; else D.av = x.row?.av || {}; } if (r.data?.length) srvPaint(); } catch (e) {} }
 setInterval(() => { if (!document.hidden && ["#/", "#/admin", ""].includes(curRoute() || "")) loadExt(); }, 20000);
 // ---- admin
 function srvAdmin(){
@@ -4049,7 +4111,7 @@ function srvAdmList(){
   const l = srvList(), M = srvMain();
   return l.length ? l.map((v, i) => { const q = srvStat(v.addr); return `<div class="srvadmr ${q.st}" id="srvr${i}"><span class="srvst"><i></i></span><div><b>${esc(v.name || q.name || v.addr)}</b><small>${esc(v.addr)}${v.tag ? " · " + esc(v.tag) : ""}${q.st === "on" ? ` · ${q.p}/${q.max} · ${esc(q.map)}` : ""}</small></div>
     <div class="btns"><button type="button" class="btn sm ghost" title="${L3("Tahrirlash", "Изменить", "Edit")}" onclick="srvEdit(${i})">✎</button><button type="button" class="btn sm ${v === M ? "gold" : "ghost"}" title="${L3("Asosiy", "Основной", "Main")}" onclick="srvSetMain(${i})">★</button>${i ? `<button type="button" class="btn sm ghost" title="↑" onclick="srvUp(${i})">↑</button>` : ""}<button type="button" class="btn sm ghost" onclick="srvDel(${i})">✕ ${L3("O'chirish", "Удалить", "Remove")}</button></div></div>`; }).join("")
-    : `<div class="empty">${L3("Server yo'q — bosh sahifada ham ko'rinmaydi.", "Серверов нет — на главной тоже ничего нет.", "No servers — nothing is shown on the home page.")}</div>`;
+    : `<div class="empty">${L3("Yoniq serverlar bosh sahifada o'zi chiqadi. Bu yerga faqat nomi yoki manzilini o'zgartirmoqchi bo'lganingizni qo'shing.", "Включённые серверы появляются на главной сами. Добавляйте сюда, только если нужно другое название или адрес.", "Running servers appear on the home page by themselves. Add one here only to change its name or address.")}</div>`;
 }
 async function srvSave(list){ await saveSetting("servers", {list}); srvSync(); const a = $("#srvadm"); if (a) a.innerHTML = srvAdmList(); const m = $("#svm"); if (m) m.value = ADDRESS; srvPaint(); }
 // kiritilgan manzilni tekshiradi; i — tahrirlanayotgan qator (o'zi bilan takror hisoblanmaydi)
@@ -4286,30 +4348,6 @@ function discounted(price){
 /* --- jonli panel (radar o'rniga) */
 function pingBars(ms){ const c = ms < 60 ? "g" : ms < 120 ? "y" : "r", f = ms < 60 ? 4 : ms < 120 ? 3 : ms < 200 ? 2 : 1;
   return `<span class="ping ${c}" title="${ms} ms">${[1, 2, 3, 4].map(i => `<i class="${i <= f ? "f" : ""}"></i>`).join("")}</span>`; }
-// server o'chiq yoki ma'lumot eski bo'lsa — bo'sh taxta ko'rsatilmaydi
-const liveBox = () => D?.server?.online ? livePanel() : "";
-function livePanel(){
-  const s = D?.server || {}, L = s.live || {}, pl = s.players || [], max = s.max || 10, on = !!s.online;
-  const active = ["knife", "knife_vote", "lo3", "live", "halftime"].includes(L.state);
-  const sideA = L.sideA === "CT" ? "CT" : "T", sideB = sideA === "T" ? "CT" : "T";
-  const na = L.na || (sideA === "T" ? "TERRORIST" : "CT"), nb = L.nb || (sideB === "T" ? "TERRORIST" : "CT");
-  const badge = active ? `<span class="onair"><i></i>${x("liveT")}</span>` : `<span class="onair idle"><i></i>${on ? (L.state === "warmup" || L.state === "knife" || L.state === "knife_vote" || !L.state ? x("warm") : x("idle")) : t("offline")}</span>`;
-  return `<div class="live">
-    <div class="lhead">${badge}<span class="sub" style="font-size:13px;font-weight:600">${esc(s.map || "—")}</span></div>
-    <div class="lscore">
-      <div class="tm"><b class="cnt">${pl.filter(p => p.team === (sideA === "T" ? 1 : 2)).length}</b><span class="side${sideA}">${sideA === "T" ? "TT" : "CT"}</span></div>
-      <div class="big"><span class="${(L.sa || 0) > (L.sb || 0) ? "W" : ""}">${L.sa || 0}</span><em>:</em><span class="${(L.sb || 0) > (L.sa || 0) ? "W" : ""}">${L.sb || 0}</span></div>
-      <div class="tm"><span class="side${sideB}">${sideB === "T" ? "TT" : "CT"}</span><b class="cnt">${pl.filter(p => p.team === (sideB === "T" ? 1 : 2)).length}</b></div>
-    </div>
-    <div class="lmeta">${active && L.half ? `<span>${x("half")(L.half)}</span>` : ""}${L.paused ? `<span style="color:var(--accent)">⏸ ${x("paused")}</span>` : ""}<span>${s.count || 0}/${max} ${x("seats")}</span></div>
-    <div class="seats" style="--n:${Math.min(max, 16)}">${Array.from({length: max}, (_, i) => `<i class="${i < (s.count || 0) ? "on" : ""}"></i>`).join("")}</div>
-    ${pl.length ? `<div class="lplayers">${pl.map(p => { const pr = IDX.sorted.find(q => q.name === p.name);
-        return `<a class="lprow" ${pr ? `href="/p/${slug(pr.id)}"` : ""}><span class="pcell">${pr ? shield(pr.pts, pr.matches) : avatar(p.name)}<span class="nm">${esc(p.name)}</span></span><b class="num">${p.frags}</b>${pingBars(p.ping)}</a>`; }).join("")}</div>`
-      : `<div class="empty" style="padding:14px 0 4px">${x("noOne")}</div>`}
-    <div class="lfoot"><span>${esc(ADDRESS)}</span>${on ? `<a class="btn sm main" href="steam://connect/${ADDRESS}">▶ ${t("connect")}</a>` : ""}<span>${s.updated ? x("upd") + " " + ago(s.updated) : ""}</span></div>
-  </div>`;
-}
-
 /* --- Sezon 1 sovrinlari */
 function countdownHTML(){
   const end = SET.season?.ends; if (!end) return "";
@@ -5171,6 +5209,10 @@ function demoBtn(m){
   const d = DEMOS.find(d => Math.abs(d.t - m.t) < 900 && d.map === m.map); if (!d) return "";
   return `<a class="btn sm main" href="${esc(d.url)}" download title="${LANG === "ru" ? "Распакуйте в cstrike, в консоли: viewdemo имя" : LANG === "en" ? "Extract into cstrike, then in the console: viewdemo name" : "cstrike papkasiga chiqaring, konsolda: viewdemo nomi"}">🎬 HLTV demo · ${(d.size / 1048576).toFixed(1)} MB</a>`;
 }
+function srvTake(rows){   // lobby xonalaridan boshqa hamma server; 1 soatdan beri jim turgani ko'rsatilmaydi
+  D.srv = (rows || []).filter(v => (v.kind || "server") === "server" && !/^lobby/.test(v.k) && Date.now() / 1000 - (v.row?.updated || 0) < 3600).map(v => feedServer(v.row));
+  srvSync();
+}
 async function loadFeed(){
   sb.from("match_demos").select("t,map,url,size").order("t", {ascending: false}).limit(300).then(r => { DEMOS = r.data || []; const el = $("#demobtn"); if (el) el.innerHTML = demoBtn({t: +el.dataset.t, map: el.dataset.map}); });
   const q = (kind, n) => sb.from("cw_feed").select("row,t").eq("kind", kind).order("t", {ascending: false}).limit(n);
@@ -5184,19 +5226,21 @@ async function loadFeed(){
   if (rs.data?.length) D.results = rows(rs).reverse();
   (sv.data || []).forEach(x => {
     if (x.kind === "bans" && x.k === "servers") D.ext = x.row;
+    if (x.kind === "bans" && x.k === "avatars") D.av = x.row?.av || {};
     else if (x.kind === "bans" && x.k === "admins") D.admins = x.row.admins || [];
     else if (x.kind === "bans") D.bans = x.row.list || [];
     if (x.kind === "server" && x.k === "main") D.server = feedServer(x.row);
   });
+  srvTake(sv.data);
   D.rooms = roomSet((sv.data || []).filter(x => x.kind === "server"));
   D.updated = Math.max(D.updated || 0, ...(sv.data || []).map(x => x.t || 0));
   return true;
 }
 async function refreshLive(){
   if (!sb || !IDX) return;
-  try { const r = await sb.from("cw_feed").select("row").eq("kind", "server").eq("k", "main").maybeSingle();
-    if (r.data?.row) { const was = liveActive(); D.server = feedServer(r.data.row);
-      const el = $("#livebox"); if (el) el.innerHTML = liveBox();
+  try { const r = await sb.from("cw_feed").select("k,row").eq("kind", "server"), mn = (r.data || []).find(v => v.k === "main");
+    if (r.data) { srvTake(r.data); const b = $("#srvbox"), h = b && srvHTML(); if (b && b._h !== h) { b._h = h; b.innerHTML = h; } }
+    if (mn?.row) { const was = liveActive(); D.server = feedServer(mn.row);
       // /start bosildi — match boshlandi: bosh sahifa yoki matchlar ro'yxatidagilar /live'ga avtomatik o'tadi
       if (!was && liveActive()) { toast("🔴 " + (LANG === "ru" ? "Матч начался — LIVE" : LANG === "en" ? "Match started — LIVE" : "Match boshlandi — LIVE"));
         if (["#/", "#/matches", "#/live"].includes(curRoute() || "#/")) { go("/live"); return livePill(); } }
@@ -5235,7 +5279,6 @@ async function load(refresh){
   else {   // fon yangilanishi: sahifa qayta chizilmaydi — faqat server bloki va "yangilandi" yozuvi
     const adr = ADDRESS; await withTimeout(loadSettings(), 5000); srvPaint();   // ro'yxat o'zgargan bo'lsa ochiq sahifada ham yangilanadi
     if (adr !== ADDRESS && (curRoute() || "#/") === "#/") render(false);
-    const lb = $("#livebox"); if (lb) lb.innerHTML = liveBox();
     const u = $("#upd"); if (u) u.textContent = D.updated ? `${t("updated")}: ${ago(D.updated)}` : "";
     return;
   }

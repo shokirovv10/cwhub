@@ -227,6 +227,8 @@ nav.top a,nav.top .more>button{padding:9px 7px;font-size:13.5px}
 @media(max-width:1300px){nav.top .nsoon{display:none}}
 /* o'rta kenglikda (900–1180px) sarlavha sig'masin: oraliqlar kichrayadi, do'kon faqat 👑 */
 @media(max-width:1180px){nav.top a,nav.top .more>button{padding:9px 7px;font-size:13px}nav.top a.prem .pl{display:none}.hright{gap:6px}.lang button{padding:4px 7px}}
+/* 901-1060: menyu til tugmalari ustiga chiqmasin */
+@media(min-width:901px) and (max-width:1060px){#acct .reg,nav.top>a>svg,.who>span:not(.av){display:none}.who{padding:3px}nav.top a,nav.top .more>button{padding:9px 6px}.lang button{padding:4px 6px}}
 main,main.wrap{padding:34px 18px 90px;min-height:60vh}   /* .wrap padding'ini bosib ketmasin — oxirgi element footerga yopishmaydi */
 main.enter{animation:pageIn .55s var(--ease) both}
 @keyframes pageIn{from{opacity:0;transform:translateY(18px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}

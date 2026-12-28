@@ -829,6 +829,12 @@ html.cardmode .mside .mpl,html.cardmode .mcenter,html.cardmode .aw,html.cardmode
   background:radial-gradient(240px 110px at 0% 0%,color-mix(in srgb,var(--tone) 14%,transparent),transparent 70%),linear-gradient(180deg,#15171e,#0f1116);
   border:1px solid color-mix(in srgb,var(--tone) 24%,transparent);transition:transform .25s var(--ease),border-color .25s}
 .lcard:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--tone) 50%,transparent)}
+.alog{gap:6px}.alog .lcard{grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 10px;border-radius:11px;background:#13151b;cursor:pointer}.alog .lcard:hover{transform:none}
+.alog .lcard .lic{width:26px;height:26px;border-radius:8px;font-size:13px}.alog .lcard>div{display:flex;align-items:baseline;gap:10px}.alog .lcard .lhd{flex:none;max-width:60%;flex-wrap:nowrap;white-space:nowrap}.alog .lcard .lsub{overflow:hidden;text-overflow:ellipsis}.alog .lcard .lres{margin:0;flex:1;min-width:0;max-height:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.alog .lst{padding:2px 8px;font-size:9.5px}
+.alog .lcard.op>div{display:block}.alog .lcard.op .lhd{max-width:none;white-space:normal;flex-wrap:wrap}.alog .lcard.op .lres{margin-top:4px;white-space:pre-wrap;max-height:220px;overflow:auto}
+@media(max-width:600px){.orow.ixc{flex-wrap:wrap}.orow.ixc>span:first-child{flex:1 1 100%}.orow.ixc small{margin-left:0;white-space:normal}.alog .lcard>div{display:block}.alog .lcard .lhd{max-width:none}}
+.alog+.ohd{margin-top:20px}.orow.ixc{padding:7px 12px;margin-bottom:6px;border-radius:11px;flex-wrap:nowrap}.orow.ixc>span:first-child{min-width:0}.orow.ixc small{color:var(--dim);font-size:12px;margin-left:8px;white-space:nowrap}.orow.ixc .btns{flex:none;flex-wrap:nowrap;align-items:center;gap:8px}.orow.ixc .btn.sm{padding:5px 10px}
+.ohd{display:flex;align-items:center;justify-content:space-between;margin:4px 0 10px}.ohd h3{margin:0}
 .lcard .lic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:18px;font-style:normal;background:color-mix(in srgb,var(--tone) 14%,#0d0e12);border:1px solid color-mix(in srgb,var(--tone) 35%,transparent)}
 .lcard .lhd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.lcard .lhd b{font:700 15px Rajdhani,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--tone)}
 .lcard .lsub{font-size:13px;color:var(--text);font-weight:600;overflow-wrap:anywhere}.lcard .lhd small{color:var(--dim);font-size:11.5px}
@@ -1438,7 +1444,7 @@ tr.elite.bH{--el:34,197,94} tr.elite.bP{--el:251,146,60}
 .lqside{display:flex;align-items:center;justify-content:space-between;gap:10px}.lqside small{color:var(--muted);font-weight:600;font-size:12.5px}.lqteams>div{padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line2)}.lqteams>div.tt{border-color:rgba(255,159,28,.4)}.lqteams>div.ct{border-color:rgba(98,160,255,.42)}.lqteams .you{color:var(--accent);font-weight:700}
 @media(max-width:700px){.lobx{padding:22px 18px;min-height:170px;border-radius:18px}.lobx .lobk{width:100%}.lobx .lobk span{flex:1}.lqteams{gap:10px!important}.lqteams>div{padding:12px}}
 @media(max-width:480px){.lqteams{grid-template-columns:1fr!important}}
-.sprice.narx{display:grid!important;justify-items:start;gap:4px!important}.sprice.narx .sold{display:flex;align-items:center;gap:10px}.sprice.narx .sold s{color:#8b919e;font:600 15px Inter,sans-serif;text-decoration-color:rgba(255,255,255,.45)}.sprice.narx .sold em{padding:3px 9px;border-radius:8px;font:800 13px/1.2 Inter,sans-serif;font-style:normal;color:#1d1503;background:linear-gradient(180deg,#ffe6ae,#e6b34f)}.sprice.narx>b{font-size:36px!important;line-height:1.05;color:transparent!important;background:linear-gradient(180deg,#fff3d2 10%,#f3d08a 55%,#d9a441);-webkit-background-clip:text;background-clip:text}.ssave{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.ssave span{padding:5px 10px;border-radius:99px;font:600 12px Inter,sans-serif;color:#ecd9ae;background:rgba(243,208,138,.08);border:1px solid rgba(243,208,138,.22)}.ssave span+span{color:var(--muted);background:none;border-color:var(--line2)}.rcp{display:grid;justify-items:center;gap:5px;padding:18px;border:1px dashed rgba(243,208,138,.45);border-radius:16px;background:rgba(243,208,138,.05);cursor:pointer;text-align:center;transition:border-color .2s,background .2s}.rcp:hover,.rcp:focus-within{border-color:#f3d08a;background:rgba(243,208,138,.1)}.rcp.on{border-style:solid;border-color:#6ec28f;background:rgba(110,194,143,.08)}.rcp span{font-size:22px;line-height:1;color:#f3d08a}.rcp b{max-width:100%;overflow-wrap:anywhere}.rcp small{color:var(--muted)}#bsend:disabled{opacity:.45;cursor:not-allowed}.orsep{display:flex;align-items:center;gap:12px;margin:14px 0;color:var(--dim);font-size:13px}.orsep:before,.orsep:after{content:"";flex:1;height:1px;background:var(--line2)}.lobk[hidden]{display:none}.room0{display:grid;gap:6px;padding:22px 24px;border:1px solid var(--line2);border-radius:16px;background:#0f1116}.room0 b{font:700 22px/1.2 Rajdhani,sans-serif}.room0 span{color:var(--muted);font-size:14.5px;line-height:1.5}.lqm{padding:24px;margin-bottom:18px;border-radius:18px;background:#12141b;border:1px solid rgba(255,159,28,.35)}.lqm h2{margin:0;font:700 30px/1.1 Rajdhani,sans-serif}.lqm>p{margin:7px 0 0;color:var(--muted)}
+.sprice.narx{display:grid!important;justify-items:start;gap:4px!important}.sprice.narx .sold{display:flex;align-items:center;gap:10px}.sprice.narx .sold s{color:#8b919e;font:600 15px Inter,sans-serif;text-decoration-color:rgba(255,255,255,.45)}.sprice.narx .sold em{padding:3px 9px;border-radius:8px;font:800 13px/1.2 Inter,sans-serif;font-style:normal;color:#1d1503;background:linear-gradient(180deg,#ffe6ae,#e6b34f)}.sprice.narx>b{font-size:36px!important;line-height:1.05;color:transparent!important;background:linear-gradient(180deg,#fff3d2 10%,#f3d08a 55%,#d9a441);-webkit-background-clip:text;background-clip:text}.ssave{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.ssave span{padding:5px 10px;border-radius:99px;font:600 12px Inter,sans-serif;color:#ecd9ae;background:rgba(243,208,138,.08);border:1px solid rgba(243,208,138,.22)}.ssave span+span{color:var(--muted);background:none;border-color:var(--line2)}.gift{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0;padding:12px 14px;border:1px solid rgba(243,208,138,.28);border-radius:16px;background:rgba(243,208,138,.05)}.gift b{font-weight:600;color:#ecd9ae}.gift input{flex:1 1 150px;min-width:0;height:40px;padding:0 14px;border-radius:11px;border:1px solid var(--line2);background:var(--panel2);color:var(--text);font:600 15px Inter,sans-serif;letter-spacing:1px;text-transform:uppercase}.gift input::placeholder{text-transform:none;letter-spacing:0;color:var(--dim)}.gift input:focus{outline:2px solid #f3d08a;outline-offset:1px}.rcp{display:grid;justify-items:center;gap:5px;padding:18px;border:1px dashed rgba(243,208,138,.45);border-radius:16px;background:rgba(243,208,138,.05);cursor:pointer;text-align:center;transition:border-color .2s,background .2s}.rcp:hover,.rcp:focus-within{border-color:#f3d08a;background:rgba(243,208,138,.1)}.rcp.on{border-style:solid;border-color:#6ec28f;background:rgba(110,194,143,.08)}.rcp span{font-size:22px;line-height:1;color:#f3d08a}.rcp b{max-width:100%;overflow-wrap:anywhere}.rcp small{color:var(--muted)}#bsend:disabled{opacity:.45;cursor:not-allowed}.orsep{display:flex;align-items:center;gap:12px;margin:14px 0;color:var(--dim);font-size:13px}.orsep:before,.orsep:after{content:"";flex:1;height:1px;background:var(--line2)}.lobk[hidden]{display:none}.room0{display:grid;gap:6px;padding:22px 24px;border:1px solid var(--line2);border-radius:16px;background:#0f1116}.room0 b{font:700 22px/1.2 Rajdhani,sans-serif}.room0 span{color:var(--muted);font-size:14.5px;line-height:1.5}.lqm{padding:24px;margin-bottom:18px;border-radius:18px;background:#12141b;border:1px solid rgba(255,159,28,.35)}.lqm h2{margin:0;font:700 30px/1.1 Rajdhani,sans-serif}.lqm>p{margin:7px 0 0;color:var(--muted)}
 .lppop{position:fixed;z-index:90;right:18px;bottom:18px;width:min(340px,calc(100vw - 36px));padding:16px;border-radius:16px;background:#191c25;border:1px solid rgba(255,159,28,.4);box-shadow:0 18px 50px rgba(0,0,0,.6)}.lppop p{margin:0 0 12px;overflow-wrap:anywhere}.lppop div{display:flex;gap:8px}
 @media(max-width:980px){.lobw{grid-template-columns:minmax(0,1fr)}.lpan{position:static;order:-1}}@media(max-width:700px){.lpm{display:none}}
 @media(max-width:700px){.lppop{bottom:84px}}
@@ -3312,7 +3318,7 @@ async function uploadAvatar(input){
   if (f.size > 2 * 1024 * 1024) return toast(mt("tooBig"));
   const ext = (f.name.split(".").pop() || "png").toLowerCase().replace(/[^a-z]/g, "");
   const path = `${ME.id}/avatar-${Date.now()}.${ext}`;
-  const up = await sb.storage.from("avatars").upload(path, f, {upsert: true, contentType: f.type});
+  const up = await sb.storage.from("avatars").upload(path, f, {contentType: f.type});
   if (up.error) return toast(up.error.message);
   const url = sb.storage.from("avatars").getPublicUrl(path).data.publicUrl;
   const r = await sb.rpc("update_profile", {p_nick: myNick(), p_avatar: url});
@@ -3589,7 +3595,7 @@ function openSiteBuy(kind){
 async function applyPromo(kind){
   const code = ($("#spromo")?.value || "").trim().toUpperCase(); if (!code) return;
   const r = await sb.rpc("check_promo", {p_code: code});
-  if (!r.data?.ok) return toast(LANG === "ru" ? "Промокод не найден или истёк" : LANG === "en" ? "Promo code not found or expired" : "Promo-kod topilmadi yoki muddati o'tgan");
+  if (!r.data?.ok) return redeemGift(code);   // chegirma emas, balki tekin Premium kodi bo'lishi mumkin
   const sum = Math.round(PREM_PRICE[kind] * (100 - r.data.percent) / 100 / 100) * 100;
   $("#ssum").innerHTML = `<s style="color:var(--dim);font-size:15px;margin-right:6px">${money(PREM_PRICE[kind])}</s>${money(sum)}`;
   toast(`✓ -${r.data.percent}%`);
@@ -3614,6 +3620,20 @@ async function sendSiteOrder(kind){
   $("#modal .mbox").innerHTML = `<div style="text-align:center"><div class="okbig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m5 12 5 5L20 7"/></svg></div>
     <p class="lead" style="margin:10px auto 18px">${sp("sent")}</p><button class="btn main" onclick="closeSiteBuy()">OK</button></div>`;
 }
+// sovg'a kodi: to'lovsiz va cheksiz Premium (redeem_gift)
+const giftBox = () => `<form class="gift" onsubmit="event.preventDefault();useGift(this)"><b>${L3("Promo-kod", "Промокод", "Promo code")}</b><input name="c" maxlength="24" autocomplete="off" spellcheck="false" aria-label="${L3("Promo-kod", "Промокод", "Promo code")}" placeholder="${L3("Kodni kiriting", "Введите код", "Enter the code")}"><button class="btn gold sm" type="submit">${L3("Faollashtirish", "Активировать", "Activate")}</button></form>`;
+async function useGift(f){
+  const code = f.c.value.trim().toUpperCase(), b = f.querySelector("button"); if (!code) return f.c.focus();
+  if (!sb || !ME) { store.set("gift", code); toast(L3("Avval ro'yxatdan o'ting, kod saqlab qo'yildi", "Сначала зарегистрируйтесь, код сохранён", "Sign up first, the code is saved")); return go("/register"); }
+  b.disabled = true; await redeemGift(code); b.disabled = false;
+}
+async function redeemGift(code){
+  const r = await sb.rpc("redeem_gift", {p_code: code});
+  if (r.error || !r.data?.ok) return toast(({old: L3("Bu kod faqat yangi ro'yxatdan o'tganlar uchun", "Код только для новых аккаунтов", "This code is for new accounts only"), used: L3("Siz bu kodni ishlatgansiz", "Вы уже использовали этот код", "You have already used this code"),
+    bad: L3("Bunday kod yo'q yoki muddati tugagan", "Код не найден или истёк", "The code does not exist or has expired")})[r.data?.err] || L3("Xato, qayta urinib ko'ring", "Ошибка, попробуйте снова", "Error, please try again"));
+  store.set("gift", ""); if ($("#spromo")) closeSiteBuy(); await refreshMe(); await loadProfiles(); buildIndex(); go("/me"); render(false);
+  toast(L3(`${r.data.days} kunlik Premium yoqildi`, `Premium на ${r.data.days} дней включён`, `Premium is on for ${r.data.days} days`));
+}
 // "Mening profilim" — Premium kartasi
 let MYORD = null;
 // saytning tayyor animatsion bannerlari (site/banners/*.gif)
@@ -3635,7 +3655,7 @@ function premCard(){
   const ord = (MYORD || []).slice(0, 5).map(o => `<div class="orow"><span><b>${sp("kind")[o.kind]}</b> · ${money(o.amount)}</span><span class="sub">${sp("st")[o.status]}</span></div>`).join("");
   const colBody = pr.color_paid ? `<form class="btns" onsubmit="event.preventDefault();saveMyColor()" style="align-items:center"><input id="mycol" type="color" value="${esc(pr.nick_color || "#ff9f1c")}" style="width:56px;height:40px;padding:2px;border-radius:10px" oninput="$('#mycolp').style.color=this.value"><b id="mycolp" style="color:${esc(pr.nick_color || "#ff9f1c")};font-size:18px">${esc(myNick())}</b><button class="btn main" type="submit">${sp("preSave")}</button><button class="btn ghost" type="button" onclick="$('#mycol').value='';saveMyColor('')">✕</button></form>`
     : `<div class="btns"><span class="sub">${LANG === "ru" ? "Цвет ника не куплен" : LANG === "en" ? "Nick color not purchased" : "Nik rangi sotib olinmagan"}</span><a class="btn sm" href="/premium">🎨 ${money(PREM_PRICE.color)}</a></div>`;
-  return `<div class="card mt"><h3>👑 ${sp("myT")}</h3>${premBody}<h3 class="mt2">🏷 ${sp("preT")}</h3>${preBody}<h3 class="mt2">🎨 ${LANG === "ru" ? "Цвет ника" : LANG === "en" ? "Nick color" : "Nik rangi"}</h3>${colBody}${ord ? `<h4 class="mt2" style="margin-bottom:8px">${sp("ordersT")}</h4>${ord}` : ""}</div>`;
+  return `<div class="card mt"><h3>👑 ${sp("myT")}</h3>${premBody}${giftBox().replace('name="c"', `name="c" value="${esc(store.get("gift") || "")}"`)}<h3 class="mt2">🏷 ${sp("preT")}</h3>${preBody}<h3 class="mt2">🎨 ${LANG === "ru" ? "Цвет ника" : LANG === "en" ? "Nick color" : "Nik rangi"}</h3>${colBody}${ord ? `<h4 class="mt2" style="margin-bottom:8px">${sp("ordersT")}</h4>${ord}` : ""}</div>`;
 }
 async function saveMyColor(v){
   const c = v != null ? v : ($("#mycol")?.value || "");
@@ -3707,15 +3727,18 @@ async function saveAd(){
 async function toggleAd(i){ const ads = (SET.ads || []).slice(); if (!ads[i]) return; ads[i] = Object.assign({}, ads[i], {on: !ads[i].on}); await saveSetting("ads", ads); render(false); }
 async function removeAd(i){ const ru = LANG === "ru"; if (!confirm(ru ? "Убрать этот баннер?" : LANG === "en" ? "Remove this banner?" : "Bu banner olib tashlansinmi?")) return; const ads = (SET.ads || []).slice(); ads.splice(i, 1); await saveSetting("ads", ads); render(false); }
 // admin: promo-kodlar
-let PROMOS = null;
+let PROMOS = null, GIFTS = [];
+const giftListHTML = () => GIFTS.map(g => `<div class="orow ixc"><span><b style="font-family:ui-monospace,monospace">${esc(g.code)}</b> · ${L3(`${g.days} kun tekin Premium`, `${g.days} дней Premium бесплатно`, `${g.days} days of free Premium`)}${g.new_only ? " · " + L3("faqat yangilarga", "только новым", "new accounts only") : ""} <small>${L3(`${g.used} kishi ishlatdi`, `использовали: ${g.used}`, `used by ${g.used}`)}${g.expires ? " · " + L3("oxirgi kun ", "до ", "until ") + esc(g.expires.split("-").reverse().join(".")) : ""}</small></span>
+    <span class="btns"><button class="btn sm ${g.active ? "ghost" : "main"}" onclick="toggleGift('${esc(g.code)}',${!g.active})">${g.active ? L3("O'chirish", "Выключить", "Disable") : L3("Yoqish", "Включить", "Enable")}</button></span></div>`).join("");
+async function toggleGift(code, on){ const r = await sb.rpc("admin_gift_toggle", {p_code: code, p_active: on}); if (r.error || !r.data?.ok) return toast(r.error?.message || "✕"); loadPromos(); }
 function promoListHTML(){
   if (PROMOS == null) return `<div class="skel" style="height:44px"></div>`;
-  if (!PROMOS.length) return `<div class="empty">—</div>`;
+  if (!PROMOS.length && !GIFTS.length) return `<div class="empty">—</div>`;
   const ru = LANG === "ru";
-  return PROMOS.map(p => `<div class="orow"><span><b style="font-family:ui-monospace,monospace">${esc(p.code)}</b> · -${p.percent}% · ${p.uses_left == null ? "∞" : p.uses_left + (ru ? " исп." : LANG === "en" ? " uses" : " marta")} · ${p.expires ? (ru ? "до " : LANG === "en" ? "until " : "") + esc(p.expires) : (ru ? "бессрочно" : LANG === "en" ? "no expiry" : "muddatsiz")}</span>
+  return giftListHTML() + PROMOS.map(p => `<div class="orow ixc"><span><b style="font-family:ui-monospace,monospace">${esc(p.code)}</b> · -${p.percent}% · ${p.uses_left == null ? "∞" : p.uses_left + (ru ? " исп." : LANG === "en" ? " uses" : " marta")} · ${p.expires ? (ru ? "до " : LANG === "en" ? "until " : "") + esc(p.expires) : (ru ? "бессрочно" : LANG === "en" ? "no expiry" : "muddatsiz")}</span>
     <span class="btns"><button class="btn sm ${p.active ? "ghost" : "main"}" onclick="togglePromo('${esc(p.code)}')">${p.active ? (ru ? "Выключить" : LANG === "en" ? "Disable" : "O'chirish") : (ru ? "Включить" : LANG === "en" ? "Enable" : "Yoqish")}</button></span></div>`).join("");
 }
-async function loadPromos(){ const r = await sb.rpc("admin_promo_list"); PROMOS = r.data || []; const el = $("#promol"); if (el) el.innerHTML = promoListHTML(); }
+async function loadPromos(){ const [r, g] = await Promise.all([sb.rpc("admin_promo_list"), sb.rpc("admin_gift_list")]); PROMOS = r.data || []; GIFTS = g.data || []; const el = $("#promol"); if (el) el.innerHTML = promoListHTML(); }
 async function savePromo(){
   const code = ($("#pcd").value || "").trim().toUpperCase();
   if (!/^[A-Z0-9_-]{3,24}$/.test(code)) return toast(LANG === "ru" ? "Код: 3–24 символа A-Z, 0-9" : LANG === "en" ? "Code: 3–24 characters A-Z, 0-9" : "Kod: 3–24 belgi, A-Z, 0-9");
@@ -3768,13 +3791,13 @@ function statsHTML(){
 }
 // admin panel: Premium buyurtmalari
 let PORD = null;
-async function loadPremOrders(){ const r = await sb.from("premium_orders").select("*").order("status", {ascending: false}).order("id", {ascending: false}).limit(40); PORD = r.data || []; const el = $("#pord"); if (el) el.innerHTML = premOrdersHTML(); }
+async function loadPremOrders(){ const r = await sb.from("premium_orders").select("*").order("id", {ascending: false}).limit(40); PORD = (r.data || []).sort((a, b) => (b.status === "pending") - (a.status === "pending") || b.id - a.id); const el = $("#pord"); if (el) el.innerHTML = premOrdersHTML(); }
 function premOrdersHTML(){
   if (PORD == null) return `<div class="skel" style="height:60px"></div>`;
   if (!PORD.length) return `<div class="empty">—</div>`;
   const nick = uid => { const pr = Object.values(PROF).find(x => x.user_id === uid); return pr ? pr.nick || pr.steam : uid.slice(0, 8); };
-  return PORD.map(o => `<div class="orow"><span><b>#${o.id} ${sp("kind")[o.kind]}</b> · ${money(o.amount)} · ${esc(nick(o.user_id))}${o.prefix_text ? ` · [${esc(o.prefix_text)}]` : ""}<br><span class="sub" style="font-size:12px">${new Date(o.created_at).toLocaleString()}</span></span>
-    <span class="btns">${o.receipt_url ? `<a class="btn sm ghost" href="${esc(o.receipt_url)}" target="_blank" rel="noopener">🧾</a>` : ""}${o.status === "pending" ? `<button class="btn sm main" onclick="decideOrder(${o.id},true)">✅</button><button class="btn sm" onclick="decideOrder(${o.id},false)">❌</button>` : `<span class="sub">${sp("st")[o.status]}</span>`}</span></div>`).join("");
+  return PORD.map(o => `<div class="orow ixc"><span><b>#${o.id} ${sp("kind")[o.kind]}</b> · ${money(o.amount)} · ${esc(nick(o.user_id))}${o.prefix_text ? ` · [${esc(o.prefix_text)}]` : ""} <small>${new Date(o.created_at).toLocaleString("ru-RU", {timeZone: "Asia/Tashkent", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit"})}</small></span>
+    <span class="btns">${o.receipt_url ? `<a class="btn sm ghost" href="${esc(o.receipt_url)}" target="_blank" rel="noopener">🧾</a>` : ""}${o.status === "pending" ? `<button class="btn sm main" onclick="decideOrder(${o.id},true)">✅</button><button class="btn sm" onclick="decideOrder(${o.id},false)">❌</button>` : `<span class="lst ${o.status === "approved" ? "done" : "error"}">${esc(sp("st")[o.status].replace(/^\S+\s/, ""))}</span>`}</span></div>`).join("");
 }
 async function decideOrder(id, ok){ const r = await sb.rpc("admin_decide_order", {p_id: id, p_ok: ok}); if (r.error || !r.data?.ok) return toast(r.error?.message || r.data?.err || "✕"); toast("✓"); loadPremOrders(); }
 // Do'kon: barcha mahsulotlar bir xil premium kartalarda (huquqlar + sayt Premium + prefiks)
@@ -4054,6 +4077,7 @@ function pagePremium(){
     <p class="lead">${ru ? "Привилегии на сервере, Premium-профиль и личный префикс — всё в одном месте. Оплата картой, активация после проверки чека." : LANG === "en" ? "Server privileges, a Premium profile and a personal prefix — all in one place. Pay by card, activated after the receipt is checked." : "Serverdagi huquqlar, Premium profil va shaxsiy prefiks — hammasi bir joyda. Karta orqali to'lov, chek tekshirilgach avtomatik faollashadi."}</p>
     <div class="perks">${pt("perks").map(x => `<span>${x}</span>`).join("")}</div>
   </section>
+  ${giftBox()}
   <div class="sbar">
     <div class="stabs" id="stabs">${cats.map(c => `<button type="button" data-c="${c[0]}" class="${shopCat === c[0] ? "on" : ""}">${c[1]}</button>`).join("")}</div>
     ${both ? `<div class="ptoggle" id="ptog" style="margin:0"><span class="knob"></span><button data-d="7" class="${pDays === 7 ? "on" : ""}">${pt("d7")}</button><button data-d="30" class="${pDays === 30 ? "on" : ""}">${pt("d30")}</button></div>` : ""}
@@ -4834,7 +4858,7 @@ async function loadLog(){ const r = await sb.from("admin_actions").select("id,ac
 const ACTI = {grant: ["🛡", "#ffb547"], remove: ["✕", "#f87171"], ban: ["⛔", "#f87171"], unban: ["✅", "#4ade80"], say: ["📢", "#38bdf8"], list: ["📋", "#a78bfa"], banlist: ["📋", "#a78bfa"]};
 function logHTML(){
   return ALOG.length ? ALOG.map(a => { const v = ACTI[a.action] || ["⚙", "#9aa0ad"], pl = a.payload || {}, who = pl.nick || pl.steam || pl.text || "";
-    return `<div class="lcard" style="--tone:${v[1]}"><i class="lic">${v[0]}</i><div style="min-width:0"><div class="lhd"><b>${esc(a.action)}</b>${who ? `<span class="lsub">${esc(who)}</span>` : ""}${a.created_at ? `<small>${nAgo(Date.parse(a.created_at))}</small>` : ""}</div>${a.result ? `<div class="lres">${esc(a.result)}</div>` : ""}</div><span class="lst ${esc(a.status)}">${x(a.status) || esc(a.status)}</span></div>`; }).join("")
+    return `<div class="lcard" style="--tone:${v[1]}" onclick="this.classList.toggle('op')"><i class="lic">${v[0]}</i><div style="min-width:0"><div class="lhd"><b>${esc(a.action)}</b>${who ? `<span class="lsub">${esc(who)}</span>` : ""}${a.created_at ? `<small>${nAgo(Date.parse(a.created_at))}</small>` : ""}</div>${a.result && a.result.trim() !== "—" ? `<div class="lres">${esc(a.result)}</div>` : ""}</div><span class="lst ${esc(a.status)}">${x(a.status) || esc(a.status)}</span></div>`; }).join("")
     : `<div class="empty">—</div>`;
 }
 async function saveSetting(key, value){
@@ -5181,7 +5205,7 @@ function pageAdmin(){
         <div class="field"><label>${LANG === "ru" ? "Дней (0 = снять Premium)" : LANG === "en" ? "Days (0 = remove Premium)" : "Kun (0 = Premium'ni olish)"}<input id="gpd" type="number" min="0" max="3650" value="30"></label></div></div>
       <label class="sub" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="gpp"> ${LANG === "ru" ? "+ личный префикс (навсегда)" : LANG === "en" ? "+ personal prefix (forever)" : "+ shaxsiy prefiks (abadiy)"}</label>
       <div class="btns"><button class="btn gold" type="submit">👑 ${LANG === "ru" ? "Выдать" : LANG === "en" ? "Give" : "Berish"}</button></div></form>
-      <div class="btns"><button class="btn main" onclick="loadPremOrders()">🔄</button></div><div id="pord" class="mt">${premOrdersHTML()}</div>
+      <div class="ohd"><h3>${L3("Buyurtmalar", "Заказы", "Orders")}</h3><button class="btn sm ghost" type="button" aria-label="${L3("Yangilash", "Обновить", "Refresh")}" onclick="loadPremOrders()">🔄</button></div><div id="pord">${premOrdersHTML()}</div>
       <h3 class="mt2">🎟 ${ru ? "Промокоды" : LANG === "en" ? "Promo codes" : "Promo-kodlar"}</h3>
       <form class="form2" onsubmit="event.preventDefault();savePromo()"><div class="row2">
         <div class="field"><label>${ru ? "Код" : LANG === "en" ? "Code" : "Kod"}<input id="pcd" required maxlength="24" placeholder="CWHUB10" style="text-transform:uppercase"></label></div>

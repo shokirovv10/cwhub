@@ -3629,7 +3629,7 @@ async function useGift(f){
 }
 async function redeemGift(code){
   const r = await sb.rpc("redeem_gift", {p_code: code});
-  if (r.error || !r.data?.ok) return toast(({old: L3("Bu kod faqat yangi ro'yxatdan o'tganlar uchun", "Код только для новых аккаунтов", "This code is for new accounts only"), used: L3("Siz bu kodni ishlatgansiz", "Вы уже использовали этот код", "You have already used this code"),
+  if (r.error || !r.data?.ok) return toast(({old: L3("Bu kod hali Premium olmaganlar uchun", "Код для тех, у кого ещё не было Premium", "This code is for accounts that never had Premium"), used: L3("Siz bu kodni ishlatgansiz", "Вы уже использовали этот код", "You have already used this code"),
     bad: L3("Bunday kod yo'q yoki muddati tugagan", "Код не найден или истёк", "The code does not exist or has expired")})[r.data?.err] || L3("Xato, qayta urinib ko'ring", "Ошибка, попробуйте снова", "Error, please try again"));
   store.set("gift", ""); if ($("#spromo")) closeSiteBuy(); await refreshMe(); await loadProfiles(); buildIndex(); go("/me"); render(false);
   toast(L3(`${r.data.days} kunlik Premium yoqildi`, `Premium на ${r.data.days} дней включён`, `Premium is on for ${r.data.days} days`));
@@ -3728,7 +3728,7 @@ async function toggleAd(i){ const ads = (SET.ads || []).slice(); if (!ads[i]) re
 async function removeAd(i){ const ru = LANG === "ru"; if (!confirm(ru ? "Убрать этот баннер?" : LANG === "en" ? "Remove this banner?" : "Bu banner olib tashlansinmi?")) return; const ads = (SET.ads || []).slice(); ads.splice(i, 1); await saveSetting("ads", ads); render(false); }
 // admin: promo-kodlar
 let PROMOS = null, GIFTS = [];
-const giftListHTML = () => GIFTS.map(g => `<div class="orow ixc"><span><b style="font-family:ui-monospace,monospace">${esc(g.code)}</b> · ${L3(`${g.days} kun tekin Premium`, `${g.days} дней Premium бесплатно`, `${g.days} days of free Premium`)}${g.new_only ? " · " + L3("faqat yangilarga", "только новым", "new accounts only") : ""} <small>${L3(`${g.used} kishi ishlatdi`, `использовали: ${g.used}`, `used by ${g.used}`)}${g.expires ? " · " + L3("oxirgi kun ", "до ", "until ") + esc(g.expires.split("-").reverse().join(".")) : ""}</small></span>
+const giftListHTML = () => GIFTS.map(g => `<div class="orow ixc"><span><b style="font-family:ui-monospace,monospace">${esc(g.code)}</b> · ${L3(`${g.days} kun tekin Premium`, `${g.days} дней Premium бесплатно`, `${g.days} days of free Premium`)}${g.new_only ? " · " + L3("Premium olmaganlarga", "у кого не было Premium", "never had Premium") : ""} <small>${L3(`${g.used} kishi ishlatdi`, `использовали: ${g.used}`, `used by ${g.used}`)}${g.expires ? " · " + L3("oxirgi kun ", "до ", "until ") + esc(g.expires.split("-").reverse().join(".")) : ""}</small></span>
     <span class="btns"><button class="btn sm ${g.active ? "ghost" : "main"}" onclick="toggleGift('${esc(g.code)}',${!g.active})">${g.active ? L3("O'chirish", "Выключить", "Disable") : L3("Yoqish", "Включить", "Enable")}</button></span></div>`).join("");
 async function toggleGift(code, on){ const r = await sb.rpc("admin_gift_toggle", {p_code: code, p_active: on}); if (r.error || !r.data?.ok) return toast(r.error?.message || "✕"); loadPromos(); }
 function promoListHTML(){

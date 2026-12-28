@@ -1438,7 +1438,7 @@ tr.elite.bH{--el:34,197,94} tr.elite.bP{--el:251,146,60}
 .lqside{display:flex;align-items:center;justify-content:space-between;gap:10px}.lqside small{color:var(--muted);font-weight:600;font-size:12.5px}.lqteams>div{padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line2)}.lqteams>div.tt{border-color:rgba(255,159,28,.4)}.lqteams>div.ct{border-color:rgba(98,160,255,.42)}.lqteams .you{color:var(--accent);font-weight:700}
 @media(max-width:700px){.lobx{padding:22px 18px;min-height:170px;border-radius:18px}.lobx .lobk{width:100%}.lobx .lobk span{flex:1}.lqteams{gap:10px!important}.lqteams>div{padding:12px}}
 @media(max-width:480px){.lqteams{grid-template-columns:1fr!important}}
-.lobk[hidden]{display:none}.room0{display:grid;gap:6px;padding:22px 24px;border:1px solid var(--line2);border-radius:16px;background:#0f1116}.room0 b{font:700 22px/1.2 Rajdhani,sans-serif}.room0 span{color:var(--muted);font-size:14.5px;line-height:1.5}.lqm{padding:24px;margin-bottom:18px;border-radius:18px;background:#12141b;border:1px solid rgba(255,159,28,.35)}.lqm h2{margin:0;font:700 30px/1.1 Rajdhani,sans-serif}.lqm>p{margin:7px 0 0;color:var(--muted)}
+.sprice.narx{display:grid!important;justify-items:start;gap:4px!important}.sprice.narx .sold{display:flex;align-items:center;gap:10px}.sprice.narx .sold s{color:#8b919e;font:600 15px Inter,sans-serif;text-decoration-color:rgba(255,255,255,.45)}.sprice.narx .sold em{padding:3px 9px;border-radius:8px;font:800 13px/1.2 Inter,sans-serif;font-style:normal;color:#1d1503;background:linear-gradient(180deg,#ffe6ae,#e6b34f)}.sprice.narx>b{font-size:36px!important;line-height:1.05;color:transparent!important;background:linear-gradient(180deg,#fff3d2 10%,#f3d08a 55%,#d9a441);-webkit-background-clip:text;background-clip:text}.ssave{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.ssave span{padding:5px 10px;border-radius:99px;font:600 12px Inter,sans-serif;color:#ecd9ae;background:rgba(243,208,138,.08);border:1px solid rgba(243,208,138,.22)}.ssave span+span{color:var(--muted);background:none;border-color:var(--line2)}.rcp{display:grid;justify-items:center;gap:5px;padding:18px;border:1px dashed rgba(243,208,138,.45);border-radius:16px;background:rgba(243,208,138,.05);cursor:pointer;text-align:center;transition:border-color .2s,background .2s}.rcp:hover,.rcp:focus-within{border-color:#f3d08a;background:rgba(243,208,138,.1)}.rcp.on{border-style:solid;border-color:#6ec28f;background:rgba(110,194,143,.08)}.rcp span{font-size:22px;line-height:1;color:#f3d08a}.rcp b{max-width:100%;overflow-wrap:anywhere}.rcp small{color:var(--muted)}#bsend:disabled{opacity:.45;cursor:not-allowed}.orsep{display:flex;align-items:center;gap:12px;margin:14px 0;color:var(--dim);font-size:13px}.orsep:before,.orsep:after{content:"";flex:1;height:1px;background:var(--line2)}.lobk[hidden]{display:none}.room0{display:grid;gap:6px;padding:22px 24px;border:1px solid var(--line2);border-radius:16px;background:#0f1116}.room0 b{font:700 22px/1.2 Rajdhani,sans-serif}.room0 span{color:var(--muted);font-size:14.5px;line-height:1.5}.lqm{padding:24px;margin-bottom:18px;border-radius:18px;background:#12141b;border:1px solid rgba(255,159,28,.35)}.lqm h2{margin:0;font:700 30px/1.1 Rajdhani,sans-serif}.lqm>p{margin:7px 0 0;color:var(--muted)}
 .lppop{position:fixed;z-index:90;right:18px;bottom:18px;width:min(340px,calc(100vw - 36px));padding:16px;border-radius:16px;background:#191c25;border:1px solid rgba(255,159,28,.4);box-shadow:0 18px 50px rgba(0,0,0,.6)}.lppop p{margin:0 0 12px;overflow-wrap:anywhere}.lppop div{display:flex;gap:8px}
 @media(max-width:980px){.lobw{grid-template-columns:minmax(0,1fr)}.lpan{position:static;order:-1}}@media(max-width:700px){.lpm{display:none}}
 @media(max-width:700px){.lppop{bottom:84px}}
@@ -3441,7 +3441,7 @@ const PT = {
     steamHint: "Serverda konsolga (~) <span class='mono'>status</span> yozing — nikingiz yonida chiqadi.", next: "Davom etish", back: "Orqaga",
     total: "Jami", plan: "Tarif", card: "Karta raqami", owner: "Karta egasi", copyCard: "Kartani nusxalash", cardCopied: "Karta raqami nusxalandi",
     activateNote: "⚠ Diqqat: huquq tasdiqlangach serverda keyingi xarita almashganda ishga tushadi. Savol bo'lsa — Yordam bo'limiga yozing.", toSupport: "Yordamga yozish",
-    payHint: "1) Summani shu kartaga o'tkazing.  2) Pastdagi tugma bilan botni oching va chek skrinshotini yuboring.  3) Tasdiqlangach huquq avtomatik beriladi.",
+    payHint: "1) Summani shu kartaga o'tkazing.  2) Chek rasmini shu yerga yuklang yoki Telegram botga yuboring.  3) Tasdiqlangach huquq avtomatik beriladi.",
     noCard: "Karta raqami botda beriladi — pastdagi tugma bilan botni oching.",
     sendCheck: "Chekni Telegram'ga yuborish", done: "Bot ochildi!", doneLead: "Botda chek skrinshotini yuboring. Tasdiqlangach huquq serverga avtomatik yoziladi.",
     teaserT: "Premium do'kon", teaserL: "Moder, Admin va Gl.Admin huquqlari, Premium profil va shaxsiy prefiks — karta orqali, tez faollashadi.", teaserB: "Do'konga o'tish"
@@ -3469,7 +3469,7 @@ const PT = {
     steamHint: "На сервере введите в консоли (~) <span class='mono'>status</span> — он рядом с ником.", next: "Продолжить", back: "Назад",
     total: "Итого", plan: "Тариф", card: "Номер карты", owner: "Владелец карты", copyCard: "Скопировать карту", cardCopied: "Номер карты скопирован",
     activateNote: "⚠ Внимание: права начинают работать на сервере после ближайшей смены карты. Вопросы — в Поддержку.", toSupport: "Написать в поддержку",
-    payHint: "1) Переведите сумму на эту карту.  2) Откройте бота кнопкой ниже и отправьте скриншот чека.  3) После подтверждения права выдаются автоматически.",
+    payHint: "1) Переведите сумму на эту карту.  2) Загрузите фото чека здесь или отправьте боту в Telegram.  3) После подтверждения права выдаются автоматически.",
     noCard: "Номер карты выдаст бот — откройте его кнопкой ниже.",
     sendCheck: "Отправить чек в Telegram", done: "Бот открыт!", doneLead: "Отправьте боту скриншот чека. После подтверждения права запишутся на сервер автоматически.",
     teaserT: "Премиум магазин", teaserL: "Права Модера, Админа и Гл.Админа, Premium-профиль и личный префикс — оплата картой, быстрая активация.", teaserB: "Перейти в магазин"
@@ -3496,7 +3496,7 @@ const PT = {
     steamHint: "On the server type <span class='mono'>status</span> in the console (~) — it is next to your nick.", next: "Continue", back: "Back",
     total: "Total", plan: "Plan", card: "Card number", owner: "Card owner", copyCard: "Copy card", cardCopied: "Card number copied",
     activateNote: "⚠ Note: the rights start working on the server after the next map change. Questions — to Support.", toSupport: "Write to support",
-    payHint: "1) Transfer the amount to this card.  2) Open the bot with the button below and send a screenshot of the receipt.  3) After confirmation the rights are granted automatically.",
+    payHint: "1) Transfer the amount to this card.  2) Upload the receipt photo here or send it to the Telegram bot.  3) After confirmation the rights are granted automatically.",
     noCard: "The bot will give you the card number — open it with the button below.",
     sendCheck: "Send receipt to Telegram", done: "Bot opened!", doneLead: "Send the bot a screenshot of the receipt. After confirmation the rights are written to the server automatically.",
     teaserT: "Premium shop", teaserL: "Moder, Admin and Head Admin rights, a Premium profile and a personal prefix — pay by card, fast activation.", teaserB: "Go to shop"
@@ -3513,7 +3513,7 @@ const fmtSum = n => n.toLocaleString("ru-RU").replace(/[,\u00a0]/g, " ");
 function effPrice(p){
   const base = digitsOf(p.price);
   if (digitsOf(p.sale)) return {now: fmtSum(digitsOf(p.sale)), old: fmtSum(base), badge: LANG === "ru" ? "Акция" : LANG === "en" ? "Sale" : "Aksiya"};
-  const pct = Math.min(+p.discount || discountPct(p.level || ""), 90);
+  const pct = Math.min(+p.discount || discountPct(p.level || "", p.days), 90);
   if (pct && base) { const v = Math.floor(base * (100 - pct) / 100 / 1000) * 1000 || Math.floor(base * (100 - pct) / 100); return {now: fmtSum(v), old: fmtSum(base), badge: "-" + pct + "%"}; }
   return {now: fmtSum(base), old: null, badge: null};
 }
@@ -3546,7 +3546,7 @@ const SP = {
     noReceipt: "Chek rasmini tanlang", myT: "Premium va prefiks", active: d => `👑 Premium faol — ${d} gacha`, notActive: "Premium yo'q",
     fontT: "Nik shrifti", fontNone: "Oddiy", bannerT: "Profil banneri — tayyor GIF tanlang yoki o'zingiznikini yuklang (5 MB gacha)", bannerDel: "Bannerni olib tashlash", saved: "Saqlandi",
     preMine: "O'yindagi prefiksingiz", preSave: "Saqlash va serverga yuborish", preNone: "Prefiks sotib olinmagan", ordersT: "Buyurtmalarim",
-    st: {pending: "⏳ tekshirilmoqda", approved: "✅ tasdiqlandi", rejected: "❌ rad etildi"}, kind: {site: "Sayt Premium · 1 oy", site3: "Sayt Premium · 3 oy", site6: "Sayt Premium · 6 oy", prefix: "Prefiks", color: "Nik rangi"}},
+    st: {pending: "⏳ tekshirilmoqda", approved: "✅ tasdiqlandi", rejected: "❌ rad etildi"}, kind: {priv: "Server huquqi", site: "Sayt Premium · 1 oy", site3: "Sayt Premium · 3 oy", site6: "Sayt Premium · 6 oy", prefix: "Prefiks", color: "Nik rangi"}},
   ru: {secT: "Украшения на сайте", secL: "Выделите свой профиль — оплата на карту, загружаете чек, админ подтверждает.",
     siteT: "Сайт Premium", siteH: "Premium профиль", sitePerks: ["GIF-баннер в профиле (анимированный фон)", "Ник одним из 3 шрифтов", "Значок 👑 Premium рядом с ником", "Золотой ник в чате", "Выделяетесь в рейтинге и списках игроков"],
     preT: "Личный префикс", preH: "Префикс в игре", prePerks: ["Свой префикс перед ником в чате сервера: [ТЕКСТ]", "До 14 символов, меняете на сайте в любое время", "Одна оплата — навсегда"],
@@ -3556,7 +3556,7 @@ const SP = {
     noReceipt: "Выберите фото чека", myT: "Premium и префикс", active: d => `👑 Premium активен — до ${d}`, notActive: "Нет Premium",
     fontT: "Шрифт ника", fontNone: "Обычный", bannerT: "Баннер профиля — выберите готовый GIF или загрузите свой (до 5 МБ)", bannerDel: "Убрать баннер", saved: "Сохранено",
     preMine: "Ваш префикс в игре", preSave: "Сохранить и отправить на сервер", preNone: "Префикс не куплен", ordersT: "Мои заказы",
-    st: {pending: "⏳ проверяется", approved: "✅ подтверждён", rejected: "❌ отклонён"}, kind: {site: "Сайт Premium · 1 мес", site3: "Сайт Premium · 3 мес", site6: "Сайт Premium · 6 мес", prefix: "Префикс", color: "Цвет ника"}}, en: {secT: "Site cosmetics", secL: "Make your profile stand out — pay to the card, upload the receipt, an admin confirms.",
+    st: {pending: "⏳ проверяется", approved: "✅ подтверждён", rejected: "❌ отклонён"}, kind: {priv: "Права на сервере", site: "Сайт Premium · 1 мес", site3: "Сайт Premium · 3 мес", site6: "Сайт Premium · 6 мес", prefix: "Префикс", color: "Цвет ника"}}, en: {secT: "Site cosmetics", secL: "Make your profile stand out — pay to the card, upload the receipt, an admin confirms.",
     siteT: "Site Premium", siteH: "Premium profile", sitePerks: ["GIF banner on your profile (animated background)", "Nick in one of 3 fonts", "👑 Premium badge next to your nick", "Golden nick in chat", "Stand out in the rating and player lists"],
     preT: "Personal prefix", preH: "In-game prefix", prePerks: ["Your own prefix before your nick in server chat: [TEXT]", "Up to 14 characters, change it on the site any time", "Pay once — forever"],
     freeAdm: "Free for Admin and Head Admin: type /prefix TEXT on the server (remove: /prefix -).",
@@ -3565,7 +3565,7 @@ const SP = {
     noReceipt: "Choose a receipt photo", myT: "Premium and prefix", active: d => `👑 Premium active — until ${d}`, notActive: "No Premium",
     fontT: "Nick font", fontNone: "Default", bannerT: "Profile banner — pick a ready GIF or upload your own (up to 5 MB)", bannerDel: "Remove banner", saved: "Saved",
     preMine: "Your in-game prefix", preSave: "Save and send to server", preNone: "Prefix not purchased", ordersT: "My orders",
-    st: {pending: "⏳ checking", approved: "✅ approved", rejected: "❌ rejected"}, kind: {site: "Site Premium · 1 mo", site3: "Site Premium · 3 mo", site6: "Site Premium · 6 mo", prefix: "Prefix", color: "Nick color"}}
+    st: {pending: "⏳ checking", approved: "✅ approved", rejected: "❌ rejected"}, kind: {priv: "Server rights", site: "Site Premium · 1 mo", site3: "Site Premium · 3 mo", site6: "Site Premium · 6 mo", prefix: "Prefix", color: "Nick color"}}
 };
 const sp = k => SP[LANG][k];
 const money = n => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ")} ${LANG === "ru" ? "сум" : LANG === "en" ? "UZS" : "so'm"}`;
@@ -3779,11 +3779,18 @@ function premOrdersHTML(){
 async function decideOrder(id, ok){ const r = await sb.rpc("admin_decide_order", {p_id: id, p_ok: ok}); if (r.error || !r.data?.ok) return toast(r.error?.message || r.data?.err || "✕"); toast("✓"); loadPremOrders(); }
 // Do'kon: barcha mahsulotlar bir xil premium kartalarda (huquqlar + sayt Premium + prefiks)
 let shopCat = "all", premMonths = 1;
+// chegirmali narx: tepada eski narx va foiz, ostida yangi narx, qancha tejalishi va muddati
+function shopPrice(o){
+  const n = v => +String(v || "").replace(/\D/g, ""), was = n(o.old), now = n(o.price), off = was > now ? Math.round((1 - now / was) * 100) : 0;
+  if (!off) return `<div class="sprice"><b data-price>${esc(o.price)}</b><small>${o.per}</small></div>`;
+  return `<div class="sprice narx"><div class="sold"><s>${money(was)}</s><em>−${off}%</em></div><b data-price>${esc(o.price)}</b><small>${o.per}</small>
+    <div class="ssave"><span>${L3(`${money(was - now)} tejaysiz`, `Экономия ${money(was - now)}`, `You save ${money(was - now)}`)}</span>${o.until ? `<span>${o.until}</span>` : ""}</div></div>`;
+}
 function shopCard(o){
   return `<div class="scard ${o.hot ? "hot" : ""}" data-cat="${o.cat}" style="--tone:${o.tone}">
     ${o.badge ? `<span class="sbadge">${o.badge}</span>` : ""}
     <div class="shd"><div class="sic">${o.icon}</div><div><div class="scat">${o.catName}</div><h3>${o.name}</h3></div></div>
-    <div class="sprice">${o.old ? `<s>${esc(o.old)}</s>` : ""}${(() => { const n = v => +String(v || "").replace(/\D/g, ""), off = o.old && n(o.old) > n(o.price) ? Math.round((1 - n(o.price) / n(o.old)) * 100) : 0; return off ? `<em class="soff">-${off}%</em>` : ""; })()}<b data-price>${esc(o.price)}</b><small>${o.per}</small></div>
+    ${shopPrice(o)}
     <ul>${o.perks.slice(0, 5).map(f => `<li>${f}</li>`).join("")}${(o.no || []).slice(0, 1).map(f => `<li class="no">${f}</li>`).join("")}</ul>
     ${o.top || ""}<button class="btn ${o.hot ? "gold" : "sbuy"} wide" onclick="${o.onclick}">${o.btn}</button>
     ${o.note ? `<p class="snote">${o.note}</p>` : ""}</div>`;
@@ -3793,11 +3800,12 @@ function shopCards(){
   [["moder", "🛡", "#38bdf8"], ["admin", "⚔", "#ffb547"], ["gladmin", "👑", "#c084fc"]].forEach(([lvl, icon, tone]) => {
     const p = planOf(lvl, pDays); if (!p) return;
     const ep = effPrice(p);
-    out.push(shopCard({cat: "priv", catName: priv, icon, tone, name: pt(lvl), price: ep.now + (ru ? " сум" : LANG === "en" ? " UZS" : " so'm"), old: ep.old, per: pt("per")(p.days),
-      badge: lvl === "admin" ? pt("popular") : lvl === "gladmin" ? "VIP" : ep.badge || "", hot: lvl === "admin",
+    out.push(shopCard({cat: "priv", catName: priv, icon, tone, name: pt(lvl), price: ep.now + (ru ? " сум" : LANG === "en" ? " UZS" : " so'm"), old: ep.old, per: pt("per")(p.days), until: ep.old && !digitsOf(p.sale) && !+p.discount ? saleUntil() : "",
+      badge: lvl === "admin" ? pt("popular") : lvl === "gladmin" ? "VIP" : "", hot: lvl === "admin",
       perks: lvl === "gladmin" ? pt("fGl") : lvl === "admin" ? pt("fAdm") : pt("fMod"), no: lvl === "gladmin" ? [] : lvl === "admin" ? pt("noAdmA") : pt("noAdm"),
       btn: pt("buy") + " →", onclick: `openBuy('${esc(p.id)}')`}));
   });
+  if (pDays === 7) return out.join("");      // sayt mahsulotlarida 7 kunlik yo'q
   const pk = premMonths === 6 ? "site6" : premMonths === 3 ? "site3" : "site", off = {site: 0, site3: 12, site6: 19}[pk];
   out.push(shopCard({cat: "site", catName: site, icon: "💎", tone: "#ffd166", name: sp("siteH"), price: money(PREM_PRICE[pk]), per: "/ " + PREM_DAYS[pk] + (ru ? " дней" : LANG === "en" ? " days" : " kun"),
     old: off ? money(PREM_PRICE.site * premMonths) : "", badge: off ? `-${off}%` : "PREMIUM", perks: sp("sitePerks"), btn: "👑 " + sp("buy"), onclick: `openSiteBuy('${pk}')`,
@@ -4062,6 +4070,7 @@ function pagePremium(){
 function bindPremium(){
   document.querySelectorAll("#stabs button").forEach(b => b.onclick = () => {
     shopCat = b.dataset.c; $("#sgrid").dataset.show = shopCat;
+    if (shopCat === "site" && pDays === 7) { const m = document.querySelector("#ptog [data-d=\"30\"]"); if (m) m.click(); }
     document.querySelectorAll("#stabs button").forEach(x => x.classList.toggle("on", x === b));
   });
   const tog = $("#ptog"); if (!tog) return;
@@ -4069,7 +4078,9 @@ function bindPremium(){
   const place = () => { const b = tog.querySelector("button.on"); if (b) { knob.style.left = b.offsetLeft + "px"; knob.style.width = b.offsetWidth + "px"; } };
   place();
   tog.querySelectorAll("button").forEach(b => b.onclick = () => {
-    pDays = +b.dataset.d; tog.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); place();
+    pDays = +b.dataset.d;
+    if (pDays === 7 && shopCat === "site") document.querySelector("#stabs [data-c=\"priv\"]").click();
+    tog.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); place();
     $("#sgrid").innerHTML = shopCards(); fxBind($("#sgrid"));
     document.querySelectorAll("#sgrid [data-price]").forEach(e => { e.animate([{opacity: 0, transform: "translateY(-10px)"}, {opacity: 1, transform: "none"}], {duration: 450, easing: "cubic-bezier(.2,.8,.2,1)"}); });
   });
@@ -4099,10 +4110,14 @@ function drawBuy(){
         <button class="btn wide" onclick="copy('${esc(String(S.card).replace(/\D/g, ""))}', pt('cardCopied'))">${I.copy} ${pt("copyCard")}</button>
         <p class="hint mt">${pt("payHint")}</p>` : `<p class="hint">${pt("noCard")}</p>`}
       <div class="note">${pt("activateNote")}</div>
-      <a class="btn tg wide mt" href="${deep}" target="_blank" rel="noopener" onclick="setTimeout(()=>{buy.step=4;drawBuy()},400)">${I.tg} ${pt("sendCheck")}</a>
+      ${sb ? ME ? `<label class="rcp mt" id="rcp"><input id="brec" type="file" accept="image/png,image/jpeg,image/webp" hidden onchange="buyPick(this)"><span>${I.upl || "＋"}</span><b>${L3("Chek rasmini tanlang", "Выберите фото чека", "Choose the receipt photo")}</b><small>${L3("PNG yoki JPG, 5 MB gacha", "PNG или JPG, до 5 МБ", "PNG or JPG, up to 5 MB")}</small></label>
+      <button class="btn gold wide mt" id="bsend" onclick="sendPrivOrder()" disabled>${L3("Chekni yuborish", "Отправить чек", "Send the receipt")}</button>`
+        : `<a class="btn wide mt" href="/login" onclick="closeBuy()">${L3("Chekni saytda yuborish uchun kiring", "Войдите, чтобы отправить чек на сайте", "Log in to send the receipt here")}</a>` : ""}
+      <div class="orsep"><span>${L3("yoki", "или", "or")}</span></div>
+      <a class="btn tg wide" href="${deep}" target="_blank" rel="noopener" onclick="setTimeout(()=>{buy.step=4;drawBuy()},400)">${I.tg} ${pt("sendCheck")}</a>
       <button class="btn ghost wide mt" onclick="buy.step=2;drawBuy()">${pt("back")}</button>`;
   } else if (buy.step === 4) body = `<div style="text-align:center"><div class="okbig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m5 12 5 5L20 7"/></svg></div>
-      <h2 class="title" style="font-size:32px">${pt("done")}</h2><p class="lead" style="margin:8px auto 18px">${pt("doneLead")}</p>
+      <h2 class="title" style="font-size:32px">${buy.site ? L3("Chek yuborildi", "Чек отправлен", "Receipt sent") : pt("done")}</h2><p class="lead" style="margin:8px auto 18px">${buy.site ? L3("Tekshirilgach huquq serverda avtomatik yoqiladi. Holatini profilingizdagi buyurtmalarda ko'rasiz.", "После проверки права включатся на сервере автоматически. Статус виден в заказах вашего профиля.", "Once checked, the rights turn on automatically. See the status in your profile orders.") : pt("doneLead")}</p>
       <div class="note" style="text-align:left">${pt("activateNote")}</div>
       <div class="btns mt"><a class="btn main" style="flex:1" href="/support" onclick="closeBuy()">💬 ${pt("toSupport")}</a><button class="btn ghost" onclick="closeBuy()">OK</button></div></div>`;
   else { buy.step = 2; return drawBuy(); }
@@ -4111,6 +4126,23 @@ function drawBuy(){
     <div class="eyebrow">${lvl} · ${esc(payPrice(p))}</div>${buy.step < 4 ? steps : ""}${body}</div></div>`;
   $("#stid")?.focus();
   $("#stid")?.addEventListener("keydown", e => { if (e.key === "Enter") buyNext(); });
+}
+function buyPick(i){
+  const f = i.files?.[0], b = $("#bsend"), r = $("#rcp"); if (!f) return;
+  if (f.size > 5 * 1024 * 1024) { i.value = ""; b.disabled = true; r.classList.remove("on"); return toast(mt("tooBig")); }
+  r.classList.add("on"); r.querySelector("b").textContent = f.name; r.querySelector("small").textContent = `${(f.size / 1048576).toFixed(1)} MB`; b.disabled = false;
+}
+// chek yopiq "receipts" joyiga tushadi; narxni baza o'zi hisoblaydi (order_priv_fill)
+async function sendPrivOrder(){
+  const f = $("#brec")?.files?.[0], b = $("#bsend"), cur = buy; if (!f || !cur) return toast(sp("noReceipt"));
+  b.disabled = true;
+  try {
+    const ext = (f.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z]/g, "") || "jpg", path = `${ME.id}/${crypto.randomUUID ? crypto.randomUUID() : Date.now()}.${ext}`;
+    const up = await sb.storage.from("receipts").upload(path, f, {contentType: f.type}); if (up.error) throw up.error;
+    const sg = await sb.storage.from("receipts").createSignedUrl(path, 60 * 60 * 24 * 30); if (sg.error) throw sg.error;
+    const r = await sb.from("premium_orders").insert({kind: "priv", amount: 0, plan: cur.plan.id, steam: cur.steam.toUpperCase(), receipt_url: sg.data.signedUrl}); if (r.error) throw r.error;
+    if (buy === cur) { buy.site = true; buy.step = 4; drawBuy(); }
+  } catch (e) { b.disabled = false; toast(e.message || "✕"); }
 }
 function buyNext(){
   const v = ($("#stid")?.value || "").trim();
@@ -4602,13 +4634,16 @@ const X = {
 const x = k => X[LANG][k];
 
 /* --- chegirma */
-function discountPct(level){
+function discountPct(level, days){
   const d = SET.discount || {}; const p = +d.percent || 0;
   if (!p || (d.until && d.until < new Date().toISOString().slice(0, 10))) return 0;
-  if (d.level && level !== undefined && d.level !== level) return 0;   // faqat tanlangan darajaga
+  if (d.level && level !== undefined && !d.level.split(",").includes(level)) return 0;   // faqat tanlangan darajalarga ("moder,admin")
+  if (+d.days && days !== undefined && +d.days !== +days) return 0;   // faqat tanlangan muddatga (30 kun)
   return Math.min(p, 90);
 }
-const discLevelName = () => { const lv = SET.discount?.level; return lv ? (LVLS.find(l => l[0] === lv) || [0, lv])[1] : ""; };
+const saleUntil = () => { const u = SET.discount?.until; if (!u) return ""; const d = new Date(u + "T12:00:00"), i = d.getMonth(), n = d.getDate();
+  return L3(`${n}-${["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"][i]}gacha`, "до " + d.toLocaleDateString("ru-RU", {day: "numeric", month: "long"}), "until " + d.toLocaleDateString("en-US", {day: "numeric", month: "long"})); };
+const discLevelName = () => { const lv = SET.discount?.level; return lv ? lv.split(",").map(v => (LVLS.find(l => l[0] === v) || [0, v])[1]).join(", ") + (+SET.discount.days ? ` · ${+SET.discount.days} ${L3("kun", "дней", "days")}` : "") : ""; };
 function discounted(price){
   const n = +String(price).replace(/\D/g, ""), p = discountPct();
   if (!p || !n) return null;
@@ -5247,7 +5282,8 @@ function shopEditor(){
     <h3 class="mt2">🔥 ${se("global")}</h3>
     <div class="row2"><div class="field"><label>${x("disc")}<input id="dp" type="number" min="0" max="90" value="${+d.percent || 0}"></label></div><div class="field"><label>${x("until")}<input id="du" type="date" value="${esc(d.until || "")}"></label></div>
       <div class="field"><label>${x("label")}<input id="dl" maxlength="60" value="${esc(d.label || "")}"></label></div>
-      <div class="field"><label>${ru ? "Для какого уровня" : LANG === "en" ? "For which level" : "Qaysi darajaga"}<select id="dlv"><option value="">${ru ? "Все уровни" : LANG === "en" ? "All levels" : "Hammasiga"}</option>${LVLS.map(l => `<option value="${l[0]}" ${d.level === l[0] ? "selected" : ""}>${l[1]}</option>`).join("")}</select></label></div></div>
+      <div class="field"><label>${ru ? "Для какого уровня" : LANG === "en" ? "For which level" : "Qaysi darajaga"}<select id="dlv"><option value="">${ru ? "Все уровни" : LANG === "en" ? "All levels" : "Hammasiga"}</option>${LVLS.concat([["moder,admin", "Moder + Admin"]]).map(l => `<option value="${l[0]}" ${d.level === l[0] ? "selected" : ""}>${l[1]}</option>`).join("")}</select></label></div>
+      <div class="field"><label>${L3("Qaysi muddatga", "На какой срок", "For which period")}<select id="ddy">${[[0, L3("Hammasiga", "Все сроки", "All periods")], ...DUR.map(n => [n, n + " " + dn])].map(v => `<option value="${v[0]}" ${(+d.days || 0) === +v[0] ? "selected" : ""}>${v[1]}</option>`).join("")}</select></label></div></div>
     <div class="btns"><button class="btn main" type="submit">💾 ${se("save")}</button></div></form>`;
 }
 async function saveShop(){
@@ -5258,7 +5294,7 @@ async function saveShop(){
       if (price) plans.push({id: level + days, level, days, price: fmtSum(price) + " so'm", discount: disc || undefined, sale: sale ? fmtSum(sale) + " so'm" : undefined}); });
   });
   await saveSetting("shop", {plans, card: $("#scard").value.replace(/\D/g, ""), owner: $("#sowner").value.trim()});
-  await saveSetting("discount", {percent: +$("#dp").value || 0, until: $("#du").value, label: $("#dl").value.trim(), level: $("#dlv").value || ""});
+  await saveSetting("discount", {percent: +$("#dp").value || 0, until: $("#du").value, label: $("#dl").value.trim(), level: $("#dlv").value || "", days: +$("#ddy").value || 0});
   render(false);
 }
 let gMode = "steam";

@@ -117,7 +117,7 @@ nav.top a:after{content:"";position:absolute;left:50%;right:50%;bottom:3px;heigh
 nav.top a:hover{color:var(--text)}
 nav.top a.on{color:var(--text)}
 nav.top a.on:after,nav.top a:hover:after{left:10px;right:10px}
-nav.top a.lobgo{color:#1a0f02;font-weight:700;background:linear-gradient(135deg,#ffc04d,#ff7a1a);box-shadow:0 0 16px rgba(255,140,30,.38);margin:0 3px}nav.top a.lobgo:hover{color:#1a0f02;filter:brightness(1.08)}nav.top a.lobgo:after{display:none}nav.bottom a.lobgo{color:#1a0f02;background:linear-gradient(135deg,#ffc04d,#ff7a1a);box-shadow:0 0 16px rgba(255,140,30,.42)}nav.top a.prem{color:var(--gold)}
+nav.top a.lobgo,nav.bottom a.lobgo{color:#ffb11f;font-weight:700;text-shadow:0 0 14px rgba(255,165,30,.55)}nav.top a.lobgo:hover,nav.top a.lobgo.on{color:#ffc552}nav.top a.prem{color:var(--gold)}
 nav.top a.prem:before{content:"";position:absolute;inset:0;border-radius:10px;background:linear-gradient(120deg,rgba(255,209,102,.14),rgba(255,94,26,.1));border:1px solid rgba(255,209,102,.3)}
 nav.top .more{position:relative}
 nav.top .more>button{border:0;background:none;cursor:pointer;color:var(--muted);padding:9px 10px;border-radius:10px;font-family:inherit;font-weight:600;font-size:14px;white-space:nowrap;transition:color .2s}
@@ -2190,7 +2190,7 @@ function pageAdmins(){
   return `<section class="shero"><div class="shglow"></div><h2>${L3("CWHub.Uz jamoasi", "Команда CWHub.Uz", "CWHub.Uz team")}</h2>
     <p class="lead">${L3("Savol yoki muammo bo'lsa, Telegram orqali yozing.", "Если есть вопрос или проблема, напишите в Telegram.", "Got a question or a problem? Write on Telegram.")}</p></section>
     <div class="unvsec">${L3("Rahbariyat", "Руководство", "Management")}</div><div class="tmgrid">${TEAM.map(boss).join("")}</div>
-    ${crew.length ? `<div class="unvsec">${L3("Tartib nazorati", "Следят за порядком", "Moderation")}</div><div class="tmlist">${crew.map(card).join("")}</div>` : ""}
+    ${crew.length ? `<div class="unvsec">${L3("Admin va moderlar", "Админы и модеры", "Admins and moderators")}</div><div class="tmlist">${crew.map(card).join("")}</div>` : ""}
     <div class="adminfo">
       <div class="admbox gold"><div class="admic">👑</div><h3>${L3("Admin olish", "Как получить админку", "Get admin")}</h3>
         <p>${L3("Moder, Admin yoki Gl.Admin huquqlarini do'kondan sotib olish mumkin. To'lovdan keyin huquq serverga avtomatik beriladi.", "Права Модера, Админа или Гл.Админа можно купить в магазине. После оплаты права выдаются на сервер автоматически.", "Moder, Admin or Head Admin rights are sold in the shop. After payment they are granted on the server automatically.")}</p>

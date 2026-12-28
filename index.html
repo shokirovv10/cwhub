@@ -3861,23 +3861,12 @@ function adHTML(place){
 const roomSet = rows => (rows || []).filter(r => /^lobby\d{1,2}$/.test(r.k) && SRV_RE.test(r.row?.address || "") && Date.now() / 1000 - (r.row.updated || 0) < 600)
   .map(r => ({n: +r.k.slice(5), ...feedServer(r.row)})).sort((p, q) => p.n - q.n);
 const rooms = () => D?.rooms || [];
-const roomBusy = r => ["knife", "knife_vote", "lo3", "live", "halftime"].includes(r.live?.state);
 async function loadRooms(){
   if (!sb || !D) return;
   try { const r = await sb.from("cw_feed").select("k,row").eq("kind", "server").like("k", "lobby%"); if (r.error) return;
-    const had = rooms().length; D.rooms = roomSet(r.data);
-    if (curRoute() === "#/lobby") { if (!had !== !rooms().length) render(false); else { const e = $("#rooms"); if (e) e.innerHTML = roomsHTML(); } } } catch (e) {}
+    D.rooms = roomSet(r.data); } catch (e) {}
 }
-setInterval(() => { if (!document.hidden && curRoute() === "#/lobby") loadRooms(); }, 10000);
-function roomsHTML(){
-  return rooms().map(r => { const busy = roomBusy(r), L = r.live || {}, n = r.count || 0, full = n >= 10, img = safeUrl(mapImg(r.map || ""));
-    const st = !r.online ? ["off", L3("Oflayn", "Офлайн", "Offline")] : busy ? ["live", L3("Match ketmoqda", "Идёт матч", "Match in progress")] : full ? ["full", L3("To'lgan", "Заполнена", "Full")] : ["free", n ? L3("Yig'ilmoqda", "Набор игроков", "Gathering") : L3("Bo'sh", "Свободна", "Empty")];
-    const sc = ["lo3", "live", "halftime"].includes(L.state);
-    return `<article class="room ${st[0]}">${img ? `<div class="roombg" style="background-image:url('${img}')"></div>` : ""}<div class="roomh"><b>Room ${r.n}</b><span class="roomst"><i></i>${st[1]}</span></div>
-      <div class="roomm"><span>${r.online ? esc(r.map || "") : "—"}</span>${sc ? `<strong>${+L.sa || 0} : ${+L.sb || 0}</strong>` : `<strong>${r.online ? n : 0}<small>/10</small></strong>`}</div>
-      <div class="roomb">${Array.from({length: 10}, (_, i) => `<i class="${r.online && i < n ? "on" : ""}"></i>`).join("")}</div>
-</article>`; }).join("");
-}
+setInterval(() => { if (LQ.match && !document.hidden) loadRooms(); }, 5000);   // xona faqat match topilganda, faqat o'sha 10 kishiga ko'rinadi
 // ---- Podbor: Solo / Party (lobby_ready, lobby_state, party_*)
 let LQ = {in: false, list: [], match: null, party: null, inv: [], fon: [], err: "", who: "", busy: false, tab: "solo", fo: false, t0: 0, seen: {}};
 const LI = {aim: '<circle cx="12" cy="12" r="7"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/>', bars: '<path d="M5 20v-7M12 20V4M19 20v-11" stroke-width="4"/>', mail: NIC.dm[1], crown: NIC.ok[1], shield: '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>', help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.700M12 17h.01"/>', out: '<path d="M14 4h5v16h-5M4 12h11M11 8l4 4-4 4"/>', down: '<path d="m6 15 6-6 6 6"/>', x: '<path d="m6 6 12 12M18 6 6 18"/>'};
@@ -4015,14 +4004,12 @@ function lqHTML(){   // navbatdagilar
 }
 function pageLobby(){
   const main = (() => {
-  const on = rooms().filter(r => r.online), free = on.filter(r => !roomBusy(r) && (r.count || 0) < 10).length, pl = on.reduce((s, r) => s + (r.count || 0), 0);
   const steps = [[L3("Guard'ni yoqing", "Включите Guard", "Turn on Guard"), L3(`Lobbyga faqat <a href="/guard">CWHUB Guard</a> bilan kiriladi.`, `В лобби пускает только с <a href="/guard">CWHUB Guard</a>.`, `The lobby only lets you in with <a href="/guard">CWHUB Guard</a>.`)],
     [L3("O'ynashni bosing", "Нажмите «Играть»", "Press Play"), L3("Yolg'iz yoki 5 kishigacha party bilan. 10 kishi yig'ilsa, xona va PTS bo'yicha teng jamoalar chiqadi.", "Один или в пати до 5 человек. Когда наберётся 10 игроков, появятся комната и равные по PTS команды.", "Alone or in a party of up to 5. With 10 players in, you get a room and teams balanced by PTS.")],
     [L3("O'yin o'zi boshlanadi", "Игра начнётся сама", "The game starts itself"), L3("Har jamoaning PTS baland o'yinchilari navbat bilan bittadan xarita ban qiladi: 7 xaritadan bittasi qoladi. Serverda 10 kishi bo'lgach, pichoq raundi boshlanadi: yutgan jamoa .stay yoki .switch bilan tomonni tanlaydi. 15:15 bo'lsa, overtime: 6 raund, $10 000.", "Игроки с высоким PTS по очереди банят по одной карте, пока из 7 не останется одна. Когда на сервере 10 игроков, начнётся ножевой раунд: победители выбирают сторону командой .stay или .switch. При 15:15 овертайм: 6 раундов, $10 000.", "The highest-PTS players of each team take turns banning one map each until 1 of 7 is left. Once 10 players are on the server, a knife round starts: the winners pick a side with .stay or .switch. At 15:15 there is overtime: 6 rounds, $10,000.")]];
-  const hero = safeUrl(mapImg(on[0]?.map || "de_dust2"));
-  return `<div class="lobx">${hero ? `<div class="lobxbg" style="background-image:url('${hero}')"></div>` : ""}<div><h1>Lobby</h1><p class="sub">${L3("5x5, MR15. O'ynashni bosing: sayt 10 kishini yig'ib, teng jamoalarga bo'ladi.", "5x5, MR15. Нажмите «Играть»: сайт соберёт 10 игроков и разделит на равные команды.", "5v5, MR15. Press Play: the site gathers 10 players and splits them into even teams.")}</p></div><div class="lobk"${rooms().length ? "" : " hidden"}><span><b>${free}</b>${L3("ochiq xona", "открыто", "open rooms")}</span><span><b>${pl}</b>${L3("o'yinchi", "игроков", "players")}</span></div></div>
+  const hero = safeUrl(mapImg("de_dust2"));
+  return `<div class="lobx">${hero ? `<div class="lobxbg" style="background-image:url('${hero}')"></div>` : ""}<div><h1>Lobby</h1><p class="sub">${L3("5x5, MR15. O'ynashni bosing: sayt 10 kishini yig'ib, teng jamoalarga bo'ladi.", "5x5, MR15. Нажмите «Играть»: сайт соберёт 10 игроков и разделит на равные команды.", "5v5, MR15. Press Play: the site gathers 10 players and splits them into even teams.")}</p></div></div>
     <div id="lq" aria-live="polite"></div>
-    ${rooms().length ? `<div class="rooms" id="rooms">${roomsHTML()}</div>` : `<div class="room0"><b>${L3("Hozir yoniq room yo'q", "Сейчас нет запущенных Room", "No rooms are online right now")}</b><span>${L3("Navbatga turish va do'stlarni chaqirish mumkin. Server yonishi bilan roomlar shu yerda chiqadi.", "Можно встать в очередь и позвать друзей. Room появятся здесь, как только сервер включится.", "You can queue and invite friends. Rooms appear here as soon as the server is up.")}</span></div>`}
     <ol class="lobs">${steps.map(v => `<li><b>${v[0]}</b><span>${v[1]}</span></li>`).join("")}</ol>`; })();
   return `<div class="lobw"><div>${main}</div><aside class="lpan" id="lpan" aria-label="${L3("O'yin qidirish", "Поиск игры", "Matchmaking")}"></aside></div>`;
 }
@@ -4277,13 +4264,12 @@ function srvStat(addr){
   return {st: "na"};
 }
 function srvHTML(){
-  const l = srvAll(), R = rooms().filter(r => r.online);
-  const lob = R.length ? `<a class="lobbar" href="/lobby"><b>Lobby</b><span>${R.filter(r => !roomBusy(r) && (r.count || 0) < 10).length}/${R.length} ${L3("xona ochiq", "комнат открыто", "rooms open")} · ${R.reduce((s, r) => s + (r.count || 0), 0)} ${L3("o'yinchi", "игроков", "players")}</span><i>${L3("Xonani tanlash", "Выбрать комнату", "Choose a room")}</i></a>` : "";
-  if (!l.length) return lob;
+  const l = srvAll();
+  if (!l.length) return "";
   const M = srvMain(), st = l.map(v => srvStat(v.addr)), tot = st.reduce((a, q) => a + (q.p || 0), 0), onl = st.filter(q => q.st === "on").length;
   return `<section class="srvs"><div class="srvh"><h3>${L3("Serverlar", "Серверы", "Servers")}</h3>
     <span class="srvsum">${onl ? `<i></i>${onl}/${l.length} ${L3("onlayn", "онлайн", "online")} · ${tot} ${L3("o'yinchi", "игроков", "players")}` : `${l.length} ${L3("ta server", "серв.", "servers")}`}</span></div>
-    <div class="srvl">${l.map((v, i) => srvCard(v, st[i], v.addr === M?.addr)).join("")}</div>${lob}</section>`;
+    <div class="srvl">${l.map((v, i) => srvCard(v, st[i], v.addr === M?.addr)).join("")}</div></section>`;
 }
 const srvState = q => ({on: L3("Onlayn", "Онлайн", "Online"), off: L3("Oflayn", "Офлайн", "Offline"), na: L3("Holat noma'lum", "Нет данных", "No data")}[q.st]);
 // ---- o'yinchilar oynasi (server kartasidagi niklar bosilganda)

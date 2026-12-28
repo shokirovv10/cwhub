@@ -228,7 +228,7 @@ nav.top a,nav.top .more>button{padding:9px 7px;font-size:13.5px}
 /* o'rta kenglikda (900–1180px) sarlavha sig'masin: oraliqlar kichrayadi, do'kon faqat 👑 */
 @media(max-width:1180px){nav.top a,nav.top .more>button{padding:9px 7px;font-size:13px}nav.top a.prem .pl{display:none}.hright{gap:6px}.lang button{padding:4px 7px}}
 /* 901-1060: menyu til tugmalari ustiga chiqmasin */
-@media(min-width:901px) and (max-width:1060px){#acct .reg,nav.top>a>svg,.who>span:not(.av){display:none}.who{padding:3px}nav.top a,nav.top .more>button{padding:9px 6px}.lang button{padding:4px 6px}}
+@media(min-width:901px) and (max-width:1060px){#acct .reg,nav.top>a:not(.prem)>svg,.who>span:not(.av){display:none}.who{padding:3px}nav.top a,nav.top .more>button{padding:9px 6px}.lang button{padding:4px 6px}}
 main,main.wrap{padding:34px 18px 90px;min-height:60vh}   /* .wrap padding'ini bosib ketmasin — oxirgi element footerga yopishmaydi */
 main.enter{animation:pageIn .55s var(--ease) both}
 @keyframes pageIn{from{opacity:0;transform:translateY(18px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
@@ -2094,7 +2094,7 @@ const UNV_BONUS = {"STEAM_0:1:886626610": 29840};   // Frogi: 160 + 29840 = 30 0
 const unvName = i => UNV_N[LANG][i];
 function unvXP(p){
   if (!p) return 0;
-  return (UNV_BONUS[p.id] || 0) + Math.round((p.ms || []).reduce((a, s2) => { const m = IDX.matches.find(q => q.t === s2.t);
+  return (UNV_BONUS[p.id] || 0) + Math.round((IDX.byId[p.id]?.ms || []).concat(FCX?.byId[p.id]?.ms || []).reduce((a, s2) => { const m = IDX.matches.find(q => q.t === s2.t);
     if (s2.left) return a;
     return a + XP_FIN + (s2.res === "W" ? XP_WIN : 0) + (m?.mvp && m.mvp.id === p.id ? XP_MVP : 0); }, 0));
 }
@@ -2224,8 +2224,17 @@ const gBadge = p => { if (!hasG(p)) return ""; const n = rankName(p.pts); return
 /* ===================================================================== indekslar */
 // reytingda o'rin olmaydiganlar (server egasi)
 const HIDDEN_STEAM = ["STEAM_0:1:886626610"];
+// FC (lobby) va oddiy serverlar reytingi aralashmaydi: IDX - oddiy serverlar, FCX - FC. IDX.matches da ikkalasining matchlari bor (m.fc)
+let FCX = null;
 function buildIndex(){
-  const players = D?.players || [], ms = D?.mstats || [], hist = D?.history || [];
+  const ms = D?.mstats || [], fc = D?.fcplayers || [], have = new Set((D?.players || []).map(p => p.id));
+  FCX = mkIndex(fc, ms.filter(s => s.fc), D?.fchist || []);
+  FCX.matches.forEach(m => m.fc = true);
+  // faqat FC da o'ynagan odamning ham profili ochiladi, lekin oddiy reytingga kirmaydi
+  IDX = mkIndex((D?.players || []).concat(fc.filter(p => !have.has(p.id)).map(p => ({id: p.id, name: p.name, pts: 1000, matches: 0, wins: 0, kills: 0, deaths: 0}))), ms.filter(s => !s.fc), D?.history || []);
+  IDX.matches = IDX.matches.concat(FCX.matches).sort((a, b) => b.t - a.t);
+}
+function mkIndex(players, ms, hist){
   const byId = {}; players.forEach(p => byId[p.id] = Object.assign({}, p, {ms: [], hist: []}));
   const matches = {};
   ms.forEach(s => {
@@ -2263,7 +2272,7 @@ function buildIndex(){
   sorted.forEach((p, i) => p.place = i + 1);
   // "Ranklar" sahifasi uchun — server egasi ham (sezon reytingida o'rin olmaydi)
   const ranked = Object.values(byId).filter(p => p.matches > 0 || HIDDEN_STEAM.includes(p.id)).sort((a, b) => b.pts - a.pts || b.matches - a.matches);
-  IDX = {byId, all, sorted, ranked, matches: Object.values(matches).sort((a, b) => b.t - a.t)};
+  return {byId, all, sorted, ranked, matches: Object.values(matches).sort((a, b) => b.t - a.t)};
 }
 const pcell = (p, name, noUnv) => `<span class="pcell ${hasG(p) ? "gn " + badgeTier(p) : ""}">${avatar(name || p.name, false, photoOf(p?.id))}<span class="nm" style="${nickStyle(p?.id)}">${esc(name || p.name)}</span>${premCrown(p?.id)}${noUnv ? "" : unvMini(p)}${gBadge(p)}${p?.verified ? `<span class="verified" title="${t("verified")}">${I.check}</span>` : ""}</span>`;
 
@@ -2360,7 +2369,7 @@ function ticker(){
   return `<div class="ticker"><div class="tr">${row}${row}</div></div>`;
 }
 
-let topTab = 0;
+let topTab = 0, topFc = false;
 const formDots = f => `<span class="form">${Array.from({length: 5}, (_, i) => `<i class="${f[f.length - 5 + i] || ""}"></i>`).join("")}</span>`;
 function topRows(list){
   if (!list.length) return `<div class="empty">${t("noRank")}</div>`;
@@ -2377,17 +2386,20 @@ function topList(){
   const q = ($("#q")?.value || "").trim().toLowerCase();
   const sorters = [(a, b) => b.pts - a.pts, (a, b) => b.kills / Math.max(b.deaths, 1) - a.kills / Math.max(a.deaths, 1), (a, b) => b.hsp - a.hsp, (a, b) => b.adr - a.adr, (a, b) => b.matches - a.matches];
   // PTS bo'yicha saralashda server egasi ham 👑 bilan turadi (o'rinlar sanog'iga kirmaydi)
-  return (topTab ? IDX.sorted : IDX.ranked).filter(p => !q || p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q)).sort(sorters[topTab]);
+  const X = topFc ? FCX : IDX;
+  return (topTab ? X.sorted : X.ranked).filter(p => !topFc || p.matches > 0).filter(p => !q || p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q)).sort(sorters[topTab]);
 }
 const rateHead = lv => `<h2 class="title">${t("rating")}</h2>
   <nav class="rseg" aria-label="${t("rating")}"><a href="/top" class="${lv ? "" : "on"}">${L3("O'yinchilar", "Игроки", "Players")}</a><a href="/ranks" class="${lv ? "on" : ""}">${L3("Rank va unvonlar", "Ранги и звания", "Ranks and titles")}</a></nav>`;
 function pageTop(){
   return `${rateHead(false)}<div class="card">
+    <div class="tabs" role="group" aria-label="${L3("Reyting turi", "Вид рейтинга", "Rating type")}">${["ClanWar", "FC"].map((x, i) => `<button type="button" class="${!!i === topFc ? "on" : ""}" aria-pressed="${!!i === topFc}" data-fc="${i}">${x}</button>`).join("")}</div>
     <input class="search" id="q" placeholder="${t("search")}" autocomplete="off">
     <div class="tabs">${t("tabs").map((x, i) => `<button class="${i === topTab ? "on" : ""}" data-tab="${i}">${x}</button>`).join("")}</div>
-    <div id="list">${topRows(topList())}</div><div class="sub mt" style="font-size:13px">${t("rankNote")}</div></div>${prizesBlock()}${pastSeasons()}`;
+    <div id="list">${topRows(topList())}</div><div class="sub mt" style="font-size:13px">${t("rankNote")}</div></div>${topFc ? "" : prizesBlock() + pastSeasons()}`;
 }
 function bindTop(){
+  document.querySelectorAll("[data-fc]").forEach(b => b.onclick = () => { topFc = b.dataset.fc === "1"; render(false); });
   $("#q")?.addEventListener("input", () => $("#list").innerHTML = topRows(topList()));
   document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { topTab = +b.dataset.tab;
     document.querySelectorAll("[data-tab]").forEach(x => x.classList.toggle("on", x === b)); $("#list").innerHTML = topRows(topList()); fxBind($("#list")); });
@@ -2404,7 +2416,7 @@ function matchList(list){
   const std = m => /^(ct|tt?)$/i.test(m.na || "") && /^(ct|tt?)$/i.test(m.nb || "");
   return `<div class="mlist">${list.map(m => { const img = safeUrl(mapImg(m.map));
     return `<a class="mcard m2" href="/m/${m.t}">${img ? `<div class="m2bg" style="background-image:url('${img}')"></div>` : ""}
-      <div class="m2t"><b>${esc(std(m) ? m.map : m.na + " vs " + m.nb)}</b><span>${std(m) ? "" : esc(m.map) + " · "}${fmtDate(m.t)} · ${m.sa + m.sb} ${t("rounds")}</span></div>
+      <div class="m2t"><b>${esc(std(m) ? m.map : m.na + " vs " + m.nb)}</b><span>${m.fc ? "FC · " : ""}${std(m) ? "" : esc(m.map) + " · "}${fmtDate(m.t)} · ${m.sa + m.sb} ${t("rounds")}</span></div>
       ${team(m, "A")}<div class="m2s"><small>${esc(m.na)}</small><b class="${m.winner === "A" ? "W" : ""}">${m.sa}</b><i>:</i><b class="${m.winner === "B" ? "W" : ""}">${m.sb}</b><small>${esc(m.nb)}</small></div>${team(m, "B")}
       <div class="m2m">${m.mvp ? `${avatar(m.mvp.name, false, photoOf(m.mvp.id))}<div><small>MVP</small><b>${esc(m.mvp.name)}</b></div>` : ""}</div></a>`; }).join("")}</div>`;
 }
@@ -2422,7 +2434,7 @@ function teamTable(rows){
 // FastCup uslubidagi match taxtasi: chap/o'ng jamoalar, o'rtada xarita va hisob
 function matchBoard(m, live){
   const cup = '<svg class="cup" viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h10v2h4v3a4 4 0 0 1-4 4h-.4A5 5 0 0 1 13 15.9V18h3v3H8v-3h3v-2.1A5 5 0 0 1 7.4 12H7a4 4 0 0 1-4-4V5h4Zm0 4H5v1a2 2 0 0 0 2 2Zm10 0v3a2 2 0 0 0 2-2V7Z"/></svg>';
-  const ptsOf = s => { if (live) return IDX.byId[s.id]?.pts ?? null; const h = IDX.byId[s.id]?.hist.find(x => Math.abs(x.t - m.t) < 900); return h ? h.pts : null; };
+  const ptsOf = s => { if (live) return IDX.byId[s.id]?.pts ?? null; const h = (m.fc ? FCX : IDX).byId[s.id]?.hist.find(x => Math.abs(x.t - m.t) < 900); return h ? h.pts : null; };
   const sideCls = nm => /^(ct|kontr|контр)/i.test(nm || "") ? "sCT" : "sT";
   const side = (rows, cls, name, win) => {
     const list = rows.slice().sort((a, b) => b.k - a.k || a.d - b.d);
@@ -2761,7 +2773,7 @@ function chart(hist, pid){
     ${lab}</svg>`.replace('<svg class="chart"', '<div class="chwrap"><div class="chtip" id="chtip"></div><svg class="chart"') + "</div>";
 }
 // grafik nuqtasi: match ma'lumoti (xarita, hisob, PTS o'zgarishi, K/D, ADR, HS)
-const chMatch = i => { const h = CHH?.hist[i]; return h && IDX.matches.find(q => Math.abs(q.t - h.t) < 900); };
+const chMatch = i => { const h = CHH?.hist[i]; return h && IDX.matches.find(q => !q.fc && Math.abs(q.t - h.t) < 900); };
 function chTip(i){
   const tip = $("#chtip"); if (!tip) return;
   document.querySelectorAll(".chdot.on").forEach(c => c.classList.remove("on"));
@@ -2822,6 +2834,14 @@ function profStats(p){
     [L3("Eng yaxshi reyting", "Лучший рейтинг", "Best rating"), best ? best.toFixed(2) : "—", one], [L3("Eng ko'p kill", "Макс. киллов", "Most kills"), p.maxKills || "—", one], [L3("Eng ko'p zarar", "Макс. урон", "Most damage"), p.maxDmg || "—", one]];
   return `<div class="pstats">${it.map(x => `<div><span>${x[0]}</span><b>${x[1]}</b><small>${x[2]}</small></div>`).join("")}</div>`;
 }
+function fcCard(id){   // FC reytingi: oddiy servernikidan alohida
+  const p = FCX?.byId[id]; if (!p || !(p.matches > 0)) return "";
+  const g = p.hist.slice().reverse().slice(0, 5);
+  return `<div class="card mt"><h3>FC</h3><div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">${shield(p.pts, p.matches)}<b class="${tier(p.pts)}" style="font:700 28px Rajdhani,sans-serif">${p.pts} PTS</b>
+    <span class="sub">${p.place && !HIDDEN_STEAM.includes(id) ? `#${p.place} · ` : ""}${t("matches")}: ${p.matches} · ${t("wins")}: ${pct(p.wins, p.matches)}% · K/D: ${kd(p.kills, p.deaths)} · ADR: ${p.adr}</span></div>
+    ${g.length ? `<div class="tw mt"><table>${g.map(x => { const m = FCX.matches.find(q => Math.abs(q.t - x.t) < 900);
+      return `<tr${m ? ` class="click" onclick="go('#/m/${m.t}')"` : ""}><td><b>${esc(x.map)}</b> <span class="sub">· ${fmtDate(x.t)}</span></td><td class="${x.res}"><b>${{W: t("win"), L: t("loss"), D: t("draw")}[x.res]}</b>${m ? ` <span class="sub">${m.sa}:${m.sb}</span>` : ""}</td><td class="num">${x.k}–${x.d}</td><td class="num ${x.delta >= 0 ? "W" : "L"}">${x.delta >= 0 ? "+" : ""}${x.delta}</td></tr>`; }).join("")}</table></div>` : ""}</div>`;
+}
 function pageProfile(id){
   const p = IDX.byId[id];
   if (!p) return `<div class="card empty">${t("notFound")}: ${esc(id)}<br><br><a class="btn" href="/top">${t("back")}</a></div>`;
@@ -2849,10 +2869,11 @@ function pageProfile(id){
   </div>
   <div class="pkpi"><div><b>${kd(p.kills, p.deaths)}</b><span>K/D</span></div><div><b>${pct(p.wins, p.matches)}%</b><span>${t("wins")}</span></div><div><b>${p.adr}</b><span>ADR</span></div>
     <ul><li><span>${t("matches")}</span><b>${p.matches}</b></li><li><span>HS</span><b>${p.hsp}%</b></li><li><span>MVP</span><b>${p.mvps}</b></li><li><span>${t("streak")}</span><b>${p.streak}</b></li></ul></div></section>
+  ${fcCard(p.id)}
   <div class="grid2 mt"><div class="card"><h3>${t("ptsHistory")}</h3>${chart(p.hist, p.id) || `<div class="empty">—</div>`}${profStats(p)}</div><div class="card"><div class="achhead"><h3>${t("ach")}</h3><span class="cnt">🏅 ${achCount(p)}/${t("achs").length} ${t("achOf")}</span></div>${achievements(p)}</div></div>
   <div class="card mt"><h3>${t("recent")}</h3>
     ${games.length ? `<div class="tw"><table><tr><th>${t("map")}</th><th></th><th class="num">K–D</th><th class="num">PTS</th><th class="num"></th></tr>
-      ${games.map(g => { const m = IDX.matches.find(x => Math.abs(x.t - g.t) < 900);
+      ${games.map(g => { const m = IDX.matches.find(x => !x.fc && Math.abs(x.t - g.t) < 900);
         return `<tr${m ? ` class="click" onclick="go('#/m/${m.t}')"` : ""}><td><b>${esc(g.map)}</b> <span class="sub">· ${fmtDate(g.t)}</span></td>
         <td class="${g.res}"><b>${{W: t("win"), L: t("loss"), D: t("draw")}[g.res]}</b>${m ? ` <span class="sub">${m.sa}:${m.sb}</span>` : ""}</td>
         <td class="num">${g.k}–${g.d}</td><td class="num ${g.delta >= 0 ? "W" : "L"}">${g.delta == null ? "—" : (g.delta >= 0 ? "+" : "") + g.delta}</td><td class="num sub">${g.pts ?? ""}</td></tr>`; }).join("")}</table></div>`
@@ -3000,7 +3021,7 @@ async function loadNotif(){
   const me = mySteam() && IDX?.byId?.[mySteam()];
   if (me) { const h = me.hist.slice().sort((a, b) => a.t - b.t);
     h.slice(-6).forEach((x, i, arr) => { const k = h.indexOf(x), prev = k > 0 ? h[k - 1].pts : null, d = prev == null ? null : x.pts - prev;
-      const m = IDX.matches.find(q => Math.abs(q.t - x.t) < 900);
+      const m = IDX.matches.find(q => !q.fc && Math.abs(q.t - x.t) < 900);
       out.push({ts: x.t * 1000, ic: d == null ? "game" : d >= 0 ? "up" : "down", href: m ? `/m/${m.t}` : "/me",
         tx: `${m ? `<b>${esc(m.map)}</b> ${m.sa}:${m.sb}` : (ru ? "Матч" : LANG === "en" ? "Match" : "Match")} · ${d == null ? `PTS <b>${x.pts}</b>` : `PTS <b class="${d >= 0 ? "W" : "L"}">${(d >= 0 ? "+" : "") + d}</b>`}`}); }); }
   try {   // o'qilmagan shaxsiy xabarlar
@@ -3927,7 +3948,7 @@ function mxDraw(m){   // topilgan o'yin match sahifasi ko'rinishida; har bo'lak 
   const side = k => {
     const list = pl.filter(p => p.t === k).sort((x, y) => (x.o || 0) - (y.o || 0) || !!y.c - !!x.c || (+y.p || 0) - (+x.p || 0)), avg = list.length ? Math.round(list.reduce((q, p) => q + (+p.p || 0), 0) / list.length) : 0;
     return `<div class="mth"><div><b>${tn(k)}<span class="bar"></span></b><span class="avg" title="${L3("O'rtacha PTS", "Средний PTS", "Average PTS")}"><i class="up">↗</i>${avg}</span></div><small>K / D</small></div>` + list.map(p => {
-      const me = p.u === ME?.id, sid = me ? mySteam() : Object.keys(PROF).find(q => PROF[q].user_id === p.u), pr = PROF[sid] || {}, st = IDX.byId[sid], pts = +p.p || 0, rn = rankName(pts), rc = RANKC[rn], nm = String(p.n || "?"), prem = !!pr.premium, ban = prem && safeUrl(pr.banner_url);
+      const me = p.u === ME?.id, sid = me ? mySteam() : Object.keys(PROF).find(q => PROF[q].user_id === p.u), pr = PROF[sid] || {}, st = FCX.byId[sid], pts = +p.p || 0, rn = rankName(pts), rc = RANKC[rn], nm = String(p.n || "?"), prem = !!pr.premium, ban = prem && safeUrl(pr.banner_url);
       const inn = `${prem ? `<span class="ptag">PREMIUM</span>` : ""}<span class="av-wrap">${avatar(nm.replace(/^\[BOT\] /, ""), false, me ? ME.acc?.avatar_url : pr.avatar_url)}${rc ? `<span class="rk" style="background:${rc[0]};color:${rc[1]}">${rn.replace("-", "−")}</span>` : ""}</span>
         <span class="who2"><b style="${sid ? nickStyle(sid) : ""}">${esc(nm)}</b><span>📊 ${[pts, !ready && p.o && p.o <= nb ? (p === cap ? L3("Hozir ban qiladi", "Сейчас банит", "Banning now") : p.o <= bans.length ? L3("Ban qildi", "Забанил", "Has banned") : L3(`${p.o}-ban`, `${p.o}-й бан`, `Ban ${p.o}`)) : p.c && !p.o ? L3("Sardor", "Капитан", "Captain") : "", me ? L3("Siz", "Вы", "You") : ""].filter(x => x !== "" && x !== false).join(" · ")}</span></span><span class="kda">${st?.matches > 0 ? kd(st.kills, st.deaths) : "—"}</span>`;
       const at = `class="mpl r${rn[0]}${prem ? " prem" : ""}${me ? " you" : ""}${!ready && p === cap ? " now" : ""}" style="${ban ? `--bn:url('${esc(ban)}')` : ""}"`;
@@ -3975,7 +3996,7 @@ function lpHTML(){
   const solo = LQ.tab !== "party", n = LQ.list.length, pt5 = LQ.party?.list || [], lead = !inParty() || LQ.party.lead;
   const top = `<div class="lptabs" role="tablist"><button type="button" role="tab" aria-selected="${solo}" class="${solo ? "on" : ""}" onclick="lpTab('solo')">${L3("Solo", "Соло", "Solo")}</button><button type="button" role="tab" aria-selected="${!solo}" class="${solo ? "" : "on"}" onclick="lpTab('party')">${L3("Party", "Пати", "Party")}</button><span>5x5</span></div>`;
   if (!ME) return top + `<div class="lpb"><div class="lpme">${avatar("?")}<b>${L3("Mehmon", "Гость", "Guest")}</b></div><p class="lphint" style="margin-bottom:16px">${L3("O'ynash uchun akkauntga kiring.", "Чтобы играть, войдите в аккаунт.", "Log in to play.")}</p><a class="lpgo" href="/login">${t("login")}</a><p class="lphint">${L3("Akkaunt yo'qmi?", "Нет аккаунта?", "No account?")} <a href="/register" style="color:var(--accent)">${t("signUp")}</a></p></div>`;
-  const p = IDX.byId[mySteam()], pts = p?.pts ?? 1000, i = rankIdx(pts), cur = RANKS[i], nx = RANKS[i + 1], played = p?.matches > 0, unread = Object.values(FUNREAD).reduce((x, y) => x + y, 0);
+  const p = FCX.byId[mySteam()], pts = p?.pts ?? 1000, i = rankIdx(pts), cur = RANKS[i], nx = RANKS[i + 1], played = p?.matches > 0, unread = Object.values(FUNREAD).reduce((x, y) => x + y, 0);
   const me = `<div class="lpme">${avatar(myNick(), false, ME.acc?.avatar_url)}<b>${esc(myNick())}</b>${shield(pts)}</div>
     <div class="lprk"><div class="lpbar" title="${nx ? L3(`${nx[1]} gacha ${nx[0] - pts} PTS`, `До ${nx[1]} осталось ${nx[0] - pts} PTS`, `${nx[0] - pts} PTS to ${nx[1]}`) : "PTS"}"><i style="width:${nx ? Math.round((pts - cur[0]) / (nx[0] - cur[0]) * 100) : 100}%"></i><span>${pts}${nx ? "/" + nx[0] : ""}</span>${nx ? `<u>${nx[1]}</u>` : ""}</div>
       <span class="lpst" title="K/D">${li("aim")}${played ? kd(p.kills, p.deaths) : "—"}</span><span class="lpst" title="${t("wins")}">${li("bars")}${played ? pct(p.wins, p.matches) + "%" : "—"}</span></div>`;
@@ -5494,7 +5515,8 @@ async function loadFeed(){
   sb.from("match_demos").select("t,map,url,size").order("t", {ascending: false}).limit(300).then(r => { DEMOS = r.data || []; const el = $("#demobtn"); if (el) el.innerHTML = demoBtn({t: +el.dataset.t, map: el.dataset.map}); });
   const q = (kind, n) => sb.from("cw_feed").select("row,t").eq("kind", kind).order("t", {ascending: false}).limit(n);
   sb.from("cw_feed").select("row").eq("kind", "banlog").order("t", {ascending: false}).limit(300).then(r => { D.banlog = (r.data || []).map(x => x.row); if (curRoute() === "#/bans") render(false); });
-  const [pl, hi, ms, rs, sv] = await Promise.all([q("player", 2000), q("hist", 2000), q("mstat", 2000), q("result", 30), sb.from("cw_feed").select("kind,k,row,t").in("kind", ["server", "bans"])]);
+  const [pl, hi, ms, rs, sv, fp, fh] = await Promise.all([q("player", 2000), q("hist", 2000), q("mstat", 2000), q("result", 30), sb.from("cw_feed").select("kind,k,row,t").in("kind", ["server", "bans"]), q("fcplayer", 2000), q("fchist", 2000)]);
+  if (!fp.error) D.fcplayers = (fp.data || []).map(x => x.row); if (!fh.error) D.fchist = (fh.data || []).map(x => x.row).reverse();
   if (pl.error || hi.error || ms.error || rs.error || sv.error) return false;
   const rows = r => (r.data || []).map(x => x.row);
   if (pl.data?.length) D.players = rows(pl);

@@ -1186,7 +1186,7 @@ tr.elite.bH{--el:34,197,94} tr.elite.bP{--el:251,146,60}
 .mpl .av-wrap{position:relative;flex:none}
 .mpl .av-wrap .av{width:44px;height:44px;border-radius:50%}
 .mpl .av-wrap .rk{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);font:800 9px Rajdhani,sans-serif;padding:0 5px;border-radius:5px;line-height:14px}
-.mpl .who2{flex:1;min-width:0}
+.mpl.gone{filter:grayscale(1)}.mside .mpl.gone,html.lite .mside .mpl.gone{animation:none;opacity:.42;transform:none}.mside .mpl.gone:hover{opacity:.75}.mpl .who2{flex:1;min-width:0}
 .mpl .who2 b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mpl .who2 span{font-size:12px;color:var(--muted)}
 .mpl .who2 .W{color:var(--win)}.mpl .who2 .L{color:var(--loss)}
@@ -2034,7 +2034,10 @@ const slug = id => encodeURIComponent(id);
 const SHOTS = ["de_dust2", "de_nuke", "de_cbble", "de_train", "de_inferno", "de_tuscan", "de_mirage", "de_cache", "de_lite"];
 // CSS url() ichiga faqat xavfsiz belgilar (qo'shtirnoq/qavs bilan uslubdan chiqib ketish — CSS injection — yopiladi)
 const safeUrl = u => /^(https:\/\/[A-Za-z0-9.-]+)?\/[A-Za-z0-9\/._%~-]*$/.test(String(u || "")) ? String(u) : "";
-const mapImg = m => !m ? "" : m.startsWith("aim_") ? "/shots/aim.jpg" : SHOTS.includes(m) ? `/shots/${m}.jpg` : MAPS.includes(m) ? `/maps/${m}.jpg` : "";
+// xarita rasmlari: o'zimizning 3D xaritalardan 8K da olingan (tools/jonli3d), kichigi ro'yxatlarga, kattasi match kartasiga
+const XR = ["aim_deagle_usp", "aim_sk_ak_m4", "aim_sk_awp", "de_aztec", "de_cache", "de_cbble", "de_dust", "de_dust2", "de_inferno", "de_lite", "de_mirage", "de_nuke", "de_train", "de_tuscan"];
+const mapBig = m => XR.includes(m) ? `/3d/xarita/${m}.webp` : mapImg(m);
+const mapImg = m => XR.includes(m) ? `/3d/xarita/${m}_s.webp` : !m ? "" : m.startsWith("aim_") ? "/shots/aim.jpg" : SHOTS.includes(m) ? `/shots/${m}.jpg` : MAPS.includes(m) ? `/maps/${m}.jpg` : "";
 const fmtDate = ts => { const d = new Date(ts * 1000); return d.toLocaleDateString(LANG === "ru" ? "ru-RU" : LANG === "en" ? "en-US" : "uz-UZ", {day: "2-digit", month: "2-digit"}) + " " + d.toTimeString().slice(0, 5); };
 function ago(ts){
   const s = Math.max(0, Date.now() / 1000 - ts), ru = LANG === "ru";
@@ -2442,7 +2445,7 @@ function matchBoard(m, live){
   const cup = '<svg class="cup" viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h10v2h4v3a4 4 0 0 1-4 4h-.4A5 5 0 0 1 13 15.9V18h3v3H8v-3h3v-2.1A5 5 0 0 1 7.4 12H7a4 4 0 0 1-4-4V5h4Zm0 4H5v1a2 2 0 0 0 2 2Zm10 0v3a2 2 0 0 0 2-2V7Z"/></svg>';
   const ptsOf = s => { if (live) return IDX.byId[s.id]?.pts ?? null; const h = (m.fc ? FCX : IDX).byId[s.id]?.hist.find(x => Math.abs(x.t - m.t) < 900); return h ? h.pts : null; };
   const sideCls = nm => /^(ct|kontr|контр)/i.test(nm || "") ? "sCT" : "sT";
-  const side = (rows, cls, name, win) => {
+  const side = (rows, cls, name, win, gone) => {
     const list = rows.slice().sort((a, b) => b.k - a.k || a.d - b.d);
     const before = list.map(s => { const p = ptsOf(s); return p != null && s.delta != null ? p - s.delta : null; }).filter(v => v != null);
     if (live) before.push(...list.map(ptsOf).filter(v => v != null));
@@ -2454,14 +2457,16 @@ function matchBoard(m, live){
           ${prem ? `<span class="ptag">PREMIUM</span>` : ""}
           <span class="av-wrap">${avatar(s.name, false, photoOf(s.id))}${rc ? `<span class="rk" style="background:${rc[0]};color:${rc[1]}">${rn.replace("-", "−")}</span>` : ""}</span>
           <span class="who2"><b style="${nickStyle(s.id)}">${esc(s.name)}</b><span>📊 ${pts ?? "—"} ${s.delta == null ? "" : `<b class="${s.delta >= 0 ? "W" : "L"}" style="display:inline;font-size:12px">${s.delta >= 0 ? "+" : ""}${s.delta}</b>`}</span></span>
-          <span class="kda">${s.k}/${s.d}/${s.a}</span></a>`; }).join("")}</div>`;
+          <span class="kda">${s.k}/${s.d}/${s.a}</span></a>`; }).join("")}${gone.map(s => `<a class="mpl gone" ${IDX.byId[s.id] ? `href="/p/${slug(s.id)}"` : ""} title="${t("left")}"><span class="av-wrap">${avatar(s.name, false, photoOf(s.id))}</span><span class="who2"><b>${esc(s.name)}</b><span>${L3("Chiqib ketgan", "Вышел", "Left")}</span></span><span class="kda">${s.k}/${s.d}/${s.a}</span></a>`).join("")}</div>`;
   };
-  const A = m.rows.filter(r => r.team === "A"), B = m.rows.filter(r => r.team === "B");
+  const A = m.rows.filter(r => r.team === "A"), B = m.rows.filter(r => r.team === "B"), sz = Math.min(5, Math.max(A.length, B.length)) || 5;
+  // match o'rtasida chiqib ketganlar o'z jamoasi tagida kulrang (lt: serverdan; eski matchlarda odami kam tomonga)
+  const goA = [], goB = []; if (!live) m.rows.filter(r => r.team === "X").sort((a, b) => b.r - a.r).forEach(s => { const a = A.length + goA.length, b = B.length + goB.length; (s.lt === "A" || s.lt !== "B" && (a < b || a === b && m.winner === "B") ? goA : goB).push(s); });
   const ago = Math.max(1, Math.round((Date.now() / 1000 - m.t) / 60));
   const agoTxt = ago < 60 ? `${ago} ${LANG === "ru" ? "мин. назад" : LANG === "en" ? "min ago" : "daqiqa oldin"}` : ago < 1440 ? `${Math.round(ago / 60)} ${LANG === "ru" ? "ч. назад" : LANG === "en" ? "h ago" : "soat oldin"}` : fmtDate(m.t);
-  return `<div class="mboard mt">${side(A, "left", m.na, m.winner === "A")}
-    <div class="mcenter"><div class="bg" style="background-image:url('${mapImg(m.map)}')"></div><div class="shade"></div><div class="wm">${esc(m.map)}</div>
-      <div class="tags"><span>${esc(m.map)}</span><span>5v5</span></div>
+  return `<div class="mboard mt">${side(A, "left", m.na, m.winner === "A", goA)}
+    <div class="mcenter"><div class="bg" style="background-image:url('${mapBig(m.map)}')"></div><div class="shade"></div><div class="wm">${esc(m.map)}</div>
+      <div class="tags"><span>${esc(m.map)}</span><span>${sz}v${sz}</span></div>
       <div class="score">${m.winner === "A" ? cup : ""}<span class="${m.winner === "B" ? "lose" : ""}">${m.sa}</span><em>:</em><span class="${m.winner === "A" ? "lose" : ""}">${m.sb}</span>${m.winner === "B" ? cup : ""}</div>
       ${live ? `<div class="st lv"><i></i>${live.paused ? "⏸ " + (LANG === "ru" ? "ПАУЗА" : LANG === "en" ? "PAUSED" : "PAUZA") : "LIVE"}</div>
       <div class="tm">${live.stateTxt} · ${m.sa + m.sb} ${t("rounds")}</div>
@@ -2471,7 +2476,7 @@ function matchBoard(m, live){
       <div class="tm">🕓 ${new Date(m.t * 1000).toTimeString().slice(0, 5)} · ${m.sa + m.sb} ${t("rounds")}</div>
       <div class="rows"><div><span>${LANG === "ru" ? "Регион" : LANG === "en" ? "Region" : "Hudud"}</span><b>🇺🇿 ${LANG === "ru" ? "Ташкент" : LANG === "en" ? "Tashkent" : "Toshkent"}</b></div>
         <div><span>${LANG === "ru" ? "Завершён" : LANG === "en" ? "Finished" : "Tugadi"}</span><b>${agoTxt}</b></div></div></div>`}
-    ${side(B, "right", m.nb, m.winner === "B")}</div>`;
+    ${side(B, "right", m.nb, m.winner === "B", goB)}</div>`;
 }
 // Match statistikasi: har o'yinchi — o'z rangidagi nuqta (X — ADR, Y — reyting). Bosilsa nik va raqamlar chiqadi, MVP ajratilgan
 const DOTC = ["#ff9f1c","#38bdf8","#22c55e","#f472b6","#a78bfa","#facc15","#fb7185","#2dd4bf","#f97316","#60a5fa","#c084fc","#4ade80"];
@@ -2737,7 +2742,6 @@ function livePill(){
 function pageMatch(ts){
   const m = ts === "latest" ? IDX.matches[0] : IDX.matches.find(x => String(x.t) === ts);
   if (!m) return `<div class="card empty">${t("notFound")}<br><br><a class="btn" href="/matches">${t("back")}</a></div>`;
-  const X = m.rows.filter(r => r.team === "X");
   const real = m.rows.filter(r => !r.left), by = f => real.slice().sort((a, b) => f(b) - f(a))[0];
   const dm = by(r => r.dmg), hs = by(r => r.hs), bk = by(r => r.k / Math.max(r.d, 1));
   const res = side => m.winner === "D" ? `<span class="D">${t("draw")}</span>` : m.winner === side ? `<span class="W">${t("win")}</span>` : `<span class="L">${t("loss")}</span>`;
@@ -2758,8 +2762,7 @@ function pageMatch(ts){
     <div class="aw"><span>🎯 ${t("mostHs")}</span><b>${esc(hs.name)}</b><span class="sub">${hs.hs} HS</span></div>
     <div class="aw"><span>⚔ ${t("bestKd")}</span><b>${esc(bk.name)}</b><span class="sub">${bk.k}–${bk.d}</span></div></div>` : ""}
   ${adHTML("match") ? `<div class="mt2">${adHTML("match")}</div>` : ""}
-  ${matchStats(m)}
-  ${X.length ? `<p class="sub mt" style="font-size:13px">${t("left")}: ${X.map(r => `${esc(r.name)} (${r.k}–${r.d})`).join(", ")}</p>` : ""}`;
+  ${matchStats(m)}`;
 }
 
 let CHH = null;

@@ -35,7 +35,7 @@
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="CWhub"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@700;900&family=Russo+One&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@700;900&family=Russo+One&family=Press+Start+2P&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><!-- shrift sahifani to'xtatib turmaydi -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
 :root{
@@ -1581,7 +1581,7 @@ function play(){try{var A=document.getElementById("introAud");A.volume=.7;var P=
 window.sndAnswer=function(y){try{localStorage.setItem("cw_snd",y?"1":"0")}catch(e){}H.classList.remove("sndask");if(y)play();else H.classList.remove("introsnd");if(window.onSndAnswer)window.onSndAnswer(y)};
 if(S===null){H.classList.add("sndask");return}
 if(document.prerendering)document.addEventListener("prerenderingchange",play,{once:true});else play();})();
-setTimeout(function(){if(document.documentElement.classList.contains("sndask"))return;var p=document.getElementById("pre");if(p)p.classList.add("done")},10000);</script>
+setTimeout(function(){var H=document.documentElement;H.classList.remove("sndask");if(window.preForce)return window.preForce();var p=document.getElementById("pre");if(p)p.classList.add("done")},10000);</script>
 <div class="bgfx" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="grid"></div><div class="noise"></div></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="prog"></div>
@@ -5646,7 +5646,7 @@ setInterval(async () => {
 const withTimeout = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms))]);
 async function load(refresh){
   const setP = refresh ? null : loadSettings();   // reklama/chegirma — ma'lumot bilan parallel
-  const js = Promise.all(DATA_URLS.map(u => fetch(u + "?t=" + Math.floor(Date.now() / 60000), {cache: "no-store"}).then(r => r.ok ? r.json() : null).catch(() => null))).then(a => a.filter(Boolean).sort((x, y) => (y.updated || 0) - (x.updated || 0))[0]);
+  const js = Promise.all(DATA_URLS.map(u => withTimeout(fetch(u + "?t=" + Math.floor(Date.now() / 60000), {cache: "no-store"}).then(r => r.ok ? r.json() : null).catch(() => null), 2500))).then(a => a.filter(Boolean).sort((x, y) => (y.updated || 0) - (x.updated || 0))[0]);
   const prof = sb ? withTimeout(loadProfiles(), 6000).catch(() => {}) : null;
   // bot har daqiqada yozadigan jonli ma'lumot (GitHub'dagidan yangi bo'lsa — shuni olamiz)
   const live = sb ? withTimeout(sb.from("site_data").select("value").eq("key", "data").maybeSingle(), 5000).catch(() => null) : null;
@@ -5710,6 +5710,7 @@ const CARD = document.documentElement.classList.contains("cardmode");
   let soundDone = false, dataReady = false, closed = false;
   if (!document.documentElement.classList.contains("introsnd")) { soundDone = true; setTimeout(() => close(), 2500); }   // ovoz faqat bosh sahifada; boshqa sahifalar tez ochiladi
   const close = () => { if (closed) return; closed = true; pre.classList.add("done"); setTimeout(() => document.body.classList.add("rdy"), 700); setTimeout(perfWatch, 2500); };
+  window.preForce = close;   // 10 soniyadan keyin baribir ochiladi
   const tryClose = () => { if (soundDone && dataReady) close(); };
   const finish = () => { if (soundDone) return; soundDone = true; tryClose(); setTimeout(close, 3000); };   // ma'lumot sekin bo'lsa ham ochiladi
   window.preReady = () => { dataReady = true; if (LITE && !document.documentElement.classList.contains("sndask")) soundDone = true; tryClose(); };

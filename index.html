@@ -3122,15 +3122,19 @@ function renderAcct(){
     ? `<button type="button" class="nbell" onclick="openSearch()" title="${LANG === "ru" ? "Поиск игрока (Ctrl+K)" : LANG === "en" ? "Find a player (Ctrl+K)" : "O'yinchi qidirish (Ctrl+K)"}">🔍</button><a class="nbell" href="/friends" title="${LANG === "ru" ? "Друзья" : LANG === "en" ? "Friends" : "Do'stlar"}">👥${Object.values(FUNREAD).reduce((a, b) => a + b, 0) ? `<em>${Object.values(FUNREAD).reduce((a, b) => a + b, 0)}</em>` : ""}</a>` + bellHTML() + `<a class="who" href="/me" title="${esc(ME.email)}">${avatar(nm, false, ME.acc?.avatar_url)}<span>${esc(nm)}</span></a>`
     : `<button type="button" class="nbell" onclick="openSearch()" title="Ctrl+K">🔍</button><a class="btn sm" href="/login">${I.user} ${t("login")}</a> <a class="btn sm main reg" style="padding:8px 13px;font-size:13px" href="/register">${t("signUp")}</a>`;
 }
+// so'kinish so'zli nik va email mumkin emas: qoida bazada (supabase_v39.sql), bu yerda oldindan so'raymiz
+const badNick = () => L3("Bu nik yoki emailda taqiqlangan so'z bor. Boshqasini tanlang.", "В нике или email есть запрещённое слово. Выберите другой.", "The nickname or email contains a forbidden word. Choose another one.");
+const nameOk = async (nick, email) => { try { const r = await withTimeout(sb.rpc("name_ok", {p_nick: nick || "", p_email: email || ""}), 5000); return r?.data !== false; } catch (e) { return true; } };
 async function doAuth(ev){
   ev.preventDefault();
   const email = $("#em").value.trim(), pw = $("#pw").value, pw2 = $("#pw2")?.value;
   authMsg = null;
   if (authTab === 1 && pw !== pw2) { authMsg = ["err", t("pwMismatch")]; return render(false); }
   const btn = $("#authgo"); btn.disabled = true;
+  if (authTab === 1 && !await nameOk($("#nk")?.value.trim(), email)) { authMsg = ["err", badNick()]; return render(false); }
   try {
     const r = authTab === 0 ? await sb.auth.signInWithPassword({email, password: pw}) : await sb.auth.signUp({email, password: pw, options: {emailRedirectTo: location.origin + "/auth", data: {nick: ($("#nk")?.value || "").trim().slice(0, 31)}}});
-    if (r.error) authMsg = ["err", r.error.message];
+    if (r.error) authMsg = ["err", /bad_nick/.test(r.error.message) ? badNick() : r.error.message];
     else if (authTab === 1 && !r.data.session) { authMsg = ["ok", t("signedUp")]; authTab = 0; go("#/login"); }
   } catch (e) { authMsg = ["err", String(e)]; }
   await refreshMe(); renderAcct(); setTimeout(refreshNotif, 1500);
@@ -3344,7 +3348,7 @@ async function frRemove(a, b){ await sb.from("friendships").delete().eq("request
 async function saveProfile(ev){
   ev.preventDefault();
   const r = await sb.rpc("update_profile", {p_nick: $("#mynick").value, p_avatar: ME.acc?.avatar_url || ""});
-  if (r.error) return toast(r.error.message);
+  if (r.error) return toast(/bad_nick/.test(r.error.message) ? badNick() : r.error.message);
   await refreshMe(); await loadProfiles(); renderAcct(); render(false); toast("✓ " + mt("saved"));
 }
 async function uploadAvatar(input){

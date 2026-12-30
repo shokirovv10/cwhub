@@ -1186,7 +1186,7 @@ tr.elite.bH{--el:34,197,94} tr.elite.bP{--el:251,146,60}
 .mpl .av-wrap{position:relative;flex:none}
 .mpl .av-wrap .av{width:44px;height:44px;border-radius:50%}
 .mpl .av-wrap .rk{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);font:800 9px Rajdhani,sans-serif;padding:0 5px;border-radius:5px;line-height:14px}
-.mpl.gone{filter:grayscale(1)}.mside .mpl.gone,html.lite .mside .mpl.gone{animation:none;opacity:.42;transform:none}.mside .mpl.gone:hover{opacity:.75}.mpl .who2{flex:1;min-width:0}
+.mpl.gone{filter:grayscale(1)}.mboard .mside .mpl.gone{animation:none!important;opacity:.42!important;transform:none!important}.mboard .mside .mpl.gone:hover{opacity:.75!important}.mpl .who2{flex:1;min-width:0}
 .mpl .who2 b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mpl .who2 span{font-size:12px;color:var(--muted)}
 .mpl .who2 .W{color:var(--win)}.mpl .who2 .L{color:var(--loss)}
@@ -1561,6 +1561,24 @@ nav.top [hidden]{display:none!important}
 @media(min-width:1440px){nav.top{gap:4px;justify-content:space-evenly;padding:0 18px}nav.top a,nav.top .more>button{font-size:15px;padding:11px 9px}.logo{font-size:27px}}
 @media(min-width:1680px){nav.top{padding:0 26px}nav.top a,nav.top .more>button{font-size:15.5px;padding:12px 10px}.logo{font-size:29px}.lang button{padding:7px 10px}}
 @media(min-width:2200px){.wrap{max-width:1840px}.nycr{width:660px;height:660px}}
+/* ---------------- kichik telefon (360-430px): Redmi 4X va shu kabilar */
+.pwabar[hidden]{display:none}
+@media(max-width:620px){
+main,main.wrap{padding:14px 14px 84px}h2.title{font-size:30px}
+#gbar:not(:empty){margin-bottom:12px}
+.gb{flex-wrap:nowrap;gap:10px;padding:8px 10px;font-size:12.5px;line-height:1.4;border-radius:12px}.gb:has(.code2){flex-wrap:wrap}.gb>:first-child{min-width:0}.gb .btn.sm{flex:none;padding:8px 11px;font-size:12.5px;white-space:nowrap}.gb .sale{padding:2px 7px;font-size:11px}.gb .code2{font-size:18px}
+.pwabar{left:10px;right:10px;bottom:calc(78px + env(safe-area-inset-bottom));gap:9px;padding:6px 6px 6px 9px;border-radius:14px}.pwabar img{width:28px;height:28px;border-radius:8px}.pwabar b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pwabar div span{display:none}.pwabar .btn.sm{padding:7px 10px;font-size:12px;white-space:nowrap}
+#app .hero{padding:20px 16px;gap:18px;border-radius:20px}#app .hero h1{font-size:42px;margin:8px 0 6px}.hero .eyebrow{font-size:11px;letter-spacing:2px}.hero .tag{margin:10px 0;font-size:14px;line-height:1.5}.hero .kv{margin:14px 0;gap:8px 20px}.nycount{margin-bottom:12px;gap:8px 16px}
+.hero .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hero .btns .btn{justify-content:center;padding:11px 8px;font-size:13.5px;white-space:nowrap}.hero .btns .btn:nth-child(-n+2){grid-column:1/-1}.hero .btns .btn.main{padding:14px 8px;font-size:15px}
+#app .hlead{padding:20px 14px 14px}.hlead .hlav .av{width:78px!important;height:78px!important}.hlead .hln{margin-top:10px}.hlead .hlpts{margin-top:6px}.hlead .hls{margin-top:10px;padding-top:10px}
+#app .sstrip{grid-template-columns:minmax(0,1fr);padding:14px;gap:12px}.sstrip .sn b{font-size:23px}.sstrip .sp{gap:6px}.sstrip .sp i{white-space:normal;font-size:12.5px;padding:6px 10px}
+.tabs,.stabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.tabs::-webkit-scrollbar,.stabs::-webkit-scrollbar{display:none}.tabs button{flex:none;padding:8px 11px;font-size:12.5px}.stabs button{flex:none;padding:8px 13px;font-size:13px;white-space:nowrap}.sbar .ptoggle,.sbar .stabs{width:100%}.sbar .ptoggle button{flex:1;padding:9px 4px;white-space:nowrap}
+.shero h2{font-size:30px!important}.shero .perks{gap:6px}.shero .perks span{padding:5px 9px;font-size:12px}
+.chathead{padding:10px 12px}.chathead .ava{flex:none;width:36px;height:36px}.chathead>div:not(.ava){min-width:0}.gchat .chathead small{max-width:100%}.chatin{gap:8px}.chatin .btn{padding:10px 12px;font-size:13px;white-space:nowrap}
+.lvtabs span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lvtabs span i{display:inline-block;margin-right:6px;vertical-align:middle}.lvb{gap:6px;padding:12px}.lvt b{font-size:16px}.lvs p{font-size:36px}
+.chatin:has(>.sub){flex-wrap:wrap}.chatin:has(>.sub)>.sub{flex:1 0 100%;text-align:center;font-size:13px}.chatin:has(>.sub) .btn{flex:1;width:auto;height:auto;justify-content:center}.faq summary{font-size:14px}
+}
+@media(max-width:380px){.lvcam button{padding:0 5px;font-size:11px}.lvcam .ar{padding:0 6px}#hdr .wrap{padding:0 12px}#hdr .logo{font-size:21px}#hdr .btn.sm{padding:8px 10px}}
 </style>
 </head>
 <body>
@@ -4756,6 +4774,7 @@ function pastSeasons(){
 
 /* --- umumiy bannerlar: e'lon va "akkaunt ulanmagan" */
 function renderBanners(){
+  const pw = $("#pwabar"); if (pw) pw.hidden = (curRoute() || "#/") !== "#/";      // o'rnatish taklifi faqat bosh sahifada
   const g = $("#gbar"); if (!g) return;
   const out = [];
   const topAd = adHTML("top"); if (topAd) out.push(topAd);
@@ -5087,7 +5106,7 @@ function pwaBar(){
   const ru = LANG === "ru", el = document.createElement("div"); el.id = "pwabar"; el.className = "pwabar";
   el.innerHTML = `<img src="/icon-192.png" alt="" width="40" height="40"><div><b>${ru ? "CWhub на телефон" : LANG === "en" ? "CWhub on your phone" : "CWhub telefoningizda"}</b><span>${ru ? "Откроется как приложение" : LANG === "en" ? "Opens like an app" : "Ilovadek ochiladi"}</span></div>
     <button class="btn sm gold" onclick="installApp()">📲 ${ru ? "Установить" : LANG === "en" ? "Install" : "O'rnatish"}</button><button class="x" aria-label="close" onclick="try{localStorage.setItem('cw_pwa_x',Date.now())}catch(e){};this.parentNode.remove()">✕</button>`;
-  document.body.appendChild(el);
+  el.hidden = (curRoute() || "#/") !== "#/"; document.body.appendChild(el);
 }
 if ("serviceWorker" in navigator && !document.documentElement.classList.contains("cardmode")) window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
 setTimeout(pwaBar, 7000);

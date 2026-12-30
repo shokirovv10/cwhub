@@ -1579,6 +1579,20 @@ main,main.wrap{padding:14px 14px 84px}h2.title{font-size:30px}
 .chatin:has(>.sub){flex-wrap:wrap}.chatin:has(>.sub)>.sub{flex:1 0 100%;text-align:center;font-size:13px}.chatin:has(>.sub) .btn{flex:1;width:auto;height:auto;justify-content:center}.faq summary{font-size:14px}
 }
 @media(max-width:380px){.lvcam button{padding:0 5px;font-size:11px}.lvcam .ar{padding:0 6px}#hdr .wrap{padding:0 12px}#hdr .logo{font-size:21px}#hdr .btn.sm{padding:8px 10px}}
+/* match statistikasi */
+.mz{margin-top:20px;padding:22px 22px 14px;border-radius:20px;background:linear-gradient(180deg,#12151c,#0d0f14);border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.mz h3{margin:0 0 14px;font:700 22px/1 Rajdhani,sans-serif;letter-spacing:.4px}.mz h3:before{display:none}
+.mzc,.mzr{display:grid;grid-template-columns:minmax(200px,1.7fr) minmax(170px,1.25fr) 110px 70px minmax(110px,1fr) 64px 74px;align-items:center;gap:0 18px;padding:0 14px}
+.mzc{padding-bottom:9px;font:600 11.5px Inter,sans-serif;color:#7f8696}.mzc span:last-child,.mzg{text-align:right}
+.mzt{margin-bottom:14px;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.022);border:1px solid rgba(255,255,255,.06)}.mzt{--tc:#e9a94a}.mzt.c{--tc:#7fb2ee}
+.mzh{display:flex;align-items:center;gap:12px;padding:11px 14px;background:linear-gradient(90deg,color-mix(in srgb,var(--tc) 13%,transparent),transparent 55%);border-bottom:1px solid rgba(255,255,255,.06)}
+.mzh b{font:700 18px/1 Rajdhani,sans-serif;color:var(--tc)}.mzh strong{font:700 22px/1 Rajdhani,sans-serif;color:#f3f4f7}.mzh em{margin-right:auto;font:600 12px Inter,sans-serif;color:#d9bd7a}.mzh strong:nth-last-child(4){margin-right:auto}.mzh span{font:500 12px Inter,sans-serif;color:#7f8696}.mzh u{text-decoration:none;color:#c9ced9;font-weight:600}
+.mzr{min-height:58px;color:#e6e9f0;text-decoration:none;font:600 14.5px Inter,sans-serif;font-variant-numeric:tabular-nums;border-top:1px solid rgba(255,255,255,.045);transition:background .18s}.mzh+.mzr{border-top:0}a.mzr:hover{background:rgba(255,255,255,.035)}a.mzr:focus-visible{outline:2px solid #d9bd7a;outline-offset:-2px}
+.mzr s{text-decoration:none;color:#5d6474;margin:0 3px}.mzp{display:flex;align-items:center;gap:12px;min-width:0}.mzp .av{width:36px;height:36px;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.12)}.mzp>span:last-child{display:flex;align-items:center;gap:9px;min-width:0}.mzp b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.mzp i{flex:none;font:700 11px/1 Inter,sans-serif;font-style:normal;padding:4px 7px;border-radius:6px;color:#241a06;background:linear-gradient(180deg,#f0d79a,#c99a45)}.mzr.mvp{background:linear-gradient(90deg,rgba(217,189,122,.09),transparent 45%)}.mzr.mvp .av{box-shadow:0 0 0 2px #d9bd7a}
+.mzq{display:flex;align-items:center;gap:10px}.mzq b{min-width:38px}.mzq em{font-style:normal;min-width:32px}.mz .W{color:#58c98a}.mz .L{color:#e4707a}.mzs{width:66px;height:20px;flex:none}.mzs path{fill:none;stroke:#8d95a6;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}.mzs circle{fill:#e6e9f0}
+.mza{display:flex;align-items:center;gap:10px}.mza b{min-width:26px}.mza i{flex:1;max-width:120px;height:4px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}.mza u{display:block;height:100%;border-radius:9px;background:#b9a06a}.mzg{font:700 19px/1 Rajdhani,sans-serif}
+@media(max-width:1000px){.mzc{display:none}.mz{padding:16px 12px 6px}.mzr{grid-template-columns:repeat(5,auto);justify-content:space-between;gap:9px 8px;padding:12px;min-height:0;font-size:13.5px}.mzp{grid-column:1/5}.mzg{grid-column:5;grid-row:1}.mzr>[data-l]:not(.mzg){display:block;white-space:nowrap}.mzr>[data-l]:not(.mzg):before{content:attr(data-l);display:block;margin-bottom:4px;font:500 11px Inter,sans-serif;color:#7f8696}.mzq em{margin-left:5px}.mzs,.mza i{display:none}.mzh{flex-wrap:wrap;gap:8px 11px;padding:10px 12px}.mzh em{font-size:11.5px}}
 </style>
 </head>
 <body>
@@ -2496,64 +2510,24 @@ function matchBoard(m, live){
         <div><span>${LANG === "ru" ? "Завершён" : LANG === "en" ? "Finished" : "Tugadi"}</span><b>${agoTxt}</b></div></div></div>`}
     ${side(B, "right", m.nb, m.winner === "B", goB)}</div>`;
 }
-// Match statistikasi: har o'yinchi — o'z rangidagi nuqta (X — ADR, Y — reyting). Bosilsa nik va raqamlar chiqadi, MVP ajratilgan
-const DOTC = ["#ff9f1c","#38bdf8","#22c55e","#f472b6","#a78bfa","#facc15","#fb7185","#2dd4bf","#f97316","#60a5fa","#c084fc","#4ade80"];
-let MST = [];
+// Match statistikasi: har jamoa alohida, har o'yinchi bir qatorda (reyting bo'yicha). Kichik chiziq — shu matchgacha PTS tarixi
 function matchStats(m){
-  // har o'yinchining PTS tarixi (shu matchgacha oxirgi 6 nuqta) — har biri o'z rangidagi chiziq
-  const rows = m.rows.filter(r => r.team !== "X");
-  if (!rows.length) return "";
-  MST = rows.map((r, i) => { const h = (IDX.byId[r.id]?.hist || []).filter(x => x.t <= m.t + 900).sort((a, b) => a.t - b.t).map(x => x.pts);
-    const h0 = h.length <= 6 ? [1000, ...h] : h.slice(-7);
-    return {r, c: DOTC[i % DOTC.length], adr: Math.round(r.dmg / Math.max(r.r, 1)), mvp: m.mvp && r.id === m.mvp.id, h: h0}; });
-  const all = MST.flatMap(x => x.h);
-  if (!all.length) return "";
-  const N = Math.max(2, ...MST.map(x => x.h.length));
-  MST.forEach(x => { while (x.h.length < N) x.h.unshift(x.h[0]); });
-  const W = 760, H = 320, P = 48;
-  let lo = Math.min(...all), hi = Math.max(...all); if (hi - lo < 20) { lo -= 10; hi += 10; }
-  const pad = (hi - lo) * .08; lo -= pad; hi += pad;
-  const X = k => P + k / (N - 1) * (W - 2 * P), Y = v => H - P - (v - lo) / (hi - lo) * (H - 2 * P);
-  const ticks = [0, 1, 2, 3, 4, 5].map(k => lo + (hi - lo) * k / 5);
-  const grid = ticks.map(v => `<line x1="${P}" x2="${W - P}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(255,255,255,.06)" stroke-dasharray="4 5"/><text x="${P - 8}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="var(--dim)">${Math.round(v)}</text>`).join("")
-    + [...Array(N).keys()].map(k => `<line x1="${X(k)}" x2="${X(k)}" y1="${P - 10}" y2="${H - P}" stroke="rgba(255,255,255,.04)" stroke-dasharray="4 5"/><text x="${X(k)}" y="${H - P + 18}" text-anchor="middle" font-size="11" fill="var(--dim)">${k === N - 1 ? (LANG === "ru" ? "этот" : LANG === "en" ? "this" : "shu") : k === 0 ? (LANG === "ru" ? "старт" : LANG === "en" ? "start" : "start") : k - N + 1}</text>`).join("");
-  const lines = MST.map((x, i) => { if (!x.h.length) return "";
-    const off = N - x.h.length, pts = x.h.map((v, k) => [X(k + off), Y(v)]);
-    const d = pts.map((q, k) => { if (!k) return `M${q[0].toFixed(1)} ${q[1].toFixed(1)}`; const o = pts[k - 1], c = (q[0] - o[0]) / 2;
-      return `C${(o[0] + c).toFixed(1)} ${o[1].toFixed(1)} ${(q[0] - c).toFixed(1)} ${q[1].toFixed(1)} ${q[0].toFixed(1)} ${q[1].toFixed(1)}`; }).join(" ");
-    const last = pts[pts.length - 1];
-    return `<g class="ln" id="mln${i}" onclick="mstatPick(${i})" style="--c:${x.c};animation-delay:${.07 * i}s">
-      <path d="${d}" fill="none" stroke="${x.c}" stroke-width="${x.mvp ? 3.5 : 2.2}" stroke-linejoin="round" stroke-linecap="round" pathLength="1" class="lp"/>
-      <path d="${d}" fill="none" stroke="transparent" stroke-width="14"/>
-      ${pts.map(q => `<circle cx="${q[0]}" cy="${q[1]}" r="4" fill="#14161d" stroke="${x.c}" stroke-width="2"/>`).join("")}
-      ${x.mvp ? `<circle class="mvpring" cx="${last[0]}" cy="${last[1]}" r="11" fill="none" stroke="#ffd166" stroke-width="2"/><text x="${last[0] - 14}" y="${last[1] - 14}" text-anchor="end" font-size="12" font-weight="800" fill="#ffd166">★ MVP · ${esc(x.r.name)}</text>` : ""}
-      <title>${esc(x.r.name)}</title></g>`; }).join("");
-  return `<div class="mstat"><div class="hd"><h3>📈 ${LANG === "ru" ? "PTS игроков" : LANG === "en" ? "Player PTS" : "O'yinchilar PTS"}</h3><span class="ax">${LANG === "ru" ? `ПОСЛЕДНИЕ ${N - 1} МАТЧ.` : LANG === "en" ? `LAST ${N - 1} MATCHES` : `OXIRGI ${N - 1} MATCH`}</span></div>
-    <div class="mscols"><div class="mschart"><svg viewBox="0 0 ${W} ${H}">${grid}${lines}</svg>
-    <div class="tip" id="mtip"><span class="sub">${LANG === "ru" ? "Нажмите на линию или ник — появится статистика" : LANG === "en" ? "Click a line or a nick to see stats" : "Chiziq yoki nikni bosing — statistika chiqadi"}</span></div>
-    <div class="leg">${MST.map((x, i) => `<button type="button" id="mleg${i}" onclick="mstatPick(${i})"><i style="background:${x.c}"></i>${esc(x.r.name)}${x.mvp ? " ★" : ""}</button>`).join("")}</div>
-    </div><div class="tw msside"><table class="mstbl"><tr><th>${LANG === "ru" ? "Игрок" : LANG === "en" ? "Player" : "O'yinchi"}</th><th class="num">PTS</th><th class="num">±</th><th class="num">K/D/A</th><th class="num">K/D</th><th class="num">ADR</th><th class="num">HS%</th><th class="num">${t("rt")}</th></tr>
-      ${["A", "B"].map(tm => { const list = MST.filter(x => x.r.team === tm).sort((p1, p2) => p2.r.rating - p1.r.rating); if (!list.length) return "";
-        const nm = tm === "A" ? m.na : m.nb, sc = tm === "A" ? m.sa : m.sb, win = m.winner === tm, ct = /^(ct|kontr|контр)/i.test(nm || "");
-        const avg = f => (list.reduce((q, x) => q + f(x), 0) / list.length);
-        return `<tr class="tmrow ${ct ? "tct" : "ttt"}"><td colspan="8"><b>${esc(nm)}</b> <span class="tsc ${win ? "W" : ""}">${sc}</span>${win ? " 🏆" : ""}
-          <span class="tavg">K/D ${avg(x => x.r.k / Math.max(x.r.d, 1)).toFixed(2)} · ADR ${Math.round(avg(x => x.adr))} · HS ${Math.round(avg(x => pct(x.r.hs, x.r.k)))}%</span></td></tr>`
-          + list.map(x => { const r = x.r, i = MST.indexOf(x), pts = x.h[x.h.length - 1];
-        return `<tr class="click" onclick="mstatPick(${i})"><td><span class="pcell"><i class="mdot" style="background:${x.c}"></i><span class="nm" style="${nickStyle(r.id)}">${esc(r.name)}</span>${x.mvp ? ` <b style="color:#ffd166">★ MVP</b>` : ""}</span></td>
-          <td class="num"><b>${pts ?? "—"}</b></td><td class="num">${r.delta == null ? "—" : `<b class="${r.delta >= 0 ? "W" : "L"}">${r.delta >= 0 ? "+" : ""}${r.delta}</b>`}</td>
-          <td class="num">${r.k}/${r.d}/${r.a}</td><td class="num">${(r.k / Math.max(r.d, 1)).toFixed(2)}</td><td class="num">${x.adr}</td><td class="num">${pct(r.hs, r.k)}%</td>
-          <td class="num"><b class="${r.rating >= 1.1 ? "W" : r.rating < 0.85 ? "L" : ""}">${r.rating.toFixed(2)}</b></td></tr>`; }).join(""); }).join("")}</table></div></div></div>`;
-}
-function mstatPick(i){
-  const x = MST[i]; if (!x) return;
-  const r = x.r, tip = $("#mtip"); if (!tip) return;
-  tip.innerHTML = `<i style="background:${x.c}"></i><b>${esc(r.name)}</b>${x.mvp ? `<span style="color:#ffd166;font-weight:800">★ MVP</span>` : ""}
-    <span>K/D/A <b>${r.k}/${r.d}/${r.a}</b></span><span>ADR <b>${x.adr}</b></span><span>HS <b>${pct(r.hs, r.k)}%</b></span>
-    <span>${t("rt")} <b class="${r.rating >= 1.1 ? "W" : r.rating < 0.85 ? "L" : ""}">${r.rating.toFixed(2)}</b></span>
-    ${r.delta == null ? "" : `<span>PTS <b class="${r.delta >= 0 ? "W" : "L"}">${r.delta >= 0 ? "+" : ""}${r.delta}</b></span>`}
-    <a class="btn sm ghost" href="/p/${slug(r.id)}" style="margin-left:auto">${LANG === "ru" ? "Профиль" : LANG === "en" ? "Profile" : "Profil"} →</a>`;
-  document.querySelectorAll(".mstat .leg button").forEach((b, k) => b.classList.toggle("on", k === i));
-  document.querySelectorAll(".mstat .ln").forEach(g => g.classList.toggle("dim", g.id !== "mln" + i));
+  const rows = m.rows.filter(r => r.team !== "X"); if (!rows.length) return "";
+  const adr = r => Math.round(r.dmg / Math.max(r.r, 1)), top = Math.max(100, ...rows.map(adr)), ix = m.fc && typeof FCX !== "undefined" && FCX ? FCX : IDX;
+  const hist = r => (ix.byId[r.id]?.hist || []).filter(x => x.t <= m.t + 900).sort((a, b) => a.t - b.t).map(x => x.pts);
+  const spark = h => { if (h.length < 3) return ""; const v = h.slice(-10), lo = Math.min(...v), hi = Math.max(...v, lo + 1), X = i => 2 + i / (v.length - 1) * 60, Y = q => 17 - (q - lo) / (hi - lo) * 14;
+    return `<svg class="mzs" viewBox="0 0 66 20" aria-hidden="true"><path d="M${v.map((q, i) => X(i).toFixed(1) + " " + Y(q).toFixed(1)).join("L")}"/><circle cx="${X(v.length - 1)}" cy="${Y(v.at(-1)).toFixed(1)}" r="2.2"/></svg>`; };
+  const H = [L3("O'yinchi", "Игрок", "Player"), "PTS", "K / D / A", "K/D", "ADR", "HS", t("rt").replace(".", "")];
+  const team = tm => { const list = rows.filter(r => r.team === tm).sort((a, b) => b.rating - a.rating); if (!list.length) return "";
+    const nm = tm === "A" ? m.na : m.nb, ct = /^(ct|kontr|контр)/i.test(nm || ""), avg = f => list.reduce((q, r) => q + f(r), 0) / list.length;
+    return `<div class="mzt ${ct ? "c" : "t"} ${m.winner === tm ? "w" : ""}"><div class="mzh"><b>${esc(nm)}</b><strong>${tm === "A" ? m.sa : m.sb}</strong>${m.winner === tm ? `<em>${t("win")}</em>` : ""}<span>K/D <u>${avg(r => r.k / Math.max(r.d, 1)).toFixed(2)}</u></span><span>ADR <u>${Math.round(avg(adr))}</u></span><span>HS <u>${Math.round(avg(r => pct(r.hs, r.k)))}%</u></span></div>
+      ${list.map(r => { const h = hist(r), a = adr(r), mv = m.mvp && r.id === m.mvp.id, kd = r.k / Math.max(r.d, 1), in1 = !!IDX.byId[r.id];
+        return `<${in1 ? `a href="/p/${slug(r.id)}"` : "div"} class="mzr ${mv ? "mvp" : ""}"><span class="mzp">${avatar(r.name, false, photoOf(r.id))}<span><b style="${nickStyle(r.id)}">${esc(r.name)}</b>${mv ? `<i>MVP</i>` : ""}</span></span>
+          <span class="mzq" data-l="PTS"><b>${h.at(-1) ?? "—"}</b>${r.delta == null ? "" : `<em class="${r.delta >= 0 ? "W" : "L"}">${r.delta >= 0 ? "+" : "−"}${Math.abs(r.delta)}</em>`}${spark(h)}</span>
+          <span data-l="K/D/A">${r.k}<s>/</s>${r.d}<s>/</s>${r.a}</span><span data-l="K/D">${kd.toFixed(2)}</span>
+          <span class="mza" data-l="ADR"><b>${a}</b><i><u style="width:${Math.round(a / top * 100)}%"></u></i></span><span data-l="HS">${pct(r.hs, r.k)}%</span>
+          <span class="mzg ${r.rating >= 1.1 ? "W" : r.rating < .85 ? "L" : ""}" data-l="${H[6]}">${r.rating.toFixed(2)}</span></${in1 ? "a" : "div"}>`; }).join("")}</div>`; };
+  return `<section class="mz"><h3>${L3("Match statistikasi", "Статистика матча", "Match statistics")}</h3><div class="mzc">${H.map(x => `<span>${x}</span>`).join("")}</div>${team(m.winner === "B" ? "B" : "A")}${team(m.winner === "B" ? "A" : "B")}</section>`;
 }
 // Ketayotgan match: server har ~20 soniyada yuboradigan jonli holatdan (cw_feed server) quriladi
 const LIVE_STATES = ["lo3", "live", "halftime"];   // pichoq raund saytda ko'rsatilmaydi

@@ -2217,7 +2217,7 @@ async function loadProfiles(){
 // saytda qo'yilgan rasm, bo'lmasa Steam avatari (telegram/cw_servers.py haqiqiy Steam o'yinchilar uchun oladi)
 const photoOf = steam => { if (!steam) return null; const a = PROF[steam]?.avatar_url, h = a ? "" : D?.av?.[steam]?.[0]; return a || (/^[0-9a-f]{40}$/.test(h || "") ? `https://avatars.steamstatic.com/${h}_medium.jpg` : null); };
 // Sayt Premium: GIF banner, nik shrifti (3 xil), 👑 belgi
-const PREM_PRICE = {site: 49000, site3: 129000, site6: 239000, prefix: 7000, color: 15000};
+const PREM_PRICE = {site: 49000, site3: 129000, site6: 239000, prefix: 10000, color: 15000};
 const PREM_DAYS = {site: 30, site3: 90, site6: 180};
 const NFONTS = {f1: "'Orbitron',sans-serif", f2: "'Russo One',sans-serif", f3: "'Press Start 2P',monospace"};
 const isPrem = steam => !!PROF[steam]?.premium;
@@ -3564,7 +3564,7 @@ function effPrice(p){
 let pDays = 30, buy = null;   // buy: {plan, step, steam}
 const STEAM_OK = s => /^STEAM_[0-5]:[01]:\d+$/i.test(s.trim());
 const fmtCard = c => String(c).replace(/\D/g, "").replace(/(\d{4})(?=\d)/g, "$1 ");
-const planOf = (lvl, d) => SHOP().plans.find(p => p.level === lvl && +p.days === d) || SHOP().plans.find(p => p.level === lvl);
+const planOf = (lvl, d) => SHOP().plans.find(p => p.level === lvl && +p.days === d) || SHOP().plans.find(p => p.level === lvl && +p.days === 30) || SHOP().plans.find(p => p.level === lvl);
 const priceNum = p => String(p.price).replace(/\s*so'?m/i, "");
 const payPrice = p => effPrice(p).now + " so'm";
 
@@ -4119,7 +4119,7 @@ function pagePremium(){
   ${giftBox()}
   <div class="sbar">
     <div class="stabs" id="stabs">${cats.map(c => `<button type="button" data-c="${c[0]}" class="${shopCat === c[0] ? "on" : ""}">${c[1]}</button>`).join("")}</div>
-    ${both ? `<div class="ptoggle" id="ptog" style="margin:0"><span class="knob"></span><button data-d="7" class="${pDays === 7 ? "on" : ""}">${pt("d7")}</button><button data-d="30" class="${pDays === 30 ? "on" : ""}">${pt("d30")}</button></div>` : ""}
+    ${both ? `<div class="ptoggle" id="ptog" style="margin:0"><span class="knob"></span><button data-d="7" class="${pDays === 7 ? "on" : ""}">${pt("d7")}</button><button data-d="30" class="${pDays === 30 ? "on" : ""}">${pt("d30")}</button>${SHOP().plans.some(p => +p.days === 90) ? `<button data-d="90" class="${pDays === 90 ? "on" : ""}">${L3("3 oy", "3 месяца", "3 months")}</button>` : ""}</div>` : ""}
   </div>
   <div class="sgrid" id="sgrid" data-show="${shopCat}">${shopCards()}</div>
   <p class="sub" style="text-align:center;font-size:13px;margin-top:14px">ℹ ${pt("unbanNote")}</p>
@@ -4141,7 +4141,7 @@ function bindPremium(){
   const place = () => { const b = tog.querySelector("button.on"); if (b) { knob.style.left = b.offsetLeft + "px"; knob.style.width = b.offsetWidth + "px"; } };
   place();
   tog.querySelectorAll("button").forEach(b => b.onclick = () => {
-    pDays = +b.dataset.d;
+    pDays = +b.dataset.d; if (pDays > 7) premMonths = pDays === 90 ? 3 : 1;
     if (pDays === 7 && shopCat === "site") document.querySelector("#stabs [data-c=\"priv\"]").click();
     tog.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); place();
     $("#sgrid").innerHTML = shopCards(); fxBind($("#sgrid"));
@@ -5322,8 +5322,8 @@ const SE = {
 };
 const se = k => SE[LANG][k];
 const LVLS = [["moder", "Moder"], ["admin", "Admin"], ["gladmin", "Gl.Admin"]];
-// har daraja — bitta qator: 7 kun va 30 kun narxi yonma-yon
-const DUR = [7, 30];
+// har daraja — bitta qator: 7 kun, 30 kun va 3 oy narxi yonma-yon
+const DUR = [7, 30, 90];
 function levelRow(lvl, label, plans){
   const pl = d => plans.find(p => p.level === lvl && +p.days === d) || {};
   const disc = +(pl(30).discount || pl(7).discount || 0);

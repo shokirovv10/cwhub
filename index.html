@@ -3454,11 +3454,9 @@ const SHOP_DEFAULT = {bot: "cwhub_adminbot", card: "", owner: "", plans: [
   {id: "admin7", level: "admin", days: 7, price: "30 000 so'm"}, {id: "admin30", level: "admin", days: 30, price: "80 000 so'm"},
   {id: "gladmin7", level: "gladmin", days: 7, price: "70 000 so'm"}, {id: "gladmin30", level: "gladmin", days: 30, price: "180 000 so'm"}]};
 // Public server tariflari (30 kun). telegram/cw_shop.py dagi PUBLIC_PLANS bilan bir xil bo'lsin
-const PUB_SALE = 30, PUB_END = Date.parse("2027-01-08T00:00:00+05:00");
-const pubOff = () => Date.now() < PUB_END ? PUB_SALE : 0;
-const PUB = [["vipplus", "VIP+", 55000, "🟢", "#4ade80", 115, 100, 10, 5, 3, 1, "1.75"], ["premium", "PREMIUM", 80000, "💠", "#38bdf8", 125, 110, 12, 8, 4, 1, "2"], ["elite", "ELITE", 120000, "🔥", "#fb923c", 125, 110, 14, 12, 4, 2, "2.5"],
+const PUB = [["premium", "PREMIUM VIP", 75000, "💠", "#38bdf8", 120, 105, 12, 10, 3, 1, "2"],
   ["boss", "BOSS", 100000, "💀", "#f87171", 125, 110, 17, 18, 4, 2, "3"], ["donater", "DONATER", 150000, "⭐", "#ffd166", 135, 120, 20, 24, 5, 3, "4"], ["mecenat", "MECENAT", 200000, "👑", "#c084fc", 140, 125, 25, 30, 6, 4, "5"]]
-  .map(v => ({id: (v[2] < 100000 || v[0] === "elite" ? "p" : "t") + v[0], fix: ["boss", "donater", "mecenat"].includes(v[0]), level: v[0], pub: 1, days: 30, name: v[1], price: v[2] + " so'm", icon: v[3], tone: v[4], hp: v[5], ar: v[6], dmg: v[7], run: v[8], jump: v[9], resp: v[10], x: v[11]}));
+  .map(v => ({id: "t" + v[0], level: v[0], pub: 1, days: 30, name: v[1], price: v[2] + " so'm", icon: v[3], tone: v[4], hp: v[5], ar: v[6], dmg: v[7], run: v[8], jump: v[9], resp: v[10], x: v[11]}));
 const PT = {
   uz: {
     nav: "Do'kon", eyebrow: "CwhubUZ Premium", title: "Serverda <span class='grad'>kuchingizni</span> ko'rsating",
@@ -3554,7 +3552,7 @@ const fmtSum = n => n.toLocaleString("ru-RU").replace(/[,\u00a0]/g, " ");
 // tarif narxi: alohida yangi narx (sale) > tarif foizi (discount) > umumiy chegirma
 function effPrice(p){
   const base = digitsOf(p.price);
-  if (p.pub) { const o = p.fix ? 0 : pubOff(); return o ? {now: fmtSum(Math.floor(base * (100 - o) / 100 / 500) * 500), old: fmtSum(base), badge: "-" + o + "%"} : {now: fmtSum(base), old: null, badge: null}; }
+  if (p.pub) return {now: fmtSum(base), old: null, badge: null};      // aniq narx, umumiy chegirma qo'shilmaydi
   if (digitsOf(p.sale)) return {now: fmtSum(digitsOf(p.sale)), old: fmtSum(base), badge: LANG === "ru" ? "Акция" : LANG === "en" ? "Sale" : "Aksiya"};
   const pct = Math.min(+p.discount || discountPct(p.level || "", p.days), 90);
   if (pct && base) { const v = Math.floor(base * (100 - pct) / 100 / 1000) * 1000 || Math.floor(base * (100 - pct) / 100); return {now: fmtSum(v), old: fmtSum(base), badge: "-" + pct + "%"}; }

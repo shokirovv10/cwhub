@@ -3457,8 +3457,8 @@ const SHOP_DEFAULT = {bot: "cwhub_adminbot", card: "", owner: "", plans: [
 const PUB_SALE = 30, PUB_END = Date.parse("2027-01-08T00:00:00+05:00");
 const pubOff = () => Date.now() < PUB_END ? PUB_SALE : 0;
 const PUB = [["vipplus", "VIP+", 55000, "🟢", "#4ade80", 115, 100, 10, 5, 3, 1, "1.75"], ["premium", "PREMIUM", 80000, "💠", "#38bdf8", 125, 110, 12, 8, 4, 1, "2"], ["elite", "ELITE", 120000, "🔥", "#fb923c", 125, 110, 14, 12, 4, 2, "2.5"],
-  ["sponsor", "SPONSOR", 170000, "⭐", "#ffd166", 125, 110, 17, 18, 4, 2, "3"], ["legend", "LEGEND", 230000, "👑", "#c084fc", 135, 120, 20, 24, 5, 3, "4"], ["boss", "BOSS", 300000, "💀", "#f87171", 140, 125, 25, 30, 6, 4, "5"]]
-  .map(v => ({id: "p" + v[0], level: v[0], pub: 1, days: 30, name: v[1], price: v[2] + " so'm", icon: v[3], tone: v[4], hp: v[5], ar: v[6], dmg: v[7], run: v[8], jump: v[9], resp: v[10], x: v[11]}));
+  ["boss", "BOSS", 100000, "💀", "#f87171", 125, 110, 17, 18, 4, 2, "3"], ["donater", "DONATER", 150000, "⭐", "#ffd166", 135, 120, 20, 24, 5, 3, "4"], ["mecenat", "MECENAT", 200000, "👑", "#c084fc", 140, 125, 25, 30, 6, 4, "5"]]
+  .map(v => ({id: (v[2] < 100000 || v[0] === "elite" ? "p" : "t") + v[0], fix: ["boss", "donater", "mecenat"].includes(v[0]), level: v[0], pub: 1, days: 30, name: v[1], price: v[2] + " so'm", icon: v[3], tone: v[4], hp: v[5], ar: v[6], dmg: v[7], run: v[8], jump: v[9], resp: v[10], x: v[11]}));
 const PT = {
   uz: {
     nav: "Do'kon", eyebrow: "CwhubUZ Premium", title: "Serverda <span class='grad'>kuchingizni</span> ko'rsating",
@@ -3554,7 +3554,7 @@ const fmtSum = n => n.toLocaleString("ru-RU").replace(/[,\u00a0]/g, " ");
 // tarif narxi: alohida yangi narx (sale) > tarif foizi (discount) > umumiy chegirma
 function effPrice(p){
   const base = digitsOf(p.price);
-  if (p.pub) { const o = pubOff(); return o ? {now: fmtSum(Math.floor(base * (100 - o) / 100 / 500) * 500), old: fmtSum(base), badge: "-" + o + "%"} : {now: fmtSum(base), old: null, badge: null}; }
+  if (p.pub) { const o = p.fix ? 0 : pubOff(); return o ? {now: fmtSum(Math.floor(base * (100 - o) / 100 / 500) * 500), old: fmtSum(base), badge: "-" + o + "%"} : {now: fmtSum(base), old: null, badge: null}; }
   if (digitsOf(p.sale)) return {now: fmtSum(digitsOf(p.sale)), old: fmtSum(base), badge: LANG === "ru" ? "Акция" : LANG === "en" ? "Sale" : "Aksiya"};
   const pct = Math.min(+p.discount || discountPct(p.level || "", p.days), 90);
   if (pct && base) { const v = Math.floor(base * (100 - pct) / 100 / 1000) * 1000 || Math.floor(base * (100 - pct) / 100); return {now: fmtSum(v), old: fmtSum(base), badge: "-" + pct + "%"}; }
@@ -3867,10 +3867,10 @@ function shopCards(){
   });
   PUB.forEach(p => { const ep = effPrice(p);
     out.push(shopCard({cat: "pub", catName: L3("Public server", "Public сервер", "Public server"), icon: p.icon, tone: p.tone, name: p.name, price: ep.now + (ru ? " сум" : LANG === "en" ? " UZS" : " so'm"), old: ep.old, per: pt("per")(p.days),
-      until: ep.old ? L3("7-yanvargacha", "до 7 января", "until 7 January") : "", badge: p.level === "legend" ? pt("popular") : "", hot: false,
+      until: ep.old ? L3("7-yanvargacha", "до 7 января", "until 7 January") : "", badge: p.level === "donater" ? pt("popular") : "", hot: false,
       perks: [L3(`${p.hp} HP va ${p.ar} bronya`, `${p.hp} HP и ${p.ar} брони`, `${p.hp} HP and ${p.ar} armor`), L3(`Uron +${p.dmg}%, tezlik +${p.run}%`, `Урон +${p.dmg}%, скорость +${p.run}%`, `Damage +${p.dmg}%, speed +${p.run}%`),
         L3(`Havoda ${p.jump} sakrash, ${p.resp} bepul tirilish`, `Прыжков в воздухе: ${p.jump}, бесплатных возрождений: ${p.resp}`, `${p.jump} air jumps, ${p.resp} free respawns`), L3("Skinlar, model, molotov va 2 shprits", "Скины, модель, молотов и 2 шприца", "Skins, model, molotov and 2 syringes"),
-        p.level === "legend" || p.level === "boss" ? L3(`Anew x${p.x} va immunitet`, `Anew x${p.x} и иммунитет`, `Anew x${p.x} and immunity`) : L3(`Anew x${p.x}`, `Anew x${p.x}`, `Anew x${p.x}`)],
+        p.level === "donater" || p.level === "mecenat" ? L3(`Anew x${p.x} va immunitet`, `Anew x${p.x} и иммунитет`, `Anew x${p.x} and immunity`) : L3(`Anew x${p.x}`, `Anew x${p.x}`, `Anew x${p.x}`)],
       btn: pt("buy") + " →", onclick: `openBuy('${p.id}')`})); });
   if (pDays === 7) return out.join("");      // sayt mahsulotlarida 7 kunlik yo'q
   const pk = premMonths === 6 ? "site6" : premMonths === 3 ? "site3" : "site", off = {site: 0, site3: 12, site6: 19}[pk];

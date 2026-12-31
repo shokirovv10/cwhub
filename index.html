@@ -3454,7 +3454,7 @@ const SHOP_DEFAULT = {bot: "cwhub_adminbot", card: "", owner: "", plans: [
   {id: "admin7", level: "admin", days: 7, price: "30 000 so'm"}, {id: "admin30", level: "admin", days: 30, price: "80 000 so'm"},
   {id: "gladmin7", level: "gladmin", days: 7, price: "70 000 so'm"}, {id: "gladmin30", level: "gladmin", days: 30, price: "180 000 so'm"}]};
 // Public server tariflari (30 kun). telegram/cw_shop.py dagi PUBLIC_PLANS bilan bir xil bo'lsin
-const PUB = [["premium", "PREMIUM VIP", 75000, "💠", "#38bdf8", 120, 105, 12, 10, 3, 1, "2"],
+const PUB = [["premium", "PREMIUM", 75000, "💠", "#38bdf8", 120, 105, 12, 10, 3, 1, "2"],
   ["boss", "BOSS", 100000, "💀", "#f87171", 125, 110, 17, 18, 4, 2, "3"], ["donater", "DONATER", 150000, "⭐", "#ffd166", 135, 120, 20, 24, 5, 3, "4"], ["mecenat", "MECENAT", 200000, "👑", "#c084fc", 140, 125, 25, 30, 6, 4, "5"]]
   .map(v => ({id: "t" + v[0], level: v[0], pub: 1, days: 30, name: v[1], price: v[2] + " so'm", icon: v[3], tone: v[4], hp: v[5], ar: v[6], dmg: v[7], run: v[8], jump: v[9], resp: v[10], x: v[11]}));
 const PT = {
@@ -4158,7 +4158,7 @@ function openBuy(id){ buy = {plan: SHOP().plans.find(p => p.id === id) || PUB.fi
 function closeBuy(){ const m = $("#modal .modal"); if (!m) return; m.classList.add("out"); setTimeout(() => { $("#modal").innerHTML = ""; buy = null; }, 240); }
 function drawBuy(){
   if (!buy?.plan) return;
-  const p = buy.plan, S = SHOP(), lvl = p.pub ? "Public " + p.name : pt(p.level), note = p.pub ? L3("Tarif Public serverda ishlaydi: 79.108.120.181:27017. Tasdiqlangach serverga qayta kiring.", "Тариф действует на Public сервере: 79.108.120.181:27017. После подтверждения перезайдите на сервер.", "The plan works on the Public server: 79.108.120.181:27017. Rejoin after it is confirmed.") : pt("activateNote");
+  const p = buy.plan, S = SHOP(), lvl = p.pub ? "Public " + p.name : pt(p.level), note = p.pub ? L3("Tarif Public serverda ishlaydi: 79.108.120.181:27020. Tasdiqlangach serverga qayta kiring.", "Тариф действует на Public сервере: 79.108.120.181:27020. После подтверждения перезайдите на сервер.", "The plan works on the Public server: 79.108.120.181:27020. Rejoin after it is confirmed.") : pt("activateNote");
   if (buy.step === 1 && !p.pub) alert(pt("activateNote"));
   const steps = `<div class="stepper">${[1, 2, 3].map(i => `<i class="${i <= buy.step ? "on" : ""}"></i>`).join("")}</div>`;
   const sum = `<div class="sumrow"><span class="sub">${pt("plan")}</span><b>${lvl} · ${p.days} ${LANG === "ru" ? "дн." : LANG === "en" ? "days" : "kun"}</b></div>`;

@@ -1892,7 +1892,8 @@ let ADDRESS = "";   // asosiy server IP:port — admin → Serverlar dan keladi;
 // settings.season = {n, starts, ends, min}. pre = yangi sezon hali boshlanmagan, live = ketyapti, cur = hozir yoki oxirgi o'ynalgan sezon
 const seas = () => {
   const s = SET.season || {}, n = +s.n || 1, st = Date.parse((s.starts || "2026-10-01") + "T00:00:00+05:00"), en = Date.parse((s.ends || "") + "T23:59:59+05:00"), now = Date.now();
-  return {n, st, en, min: +s.min || 0, pre: now < st, live: now >= st && now <= en, cur: now < st && n > 1 ? n - 1 : n};
+  const off = s.off !== false;          // sezon faqat admin panelda yoqilganda ishlaydi (settings.season.off = false)
+  return {n, st, en, off, min: +s.min || 0, pre: !off && now < st, live: !off && now >= st && now <= en, cur: now < st && n > 1 ? n - 1 : n};
 };
 const CAL = 5;
 const BOT_DEFAULT = "cwhub_statsbot";
@@ -2339,6 +2340,7 @@ function heroLead(p, second){
 function seasonStrip(){
   const q = seas(), dt = v => new Date(v).toLocaleDateString("ru-RU", {timeZone: "Asia/Tashkent", day: "2-digit", month: "2-digit"});
   const go = `<span class="go">${L3("Batafsil", "Подробнее", "Details")}</span>`;
+  if (q.off) return "";
   if (!q.pre && !q.live) {
     const s = (Array.isArray(SET.seasons) ? SET.seasons : []).slice(-1)[0]; if (!s?.top?.length) return "";
     return `<a class="sstrip" href="/top"><div class="sn"><b>${L3(`${+s.n}-sezon yakunlandi`, `Сезон ${+s.n} завершён`, `Season ${+s.n} is over`)}</b><span>${L3("G'oliblar", "Победители", "Winners")}</span></div>
@@ -2367,7 +2369,7 @@ function pageHome(){
   <section class="hero">${NY ? `<i class="nycr" aria-hidden="true"></i><i class="nyrim" aria-hidden="true"></i>` : ""}
     
     <div>
-      ${nyChip()}<div class="eyebrow">ClanWar · ${t("season")} ${seas().cur}${seas().pre ? ` · ${L3(`${seas().n}-sezon tez orada`, `скоро сезон ${seas().n}`, `season ${seas().n} soon`)}` : ""}</div>
+      ${nyChip()}<div class="eyebrow">ClanWar${seas().off ? "" : ` · ${t("season")} ${seas().cur}`}${seas().pre ? ` · ${L3(`${seas().n}-sezon tez orada`, `скоро сезон ${seas().n}`, `season ${seas().n} soon`)}` : ""}</div>
       <h1><span class="ln"><span>Cwhub<em>UZ</em></span></span><span class="ln"><span class="grad">ClanWar</span></span></h1>
       <p class="tag">${t("tag")}</p>
       <div class="kv">
@@ -2861,7 +2863,7 @@ function pageProfile(id){
   <section class="phero ${PROF[p.id]?.banner_url ? "hasbanner" : ""}" style="--glow:${c[1]}55;${PROF[p.id]?.banner_url ? `background-image:url('${esc(safeUrl(PROF[p.id].banner_url))}')` : ""}"><div class="prof">
     <div style="display:flex;gap:16px;align-items:center">${photoOf(p.id) ? avatar(p.name, true, photoOf(p.id)) : ""}${shield(p.pts, p.matches, true)}</div>
     <div style="min-width:0">
-      <div class="eyebrow">${HIDDEN_STEAM.includes(p.id) ? `👑 ${LANG === "ru" ? "Владелец сервера" : LANG === "en" ? "Server owner" : "Server egasi"}` : cal ? t("calLeft")(CAL - p.matches) : `#${p.place} ${t("place")} · ${t("season")} ${seas().cur}`}</div>
+      <div class="eyebrow">${HIDDEN_STEAM.includes(p.id) ? `👑 ${LANG === "ru" ? "Владелец сервера" : LANG === "en" ? "Server owner" : "Server egasi"}` : cal ? t("calLeft")(CAL - p.matches) : `#${p.place} ${t("place")}${seas().off ? "" : ` · ${t("season")} ${seas().cur}`}`}</div>
       <h1 style="font-size:44px;word-break:break-word;margin:6px 0;${nickStyle(p.id)}">${esc(p.name)}${premCrown(p.id)}${gBadge(p)}${unvNick(p)}</h1>
       <div class="sub" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
         ${p.verified ? `<span class="verified">${I.check} ${t("verified")}</span>` : ""}
@@ -5226,6 +5228,7 @@ function pageAdmin(){
       <div class="btns"><button class="btn main" type="submit">${x("ban")}</button><button class="btn" type="button" onclick="const s=$('#bs').value.trim();if(s)act('unban',{steam:s})">${x("unban")}</button></div></form>
       <h3 class="mt2">${x("log")}</h3><div class="alog" id="alog">${logHTML()}</div>`,
     () => `<form class="form2" onsubmit="event.preventDefault();savePrizes()">
+      <div class="field"><label>${L3("Sezon holati", "Состояние сезона", "Season state")}<select id="soff"><option value="1" ${seas().off ? "selected" : ""}>${L3("O'chirilgan", "Выключен", "Off")}</option><option value="0" ${seas().off ? "" : "selected"}>${L3("Yoqilgan", "Включён", "On")}</option></select></label></div>
       <div class="row2"><div class="field"><label>${L3("Sezon raqami", "Номер сезона", "Season number")}<input id="sn" type="number" min="1" max="99" required value="${seas().n}"></label></div>
         <div class="field"><label>${L3("Sovrin uchun kamida match", "Минимум матчей для приза", "Minimum matches for a prize")}<input id="sm" type="number" min="0" max="99" value="${seas().min}"></label></div></div>
       <div class="row2"><div class="field"><label>${L3("Boshlanish sanasi", "Дата начала", "Start date")}<input id="ss" type="date" required value="${esc(SET.season?.starts || "")}"></label></div>
@@ -5273,7 +5276,7 @@ const prizeRow = p => `<div class="row2" data-prize><div class="field"><label>#<
 async function savePrizes(){
   const rows = [...document.querySelectorAll("[data-prize]")].map(r => { const i = r.querySelectorAll("input"); const pl = i[0].value.trim(); return {place: /^\d+$/.test(pl) ? +pl : pl, prize: i[1].value.trim()}; }).filter(r => r.place !== "" && r.prize);
   await saveSetting("prizes", rows);
-  await saveSetting("season", {n: Math.max(1, +$("#sn").value || 1), starts: $("#ss").value, ends: $("#se").value, min: Math.max(0, +$("#sm").value || 0)});
+  await saveSetting("season", {n: Math.max(1, +$("#sn").value || 1), starts: $("#ss").value, ends: $("#se").value, off: $("#soff").value === "1", min: Math.max(0, +$("#sm").value || 0)});
 }
 let BANS = null, SA = {q: "", list: null};
 const SAT = {

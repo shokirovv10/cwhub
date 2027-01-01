@@ -3871,7 +3871,7 @@ function shopCards(){
       until: ep.old ? L3("7-yanvargacha", "до 7 января", "until 7 January") : "", badge: p.level === "donater" ? pt("popular") : "", hot: false,
       perks: [L3(`${p.hp} HP va ${p.ar} bronya`, `${p.hp} HP и ${p.ar} брони`, `${p.hp} HP and ${p.ar} armor`), L3(`Uron +${p.dmg}%, tezlik +${p.run}%`, `Урон +${p.dmg}%, скорость +${p.run}%`, `Damage +${p.dmg}%, speed +${p.run}%`),
         L3(`Havoda ${p.jump} sakrash, ${p.resp} bepul tirilish`, `Прыжков в воздухе: ${p.jump}, бесплатных возрождений: ${p.resp}`, `${p.jump} air jumps, ${p.resp} free respawns`), L3("Skinlar, model, molotov va 2 shprits", "Скины, модель, молотов и 2 шприца", "Skins, model, molotov and 2 syringes"),
-        p.level === "donater" || p.level === "mecenat" ? L3(`Anew x${p.x} va immunitet`, `Anew x${p.x} и иммунитет`, `Anew x${p.x} and immunity`) : L3(`Anew x${p.x}`, `Anew x${p.x}`, `Anew x${p.x}`)],
+        p.level === "donater" || p.level === "mecenat" ? L3(`Koin x${p.x} va immunitet`, `Коины x${p.x} и иммунитет`, `Coins x${p.x} and immunity`) : L3(`Koin x${p.x}`, `Коины x${p.x}`, `Coins x${p.x}`)],
       btn: pt("buy") + " →", onclick: `openBuy('${p.id}')`})); });
   if (pDays === 7) return out.join("");      // sayt mahsulotlarida 7 kunlik yo'q
   const pk = premMonths === 6 ? "site6" : premMonths === 3 ? "site3" : "site", off = {site: 0, site3: 12, site6: 19}[pk];

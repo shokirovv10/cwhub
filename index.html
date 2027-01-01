@@ -441,6 +441,7 @@ select.search{padding-left:14px;background-image:none;margin:0}
 /* matches */
 .mcard{display:grid;grid-template-columns:120px 1fr auto;gap:14px;align-items:center;padding:10px;border-radius:16px;background:var(--panel2);border:1px solid var(--line);text-decoration:none;margin-bottom:10px;transition:transform .3s var(--ease),border-color .3s,background .3s}
 .mcard:hover{border-color:rgba(255,159,28,.35);transform:translateX(4px);background:var(--panel3)}
+.gsrvp{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.gsrvp button{padding:11px 18px;border-radius:12px;border:1px solid var(--line,#2a2f3a);background:#151922;color:#9aa0ad;font:600 14px Inter,sans-serif;cursor:pointer;transition:.15s}.gsrvp button:hover{color:#fff}.gsrvp button.on{background:linear-gradient(135deg,#ffa31a,#ff5e1a);border-color:transparent;color:#14110c}.gsrvp button.all{background:transparent;border-style:dashed}
 .mthumb{height:66px;border-radius:11px;background:#0f1218 center/cover;display:flex;align-items:flex-end;padding:6px 8px;font:700 13px Rajdhani,sans-serif;text-transform:uppercase;letter-spacing:1px;box-shadow:inset 0 -30px 30px -10px rgba(0,0,0,.75);transition:background-size .5s}
 .mscore{font:700 30px Rajdhani,sans-serif;font-variant-numeric:tabular-nums;padding-right:8px}
 @media(max-width:560px){.mcard{grid-template-columns:80px 1fr}.mcard .mscore{grid-column:2;padding:0}}
@@ -2220,7 +2221,7 @@ function pageAdmins(){
     const nm = a.name || a.steam || "—", [lv, col] = admLv(a.level), on = onl.has(String(nm).toLowerCase()), tag = a.steam ? "a" : "div";
     const left = a.exp ? Math.max(0, Math.ceil((a.exp - now) / 86400)) : 0;
     return `<${tag} ${a.steam ? `href="/p/${slug(a.steam)}"` : ""} class="tmc" style="--lc:${col}"><span class="tmav">${face(a.steam, nm, on)}</span>
-      <span class="tmi"><span class="tmn" style="${a.steam ? nickStyle(a.steam) : ""}">${esc(nm)}</span><small><b>${esc(lv)}</b>${a.exp ? ` · ${left} ${L3("kun qoldi", "дн. осталось", "days left")}` : ""}</small></span></${tag}>`;
+      <span class="tmi"><span class="tmn" style="${a.steam ? nickStyle(a.steam) : ""}">${esc(nm)}</span><small><b>${esc(lv)}</b>${a.exp ? ` · ${left} ${L3("kun qoldi", "дн. осталось", "days left")}` : ""}${a.srv ? ` · ${esc(gsName(a.srv))}` : ""}</small></span></${tag}>`;
   };
   const crew = list.filter(a => !TEAM.some(m => m.steam === a.steam) && !(a.exp && a.exp <= now));
   return `<section class="shero"><div class="shglow"></div><h2>${L3("CWHub.Uz jamoasi", "Команда CWHub.Uz", "CWHub.Uz team")}</h2>
@@ -4904,7 +4905,7 @@ async function loadLog(){ const r = await sb.from("admin_actions").select("id,ac
 const ACTI = {grant: ["🛡", "#ffb547"], remove: ["✕", "#f87171"], ban: ["⛔", "#f87171"], unban: ["✅", "#4ade80"], say: ["📢", "#38bdf8"], list: ["📋", "#a78bfa"], banlist: ["📋", "#a78bfa"]};
 function logHTML(){
   return ALOG.length ? ALOG.map(a => { const v = ACTI[a.action] || ["⚙", "#9aa0ad"], pl = a.payload || {}, who = pl.nick || pl.steam || pl.text || "";
-    return `<div class="lcard" style="--tone:${v[1]}" onclick="this.classList.toggle('op')"><i class="lic">${v[0]}</i><div style="min-width:0"><div class="lhd"><b>${esc(a.action)}</b>${who ? `<span class="lsub">${esc(who)}</span>` : ""}${a.created_at ? `<small>${nAgo(Date.parse(a.created_at))}</small>` : ""}</div>${a.result && a.result.trim() !== "—" ? `<div class="lres">${esc(a.result)}</div>` : ""}</div><span class="lst ${esc(a.status)}">${x(a.status) || esc(a.status)}</span></div>`; }).join("")
+    return `<div class="lcard" style="--tone:${v[1]}" onclick="this.classList.toggle('op')"><i class="lic">${v[0]}</i><div style="min-width:0"><div class="lhd"><b>${esc(a.action)}</b>${who ? `<span class="lsub">${esc(who)}</span>` : ""}${pl.servers ? `<span class="lsub">· ${esc(String(pl.servers).split(",").map(gsName).join(", "))}</span>` : ""}${a.created_at ? `<small>${nAgo(Date.parse(a.created_at))}</small>` : ""}</div>${a.result && a.result.trim() !== "—" ? `<div class="lres">${esc(a.result)}</div>` : ""}</div><span class="lst ${esc(a.status)}">${x(a.status) || esc(a.status)}</span></div>`; }).join("")
     : `<div class="empty">—</div>`;
 }
 async function saveSetting(key, value){
@@ -5369,6 +5370,20 @@ async function saveShop(){
   render(false);
 }
 let gMode = "steam";
+// huquq qaysi serverda: tanlangani eslab qolinadi. Nomlar serverdagi cw_web_key bilan bir xil
+const GSRV = [["public", "Public"], ["main", "ClanWar #1"], ["pub2", "ClanWar #2"]];
+const gsName = k => (GSRV.find(s => s[0] === k) || [k, k])[1];
+let gsOn = []; try { gsOn = JSON.parse(localStorage.getItem("gsOn") || "[]").filter(k => GSRV.some(s => s[0] === k)); } catch (e) {}
+const gsPick = () => `<div class="field"><label>${L3("Qaysi serverda", "На каком сервере", "On which server")}</label><div class="gsrvp">${GSRV.map(s => `<button type="button" class="${gsOn.includes(s[0]) ? "on" : ""}" aria-pressed="${gsOn.includes(s[0])}" onclick="gsTap(this,'${s[0]}')">${s[1]}</button>`).join("")}<button type="button" class="all" onclick="gsAll()">${L3("Hammasi", "Все", "All")}</button></div></div>`;
+function gsTap(b, k){ gsOn = gsOn.includes(k) ? gsOn.filter(v => v !== k) : gsOn.concat(k); b.classList.toggle("on", gsOn.includes(k)); b.setAttribute("aria-pressed", gsOn.includes(k)); gsKeep(); }
+function gsAll(){ gsOn = gsOn.length === GSRV.length ? [] : GSRV.map(s => s[0]); document.querySelectorAll(".gsrvp button:not(.all)").forEach((b, i) => { const on = gsOn.includes(GSRV[i][0]); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); gsKeep(); }
+function gsKeep(){ try { localStorage.setItem("gsOn", JSON.stringify(gsOn)); } catch (e) {} }
+// hammasi tanlansa eskicha (umumiy ro'yxat), aks holda faqat tanlangan serverlar
+function gsAct(action, p){
+  if (!gsOn.length) return toast(L3("Avval serverni tanlang", "Сначала выберите сервер", "Choose a server first"));
+  return act(action, gsOn.length === GSRV.length ? p : Object.assign(p, {server: "public", servers: GSRV.map(s => s[0]).filter(k => gsOn.includes(k)).join(",")}));
+}
+function gsRemove(){ const v = prompt(se("rmHint") + (gsOn.length ? " (" + gsOn.map(gsName).join(", ") + ")" : ""), $("#gs")?.value || ""); if (v && v.trim()) gsAct("remove", {steam: v.trim()}); }
 function grantForm(){
   const pwMode = gMode === "pw";
   return `<form class="form2" onsubmit="event.preventDefault();doGrant()">
@@ -5378,7 +5393,8 @@ function grantForm(){
          <div class="field"><label>${x("nick")}<input id="gn" maxlength="31"></label></div>`}
     <div class="row2"><div class="field"><label>${x("level")}<select id="gl">${LVLS.map(l => `<option value="${l[0]}">${l[1]}</option>`).join("")}</select></label></div>
       <div class="field"><label>${x("days")}<input id="gd" type="number" min="0" max="3650" value="30"></label></div></div>
-    <div class="btns"><button class="btn main" type="submit">${x("grant")}</button><button class="btn" type="button" onclick="const v=prompt('${se("rmHint")}');if(v)act('remove',{steam:v.trim()})">${x("remove")}</button><button class="btn ghost" type="button" onclick="act('list',{})">${x("list")}</button></div></form>
+    ${gsPick()}
+    <div class="btns"><button class="btn main" type="submit">${x("grant")}</button><button class="btn" type="button" onclick="gsRemove()">${x("remove")}</button><button class="btn ghost" type="button" onclick="act('list',{server:'public'})">${x("list")}</button></div></form>
     <h3 class="mt2">👥 ${LANG === "ru" ? "Пользователи сайта" : LANG === "en" ? "Site users" : "Saytdagi foydalanuvchilar"} <span class="sub" style="font-size:13px">${GU.list ? GU.list.length : ""}</span></h3>
     <input class="search" id="guq" placeholder="${sat("find")}" value="${esc(GU.q)}" oninput="clearTimeout(window.__guT);window.__guT=setTimeout(()=>loadGrantUsers(this.value),300)">
     <div id="gul" class="gulist">${grantUsersHTML()}</div>
@@ -5407,8 +5423,8 @@ function pickGrantUser(steam, nick){
 }
 function doGrant(){
   const base = {level: $("#gl").value, days: +$("#gd").value, nick: ($("#gn")?.value || "").trim()};
-  if (gMode === "pw") act("grant", Object.assign(base, {password: $("#gp").value.trim()}));
-  else act("grant", Object.assign(base, {steam: $("#gs").value.trim()}));
+  if (gMode === "pw") gsAct("grant", Object.assign(base, {password: $("#gp").value.trim()}));
+  else gsAct("grant", Object.assign(base, {steam: $("#gs").value.trim()}));
 }
 async function bindAdmin(){
   if (!sb || !ME?.admin) return;

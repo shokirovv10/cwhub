@@ -4905,7 +4905,7 @@ async function loadLog(){ const r = await sb.from("admin_actions").select("id,ac
 const ACTI = {grant: ["🛡", "#ffb547"], remove: ["✕", "#f87171"], ban: ["⛔", "#f87171"], unban: ["✅", "#4ade80"], say: ["📢", "#38bdf8"], list: ["📋", "#a78bfa"], banlist: ["📋", "#a78bfa"]};
 function logHTML(){
   return ALOG.length ? ALOG.map(a => { const v = ACTI[a.action] || ["⚙", "#9aa0ad"], pl = a.payload || {}, who = pl.nick || pl.steam || pl.text || "";
-    return `<div class="lcard" style="--tone:${v[1]}" onclick="this.classList.toggle('op')"><i class="lic">${v[0]}</i><div style="min-width:0"><div class="lhd"><b>${esc(a.action)}</b>${who ? `<span class="lsub">${esc(who)}</span>` : ""}${pl.servers ? `<span class="lsub">· ${esc(String(pl.servers).split(",").map(gsName).join(", "))}</span>` : ""}${a.created_at ? `<small>${nAgo(Date.parse(a.created_at))}</small>` : ""}</div>${a.result && a.result.trim() !== "—" ? `<div class="lres">${esc(a.result)}</div>` : ""}</div><span class="lst ${esc(a.status)}">${x(a.status) || esc(a.status)}</span></div>`; }).join("")
+    return `<div class="lcard" style="--tone:${v[1]}" onclick="this.classList.toggle('op')"><i class="lic">${v[0]}</i><div style="min-width:0"><div class="lhd"><b>${esc(a.action)}</b>${who ? `<span class="lsub">${esc(who)}</span>` : ""}${pl.level ? `<span class="lsub">· ${esc((LVLS.concat(PUB.map(p => [p.level, p.name])).find(l => l[0] === pl.level) || [0, pl.level === "vipoff" ? L3("tarif olindi", "тариф снят", "plan removed") : pl.level])[1])}</span>` : ""}${pl.servers ? `<span class="lsub">· ${esc(String(pl.servers).split(",").map(gsName).join(", "))}</span>` : ""}${a.created_at ? `<small>${nAgo(Date.parse(a.created_at))}</small>` : ""}</div>${a.result && a.result.trim() !== "—" ? `<div class="lres">${esc(a.result)}</div>` : ""}</div><span class="lst ${esc(a.status)}">${x(a.status) || esc(a.status)}</span></div>`; }).join("")
     : `<div class="empty">—</div>`;
 }
 async function saveSetting(key, value){
@@ -5391,9 +5391,10 @@ function grantForm(){
     ${pwMode ? `<div class="row2"><div class="field"><label>${se("nickReq")}<input id="gn" maxlength="31" required></label></div><div class="field"><label>${se("pw")}<input id="gp" minlength="3" maxlength="31" required autocomplete="off"></label></div></div>`
       : `<div class="field"><label>${x("steam")}<input id="gs" placeholder="STEAM_0:1:123456789" required title="STEAM_0:1:123 · STEAM_1:… · [U:1:…] · 7656119…"></label></div>
          <div class="field"><label>${x("nick")}<input id="gn" maxlength="31"></label></div>`}
-    <div class="row2"><div class="field"><label>${x("level")}<select id="gl">${LVLS.map(l => `<option value="${l[0]}">${l[1]}</option>`).join("")}</select></label></div>
+    <div class="row2"><div class="field"><label>${x("level")}<select id="gl">${LVLS.map(l => `<option value="${l[0]}">${l[1]}</option>`).join("")}${pwMode ? "" : `<option value="">${L3("Admin huquqisiz (faqat tarif)", "Без админки (только тариф)", "No admin rights (plan only)")}</option>`}</select></label></div>
       <div class="field"><label>${x("days")}<input id="gd" type="number" min="0" max="3650" value="30"></label></div></div>
     ${gsPick()}
+    ${pwMode ? "" : `<div class="field"><label>💎 ${L3("Public tarifi (faqat Public serverda)", "Тариф Public (только на Public)", "Public plan (Public server only)")}<select id="gt"><option value="">${L3("Tarifsiz", "Без тарифа", "No plan")}</option>${PUB.map(p => `<option value="${p.level}">${p.name}</option>`).join("")}<option value="vipoff">✕ ${L3("Tarifni olib tashlash", "Снять тариф", "Remove the plan")}</option></select></label></div>`}
     <div class="btns"><button class="btn main" type="submit">${x("grant")}</button><button class="btn" type="button" onclick="gsRemove()">${x("remove")}</button><button class="btn ghost" type="button" onclick="act('list',{server:'public'})">${x("list")}</button></div></form>
     <h3 class="mt2">👥 ${LANG === "ru" ? "Пользователи сайта" : LANG === "en" ? "Site users" : "Saytdagi foydalanuvchilar"} <span class="sub" style="font-size:13px">${GU.list ? GU.list.length : ""}</span></h3>
     <input class="search" id="guq" placeholder="${sat("find")}" value="${esc(GU.q)}" oninput="clearTimeout(window.__guT);window.__guT=setTimeout(()=>loadGrantUsers(this.value),300)">
@@ -5421,10 +5422,16 @@ function pickGrantUser(steam, nick){
   if (gMode !== "steam") { gMode = "steam"; render(false); bindAdmin(); }
   setTimeout(() => { const s1 = $("#gs"), n1 = $("#gn"); if (s1) s1.value = steam; if (n1) n1.value = nick; s1?.scrollIntoView({block: "center", behavior: "smooth"}); toast("✓ " + nick); }, 50);
 }
-function doGrant(){
+async function doGrant(){
   const base = {level: $("#gl").value, days: +$("#gd").value, nick: ($("#gn")?.value || "").trim()};
   if (gMode === "pw") gsAct("grant", Object.assign(base, {password: $("#gp").value.trim()}));
-  else gsAct("grant", Object.assign(base, {steam: $("#gs").value.trim()}));
+  else {
+    const tier = $("#gt").value, steam = $("#gs").value.trim();
+    if (!base.level && !tier) return toast(L3("Daraja yoki tarifni tanlang", "Выберите уровень или тариф", "Choose a level or a plan"));
+    if (!normSteam(steam)) return act("grant", {steam});          // xato SteamID: act o'zi aytadi, hech narsa yuborilmaydi
+    if (base.level) { if (!gsOn.length) return gsAct(); await gsAct("grant", Object.assign({}, base, {steam})); }
+    if (tier) await act("grant", {server: "public", level: tier, days: tier === "vipoff" ? 0 : base.days, nick: base.nick, steam});
+  }
 }
 async function bindAdmin(){
   if (!sb || !ME?.admin) return;

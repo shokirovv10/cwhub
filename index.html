@@ -371,6 +371,9 @@ tr:hover .rank,.rk:hover .rank{transform:scale(1.12) rotate(-4deg)}
 .stabs button.on,.stabs button:hover{color:#1c1300;background:linear-gradient(135deg,var(--gold),var(--gold2));border-color:transparent}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
 .sgrid[data-show="priv"] .scard:not([data-cat="priv"]),.sgrid[data-show="pub"] .scard:not([data-cat="pub"]),.sgrid[data-show="site"] .scard:not([data-cat="site"]),.sgrid[data-show="coin"] .scard:not([data-cat="coin"]){display:none}
+.pay3 .psum{display:grid;border:1px solid var(--line2);border-radius:14px;overflow:hidden;margin-bottom:12px}.pay3 .psum>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;font-size:14px}.pay3 .psum>div+div{border-top:1px solid var(--line)}.pay3 .psum .tot{background:rgba(255,209,102,.07)}
+.pay3 .ccard{aspect-ratio:auto;height:150px;padding:16px 18px;margin:0 0 10px;border-radius:16px}.pay3 .btn{margin:0}.pay3 .psteps{margin:12px 0;padding:0;list-style:none;display:grid;gap:6px;font-size:13.5px;line-height:1.45;color:var(--muted)}.pay3 .psteps li{display:flex;gap:9px}.pay3 .psteps li b{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#1d1503;background:#f3d08a}
+.pay3 .rcp{margin:0 0 10px;padding:14px}.pay3 .note{margin:0 0 12px}.pay3 .orsep{margin:12px 0}.pay3 .btn.ghost{margin-top:10px}
 .scard.coinc{grid-column:1/-1}.coing{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .coing button{cursor:pointer;display:grid;gap:4px;padding:16px 10px;border-radius:14px;text-align:center;font-family:inherit;color:var(--text);background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.12);transition:border-color .2s,background .2s}
 .coing button:hover,.coing button:focus-visible{border-color:#f3d08a;background:rgba(243,208,138,.12)}.coing b{font:700 20px Rajdhani,sans-serif}.coing span{font-size:14px;color:#f3d08a}
@@ -3703,7 +3706,7 @@ function premCard(){
     : `<div class="btns"><span class="sub">${sp("notActive")}</span><a class="btn gold sm" href="/premium">👑 ${money(PREM_PRICE.site)}</a></div>`;
   const preBody = pr.prefix_paid ? `<form class="btns" onsubmit="event.preventDefault();saveMyPrefix()" style="align-items:flex-end"><div class="field" style="flex:1;min-width:160px"><label>${sp("preMine")}<input id="mypx" maxlength="14" value="${esc(pr.prefix_text || "")}"></label></div><button class="btn main" type="submit">${sp("preSave")}</button></form>${steam ? "" : `<p class="sub" style="font-size:12px">${x("notLinked")}</p>`}`
     : `<div class="btns"><span class="sub">${sp("preNone")}</span><a class="btn sm" href="/premium">🏷 ${money(PREM_PRICE.prefix)}</a></div><p class="sub" style="font-size:12px;margin-top:8px">${sp("freeAdm")}</p>`;
-  const ord = (MYORD || []).slice(0, 5).map(o => `<div class="orow"><span><b>${sp("kind")[o.kind]}</b> · ${money(o.amount)}</span><span class="sub">${sp("st")[o.status]}</span></div>`).join("");
+  const ord = (MYORD || []).slice(0, 5).map(o => `<div class="orow"><span><b>${ordName(o)}</b> · ${money(o.amount)}</span><span class="sub">${sp("st")[o.status]}</span></div>`).join("");
   const colBody = pr.color_paid ? `<form class="btns" onsubmit="event.preventDefault();saveMyColor()" style="align-items:center"><input id="mycol" type="color" value="${esc(pr.nick_color || "#ff9f1c")}" style="width:56px;height:40px;padding:2px;border-radius:10px" oninput="$('#mycolp').style.color=this.value"><b id="mycolp" style="color:${esc(pr.nick_color || "#ff9f1c")};font-size:18px">${esc(myNick())}</b><button class="btn main" type="submit">${sp("preSave")}</button><button class="btn ghost" type="button" onclick="$('#mycol').value='';saveMyColor('')">✕</button></form>`
     : `<div class="btns"><span class="sub">${LANG === "ru" ? "Цвет ника не куплен" : LANG === "en" ? "Nick color not purchased" : "Nik rangi sotib olinmagan"}</span><a class="btn sm" href="/premium">🎨 ${money(PREM_PRICE.color)}</a></div>`;
   return `<div class="card mt"><h3>👑 ${sp("myT")}</h3>${premBody}${giftBox().replace('name="c"', `name="c" value="${esc(store.get("gift") || "")}"`)}<h3 class="mt2">🏷 ${sp("preT")}</h3>${preBody}<h3 class="mt2">🎨 ${LANG === "ru" ? "Цвет ника" : LANG === "en" ? "Nick color" : "Nik rangi"}</h3>${colBody}${ord ? `<h4 class="mt2" style="margin-bottom:8px">${sp("ordersT")}</h4>${ord}` : ""}</div>`;
@@ -3714,7 +3717,7 @@ async function saveMyColor(v){
   if (r.error || !r.data?.ok) return toast(r.error?.message || r.data?.err || "✕");
   afterPrem();
 }
-async function loadMyOrders(){ if (!sb || !ME) return; const r = await sb.from("premium_orders").select("kind,amount,status,created_at").eq("user_id", ME.id).order("id", {ascending: false}).limit(5); MYORD = r.data || []; }
+async function loadMyOrders(){ if (!sb || !ME) return; const r = await sb.from("premium_orders").select("kind,amount,status,created_at,plan,level,days").eq("user_id", ME.id).order("id", {ascending: false}).limit(5); MYORD = r.data || []; }
 async function afterPrem(){ await refreshMe(); await loadProfiles(); buildIndex(); render(false); toast("✓ " + sp("saved")); }
 async function setMyFont(f){ const r = await sb.rpc("set_my_style", {p_font: f, p_banner: null}); if (r.error || !r.data?.ok) return toast(r.error?.message || r.data?.err || "✕"); afterPrem(); }
 async function setMyBanner(url){ const r = await sb.rpc("set_my_style", {p_font: null, p_banner: url}); if (r.error || !r.data?.ok) return toast(r.error?.message || r.data?.err || "✕"); afterPrem(); }
@@ -3843,11 +3846,13 @@ function statsHTML(){
 // admin panel: Premium buyurtmalari
 let PORD = null;
 async function loadPremOrders(){ const r = await sb.from("premium_orders").select("*").order("id", {ascending: false}).limit(40); PORD = (r.data || []).sort((a, b) => (b.status === "pending") - (a.status === "pending") || b.id - a.id); const el = $("#pord"); if (el) el.innerHTML = premOrdersHTML(); }
+// Public tarifi va koin ham "priv" turida saqlanadi: nomi plan dan olinadi
+function ordName(o){ const c = COINS.find(x => x.id === o.plan), p = PUB.find(x => x.id === o.plan); return c ? fmtCoin(c.coin) : p ? "Public " + p.name : sp("kind")[o.kind]; }
 function premOrdersHTML(){
   if (PORD == null) return `<div class="skel" style="height:60px"></div>`;
   if (!PORD.length) return `<div class="empty">—</div>`;
   const nick = uid => { const pr = Object.values(PROF).find(x => x.user_id === uid); return pr ? pr.nick || pr.steam : uid.slice(0, 8); };
-  return PORD.map(o => `<div class="orow ixc"><span><b>#${o.id} ${sp("kind")[o.kind]}</b> · ${money(o.amount)} · ${esc(nick(o.user_id))}${o.prefix_text ? ` · [${esc(o.prefix_text)}]` : ""} <small>${new Date(o.created_at).toLocaleString("ru-RU", {timeZone: "Asia/Tashkent", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit"})}</small></span>
+  return PORD.map(o => `<div class="orow ixc"><span><b>#${o.id} ${ordName(o)}</b> · ${money(o.amount)} · ${esc(nick(o.user_id))}${o.prefix_text ? ` · [${esc(o.prefix_text)}]` : ""} <small>${new Date(o.created_at).toLocaleString("ru-RU", {timeZone: "Asia/Tashkent", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit"})}</small></span>
     <span class="btns">${o.receipt_url ? `<a class="btn sm ghost" href="${esc(o.receipt_url)}" target="_blank" rel="noopener">🧾</a>` : ""}${o.status === "pending" ? `<button class="btn sm main" onclick="decideOrder(${o.id},true)">✅</button><button class="btn sm" onclick="decideOrder(${o.id},false)">❌</button>` : `<span class="lst ${o.status === "approved" ? "done" : "error"}">${esc(sp("st")[o.status].replace(/^\S+\s/, ""))}</span>`}</span></div>`).join("");
 }
 async function decideOrder(id, ok){ const r = await sb.rpc("admin_decide_order", {p_id: id, p_ok: ok}); if (r.error || !r.data?.ok) return toast(r.error?.message || r.data?.err || "✕"); toast("✓"); loadPremOrders(); }
@@ -4186,22 +4191,22 @@ function drawBuy(){
     <div class="btns mt"><button class="btn ghost" onclick="buy.step=1;closeBuy()">${pt("back")}</button><button class="btn main" style="flex:1" onclick="buyNext()">${pt("next")} →</button></div>`;
   else if (buy.step === 3) {
     const deep = `https://t.me/${esc(S.bot || SHOP_DEFAULT.bot)}?start=buy_${encodeURIComponent(p.id)}_${encodeURIComponent(buy.steam.toUpperCase().replace(/:/g, "-"))}`;
-    body = `<h2 class="title" style="font-size:30px">${pt("s3")}</h2>${sum}
-      <div class="sumrow"><span class="sub">SteamID</span><b class="mono" style="border:0;padding:0;background:none">${esc(buy.steam.toUpperCase())}</b></div>
-      <div class="sumrow" style="border-color:rgba(255,209,102,.35)"><span class="sub">${pt("total")}</span><b style="font:700 24px Rajdhani,sans-serif;color:var(--gold)">${esc(payPrice(p))}</b></div>
+    body = `<div class="pay3"><h2 class="title" style="font-size:28px;margin-bottom:10px">${pt("s3")}</h2>
+      <div class="psum"><div><span class="sub">${pt("plan")}</span><b>${lvl}${p.coin ? "" : ` · ${p.days} ${L3("kun", "дн.", "days")}`}</b></div><div><span class="sub">SteamID</span><b>${esc(buy.steam.toUpperCase())}</b></div>
+        <div class="tot"><span class="sub">${pt("total")}</span><b style="font:700 24px Rajdhani,sans-serif;color:var(--gold)">${esc(payPrice(p))}</b></div></div>
       ${S.card ? `<div class="ccard"><div style="display:flex;justify-content:space-between;align-items:center"><span class="chip"></span><b style="font:700 16px Rajdhani,sans-serif;letter-spacing:2px;color:#ffe9b0">CWHUB</b></div>
         <div class="num">${esc(fmtCard(S.card))}</div><div class="own"><div>${pt("owner")}<b>${esc(S.owner || "—")}</b></div><div style="text-align:right">${pt("total")}<b>${esc(payPrice(p))}</b></div></div></div>
         <button class="btn wide" onclick="copy('${esc(String(S.card).replace(/\D/g, ""))}', pt('cardCopied'))">${I.copy} ${pt("copyCard")}</button>
-        <p class="hint mt">${pt("payHint")}</p>` : `<p class="hint">${pt("noCard")}</p>`}
+        <ol class="psteps">${pt("payHint").split(/\s*\d\)\s*/).filter(Boolean).map((x, i) => `<li><b>${i + 1}</b><span>${x}</span></li>`).join("")}</ol>` : `<p class="hint">${pt("noCard")}</p>`}
       <div class="note">${note}</div>
-      ${sb && !p.pub ? ME ? `<label class="rcp mt" id="rcp"><input id="brec" type="file" accept="image/png,image/jpeg,image/webp" hidden onchange="buyPick(this)"><span>${I.upl || "＋"}</span><b>${L3("Chek rasmini tanlang", "Выберите фото чека", "Choose the receipt photo")}</b><small>${L3("PNG yoki JPG, 5 MB gacha", "PNG или JPG, до 5 МБ", "PNG or JPG, up to 5 MB")}</small></label>
+      ${sb ? ME ? `<label class="rcp mt" id="rcp"><input id="brec" type="file" accept="image/png,image/jpeg,image/webp" hidden onchange="buyPick(this)"><span>${I.upl || "＋"}</span><b>${L3("Chek rasmini tanlang", "Выберите фото чека", "Choose the receipt photo")}</b><small>${L3("PNG yoki JPG, 5 MB gacha", "PNG или JPG, до 5 МБ", "PNG or JPG, up to 5 MB")}</small></label>
       <button class="btn gold wide mt" id="bsend" onclick="sendPrivOrder()" disabled>${L3("Chekni yuborish", "Отправить чек", "Send the receipt")}</button>`
         : `<a class="btn wide mt" href="/login" onclick="closeBuy()">${L3("Chekni saytda yuborish uchun kiring", "Войдите, чтобы отправить чек на сайте", "Log in to send the receipt here")}</a>` : ""}
-      ${p.pub ? "" : `<div class="orsep"><span>${L3("yoki", "или", "or")}</span></div>`}
+      <div class="orsep"><span>${L3("yoki", "или", "or")}</span></div>
       <a class="btn tg wide" href="${deep}" target="_blank" rel="noopener" onclick="setTimeout(()=>{buy.step=4;drawBuy()},400)">${I.tg} ${pt("sendCheck")}</a>
-      <button class="btn ghost wide mt" onclick="buy.step=2;drawBuy()">${pt("back")}</button>`;
+      <button class="btn ghost wide mt" onclick="buy.step=2;drawBuy()">${pt("back")}</button></div>`;
   } else if (buy.step === 4) body = `<div style="text-align:center"><div class="okbig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m5 12 5 5L20 7"/></svg></div>
-      <h2 class="title" style="font-size:32px">${buy.site ? L3("Chek yuborildi", "Чек отправлен", "Receipt sent") : pt("done")}</h2><p class="lead" style="margin:8px auto 18px">${buy.site ? L3("Tekshirilgach huquq serverda avtomatik yoqiladi. Holatini profilingizdagi buyurtmalarda ko'rasiz.", "После проверки права включатся на сервере автоматически. Статус виден в заказах вашего профиля.", "Once checked, the rights turn on automatically. See the status in your profile orders.") : pt("doneLead")}</p>
+      <h2 class="title" style="font-size:32px">${buy.site ? L3("Chek yuborildi", "Чек отправлен", "Receipt sent") : pt("done")}</h2><p class="lead" style="margin:8px auto 18px">${buy.site && p.coin ? L3("Tekshirilgach koinlar hisobingizga o'zi tushadi. Holatini profilingizdagi buyurtmalarda ko'rasiz.", "После проверки коины зачислятся автоматически. Статус виден в заказах вашего профиля.", "Once checked, the coins are credited automatically. See the status in your profile orders.") : buy.site ? L3("Tekshirilgach huquq serverda avtomatik yoqiladi. Holatini profilingizdagi buyurtmalarda ko'rasiz.", "После проверки права включатся на сервере автоматически. Статус виден в заказах вашего профиля.", "Once checked, the rights turn on automatically. See the status in your profile orders.") : pt("doneLead")}</p>
       <div class="note" style="text-align:left">${note}</div>
       <div class="btns mt"><a class="btn main" style="flex:1" href="/support" onclick="closeBuy()">💬 ${pt("toSupport")}</a><button class="btn ghost" onclick="closeBuy()">OK</button></div></div>`;
   else { buy.step = 2; return drawBuy(); }

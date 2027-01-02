@@ -370,7 +370,11 @@ tr:hover .rank,.rk:hover .rank{transform:scale(1.12) rotate(-4deg)}
 .stabs button{border:1px solid var(--line);background:var(--panel2);color:var(--muted);padding:9px 18px;border-radius:99px;font:700 14px Inter,sans-serif;cursor:pointer;transition:.2s}
 .stabs button.on,.stabs button:hover{color:#1c1300;background:linear-gradient(135deg,var(--gold),var(--gold2));border-color:transparent}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
-.sgrid[data-show="priv"] .scard:not([data-cat="priv"]),.sgrid[data-show="pub"] .scard:not([data-cat="pub"]),.sgrid[data-show="site"] .scard:not([data-cat="site"]){display:none}
+.sgrid[data-show="priv"] .scard:not([data-cat="priv"]),.sgrid[data-show="pub"] .scard:not([data-cat="pub"]),.sgrid[data-show="site"] .scard:not([data-cat="site"]),.sgrid[data-show="coin"] .scard:not([data-cat="coin"]){display:none}
+.scard.coinc{grid-column:1/-1}.coing{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.coing button{cursor:pointer;display:grid;gap:4px;padding:16px 10px;border-radius:14px;text-align:center;font-family:inherit;color:var(--text);background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.12);transition:border-color .2s,background .2s}
+.coing button:hover,.coing button:focus-visible{border-color:#f3d08a;background:rgba(243,208,138,.12)}.coing b{font:700 20px Rajdhani,sans-serif}.coing span{font-size:14px;color:#f3d08a}
+@media(max-width:760px){.coing{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .scard{position:relative;display:flex;flex-direction:column;gap:10px;padding:24px 22px;border-radius:22px;overflow:hidden;
   background:radial-gradient(300px 160px at 50% 0%,color-mix(in srgb,var(--tone) 16%,transparent),transparent 70%),linear-gradient(180deg,#15171e,#0f1116);
   border:1px solid color-mix(in srgb,var(--tone) 28%,transparent);transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
@@ -3457,9 +3461,18 @@ const SHOP_DEFAULT = {bot: "cwhub_adminbot", card: "", owner: "", plans: [
   {id: "admin7", level: "admin", days: 7, price: "30 000 so'm"}, {id: "admin30", level: "admin", days: 30, price: "80 000 so'm"},
   {id: "gladmin7", level: "gladmin", days: 7, price: "70 000 so'm"}, {id: "gladmin30", level: "gladmin", days: 30, price: "180 000 so'm"}]};
 // Public server tariflari (30 kun). telegram/cw_shop.py dagi PUBLIC_PLANS bilan bir xil bo'lsin
-const PUB = [["premium", "PREMIUM", 75000, "💠", "#38bdf8", 120, 105, 12, 10, 3, 1, "2"],
-  ["boss", "BOSS", 100000, "💀", "#f87171", 125, 110, 17, 18, 4, 2, "3"], ["donater", "DONATER", 150000, "⭐", "#ffd166", 135, 120, 20, 24, 5, 3, "4"], ["mecenat", "MECENAT", 200000, "👑", "#c084fc", 140, 125, 25, 30, 6, 4, "5"]]
+const PUB = [["premium", "PREMIUM", 75000, "💠", "#38bdf8", 120, 105, 12, 10, 3, 1, 25],
+  ["boss", "BOSS", 100000, "💀", "#f87171", 125, 110, 17, 18, 4, 2, 40], ["donater", "DONATER", 150000, "⭐", "#ffd166", 135, 120, 20, 24, 5, 3, 45], ["mecenat", "MECENAT", 200000, "👑", "#c084fc", 140, 125, 25, 30, 6, 4, 48]]
   .map(v => ({id: "t" + v[0], level: v[0], pub: 1, days: 30, name: v[1], price: v[2] + " so'm", icon: v[3], tone: v[4], hp: v[5], ar: v[6], dmg: v[7], run: v[8], jump: v[9], resp: v[10], x: v[11]}));
+// Public koinlari: [soni, narxi]. telegram/cw_shop.py dagi COIN_PLANS bilan bir xil bo'lsin
+const COINS = [[500, 7000], [1500, 21000], [2500, 35000], [5000, 70000], [7500, 105000], [10000, 140000], [15000, 210000], [25000, 350000]]
+  .map(v => ({id: "c" + v[0], coin: v[0], pub: 1, level: "coins", days: 0, price: v[1] + " so'm"}));
+function fmtCoin(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " " + L3("koin", "коинов", "coins"); }
+function coinCard(){
+  return `<div class="scard coinc" data-cat="coin" style="--tone:#f3d08a"><div class="shd"><div class="sic">🪙</div><div><div class="scat">${L3("Public server", "Public сервер", "Public server")}</div><h3>${L3("Koinlar", "Коины", "Coins")}</h3></div></div>
+    <p class="snote">${L3("O'yinda /anew do'koni uchun: kunlik PREMIUM 150, MECENAT 500, MECENAT quroli 30 koin. SteamID bo'yicha tushadi.", "Для магазина /anew в игре: PREMIUM на день 150, MECENAT 500, оружие MECENAT 30 коинов. Зачисляются по SteamID.", "For the in-game /anew shop: 1-day PREMIUM 150, MECENAT 500, a MECENAT gun 30 coins. Credited by SteamID.")}</p>
+    <div class="coing">${COINS.map(c => `<button type="button" onclick="openBuy('${c.id}')"><b>${fmtCoin(c.coin)}</b><span>${money(digitsOf(c.price))}</span></button>`).join("")}</div></div>`;
+}
 const PT = {
   uz: {
     nav: "Do'kon", eyebrow: "CwhubUZ Premium", title: "Serverda <span class='grad'>kuchingizni</span> ko'rsating",
@@ -3871,8 +3884,9 @@ function shopCards(){
       until: ep.old ? L3("7-yanvargacha", "до 7 января", "until 7 January") : "", badge: p.level === "donater" ? pt("popular") : "", hot: false,
       perks: [L3(`${p.hp} HP va ${p.ar} bronya`, `${p.hp} HP и ${p.ar} брони`, `${p.hp} HP and ${p.ar} armor`), L3(`Uron +${p.dmg}%, tezlik +${p.run}%`, `Урон +${p.dmg}%, скорость +${p.run}%`, `Damage +${p.dmg}%, speed +${p.run}%`),
         L3(`Havoda ${p.jump} sakrash, ${p.resp} bepul tirilish`, `Прыжков в воздухе: ${p.jump}, бесплатных возрождений: ${p.resp}`, `${p.jump} air jumps, ${p.resp} free respawns`), L3("Skinlar, model, molotov va 2 shprits", "Скины, модель, молотов и 2 шприца", "Skins, model, molotov and 2 syringes"),
-        p.level === "donater" || p.level === "mecenat" ? L3(`Koin x${p.x} va immunitet`, `Коины x${p.x} и иммунитет`, `Coins x${p.x} and immunity`) : L3(`Koin x${p.x}`, `Коины x${p.x}`, `Coins x${p.x}`)],
+        L3(`/anew do'konida −${p.x}%`, `Скидка ${p.x}% в /anew`, `${p.x}% off in /anew`) + (p.level === "donater" || p.level === "mecenat" ? L3(" va immunitet", " и иммунитет", " and immunity") : "")],
       btn: pt("buy") + " →", onclick: `openBuy('${p.id}')`})); });
+  out.push(coinCard());
   if (pDays === 7) return out.join("");      // sayt mahsulotlarida 7 kunlik yo'q
   const pk = premMonths === 6 ? "site6" : premMonths === 3 ? "site3" : "site", off = {site: 0, site3: 12, site6: 19}[pk];
   out.push(shopCard({cat: "site", catName: site, icon: "💎", tone: "#ffd166", name: sp("siteH"), price: money(PREM_PRICE[pk]), per: "/ " + PREM_DAYS[pk] + (ru ? " дней" : LANG === "en" ? " days" : " kun"),
@@ -4115,7 +4129,7 @@ function pageLobby(){
 }
 function pagePremium(){
   const ru = LANG === "ru", both = [7, 30].every(d => SHOP().plans.some(p => +p.days === d));
-  const cats = [["all", ru ? "Все товары" : LANG === "en" ? "All items" : "Hammasi"], ["priv", ru ? "Привилегии" : LANG === "en" ? "Privileges" : "Huquqlar"], ["pub", "Public"], ["site", ru ? "Для сайта" : LANG === "en" ? "For the website" : "Sayt uchun"]];
+  const cats = [["all", ru ? "Все товары" : LANG === "en" ? "All items" : "Hammasi"], ["priv", ru ? "Привилегии" : LANG === "en" ? "Privileges" : "Huquqlar"], ["pub", "Public"], ["coin", L3("Koinlar", "Коины", "Coins")], ["site", ru ? "Для сайта" : LANG === "en" ? "For the website" : "Sayt uchun"]];
   return `<section class="shero">
     <div class="shglow"></div>
     <div class="eyebrow" style="color:var(--gold)">CWHUB · ${ru ? "МАГАЗИН" : LANG === "en" ? "SHOP" : "DO'KON"}</div>
@@ -4157,14 +4171,14 @@ function bindPremium(){
 }
 
 /* --- xarid oynasi */
-function openBuy(id){ buy = {plan: SHOP().plans.find(p => p.id === id) || PUB.find(p => p.id === id), step: 1, steam: (mySteam() || store.get("steam") || "")}; drawBuy(); }
+function openBuy(id){ buy = {plan: SHOP().plans.find(p => p.id === id) || PUB.find(p => p.id === id) || COINS.find(p => p.id === id), step: 1, steam: (mySteam() || store.get("steam") || "")}; drawBuy(); }
 function closeBuy(){ const m = $("#modal .modal"); if (!m) return; m.classList.add("out"); setTimeout(() => { $("#modal").innerHTML = ""; buy = null; }, 240); }
 function drawBuy(){
   if (!buy?.plan) return;
-  const p = buy.plan, S = SHOP(), lvl = p.pub ? "Public " + p.name : pt(p.level), note = p.pub ? L3("Tarif Public serverda ishlaydi: 79.108.120.181:27020. Tasdiqlangach serverga qayta kiring.", "Тариф действует на Public сервере: 79.108.120.181:27020. После подтверждения перезайдите на сервер.", "The plan works on the Public server: 79.108.120.181:27020. Rejoin after it is confirmed.") : pt("activateNote");
+  const p = buy.plan, S = SHOP(), lvl = p.coin ? fmtCoin(p.coin) : p.pub ? "Public " + p.name : pt(p.level), note = p.coin ? L3("Koinlar Public serverdagi hisobingizga SteamID bo'yicha tushadi. O'yinda chatga /anew yozing.", "Коины придут на ваш счёт Public сервера по SteamID. В игре напишите в чат /anew.", "Coins go to your Public server balance by SteamID. Type /anew in the game chat.") : p.pub ? L3("Tarif Public serverda ishlaydi: 79.108.120.181:27020. Tasdiqlangach serverga qayta kiring.", "Тариф действует на Public сервере: 79.108.120.181:27020. После подтверждения перезайдите на сервер.", "The plan works on the Public server: 79.108.120.181:27020. Rejoin after it is confirmed.") : pt("activateNote");
   if (buy.step === 1 && !p.pub) alert(pt("activateNote"));
   const steps = `<div class="stepper">${[1, 2, 3].map(i => `<i class="${i <= buy.step ? "on" : ""}"></i>`).join("")}</div>`;
-  const sum = `<div class="sumrow"><span class="sub">${pt("plan")}</span><b>${lvl} · ${p.days} ${LANG === "ru" ? "дн." : LANG === "en" ? "days" : "kun"}</b></div>`;
+  const sum = `<div class="sumrow"><span class="sub">${pt("plan")}</span><b>${lvl}${p.coin ? "" : ` · ${p.days} ${LANG === "ru" ? "дн." : LANG === "en" ? "days" : "kun"}`}</b></div>`;
   let body;
   if (buy.step === 2) body = `<h2 class="title" style="font-size:30px">${pt("s2")}</h2>${sum}
     <div class="field"><label>${pt("steamL")}<input id="stid" value="${esc(buy.steam)}" placeholder="STEAM_0:1:123456789" autocomplete="off" spellcheck="false"></label></div>

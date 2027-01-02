@@ -964,6 +964,7 @@ html.cardmode .mside .mpl,html.cardmode .mcenter,html.cardmode .aw,html.cardmode
 .admbox .btn.ghost{color:#f1f3f7;border-color:rgba(255,255,255,.18)}
 .admbox .mono{background:rgba(255,255,255,.05);color:#cfd5e2;border-radius:10px;padding:10px 12px}
 /* ---- serverlar ro'yxati ---- */
+.stup{display:flex;align-items:center;gap:22px;flex-wrap:wrap}.stup>div{flex:1;min-width:260px}.stup h3{margin:0 0 6px}.stup p{margin:0}.stup .btn{flex:none}.stup details{margin-top:10px;font-size:13px;color:var(--mut,#8b93a3)}.stup summary{cursor:pointer}.stup .gsha{display:block;margin-top:8px;word-break:break-all}
 .srvs{margin-top:18px}.srvh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 4px 12px}.srvh h3{margin:0;font:700 24px Rajdhani,sans-serif;letter-spacing:.5px}
 .srvsum{display:inline-flex;align-items:center;gap:8px;font:600 13px Inter,sans-serif;color:var(--muted)}.srvsum i{width:8px;height:8px;border-radius:50%;background:var(--win);box-shadow:0 0 10px var(--win)}
 .srv{position:relative;isolation:isolate;overflow:hidden;border-radius:18px;background:#0e1015;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:box-shadow .35s}
@@ -2366,6 +2367,12 @@ function heroChamp(){
     <div class="hln"><small>${L3(`${+s.n}-sezon g'olibi`, `Победитель ${+s.n} сезона`, `Season ${+s.n} winner`)}</small><b>${esc(w.name)}</b></div>
     <div class="hlpts"><b>${+w.pts}</b><span>PTS</span></div></a>`;
 }
+const SETUP = {file: "/3d/yuk/CWHUB-Setup.exe?v=E67F554D", mb: 86, sha: "E67F554DF931DE917C4D060A676BB8FA3C697D38BAA5C30894C6318D7F6DD86B"};   // tools/toplam (yasa.ps1), fayl VPS'da: /srv/sayt/3d/yuk
+function setupCard(){
+  return `<div class="card mt2 stup" id="setup"><div><h3>CWHUB Setup</h3><p class="sub">${L3("CS 1.6 ustiga bir bosishda o'rnatiladi: server skinlari va xaritalari, menyuda serverlarimiz, otish uchun qulay sozlamalar. Chit va skript yo'q.", "Ставится поверх CS 1.6 в один клик: скины и карты сервера, наши серверы в меню, удобные настройки для стрельбы. Без читов и скриптов.", "Installs over CS 1.6 in one click: server skins and maps, our servers in the menu, comfortable shooting settings. No cheats or scripts.")}</p>
+    <details><summary>${L3("O'rnatishdan oldin", "Перед установкой", "Before installing")}</summary>${L3("O'yinning o'zi ichida yo'q: kompyuterda CS 1.6 turgan bo'lishi kerak. Eski fayllar saqlanadi, Setup'dagi «O'chirish» hammasini qaytaradi. Dasturda raqamli imzo yo'q, shuning uchun Windows ogohlantirishi mumkin: faylni faqat cwhub.uz dan oling. SHA-256:", "Самой игры внутри нет: CS 1.6 должна быть установлена. Старые файлы сохраняются, кнопка «Удалить» в Setup всё вернёт. Цифровой подписи нет, поэтому Windows может предупредить: скачивайте только с cwhub.uz. SHA-256:", "The game itself is not included: CS 1.6 must be installed. Old files are kept and Remove in Setup restores everything. The app is not digitally signed, so Windows may warn you: download only from cwhub.uz. SHA-256:")}<code class="gsha">${SETUP.sha}</code></details></div>
+    <a class="btn main" href="${SETUP.file}" download>${L3("Yuklab olish", "Скачать", "Download")} · ${SETUP.mb} MB</a></div>`;
+}
 function pageHome(){
   let s = D?.server || {};
   if (!s.online) { const q = srvStat(ADDRESS); if (q.st === "on") s = {online: true, map: q.map, count: q.p, max: q.max}; }   // plagin ma'lumoti yo'q — A2S holati
@@ -2396,6 +2403,7 @@ function pageHome(){
     <div class="ss"><div class="ic">${I.trophy}</div><div><b ${IDX.sorted[0] ? `data-count="${IDX.sorted[0].pts}"` : ""}>${IDX.sorted[0] ? 0 : "—"}</b><span>${t("sTop")}</span></div></div>
   </div>
   <div id="srvbox">${srvHTML()}</div>
+  ${setupCard()}
   
   ${adHTML("home") ? `<div class="mt2">${adHTML("home")}</div>` : ""}
   <div class="grid2 mt2">

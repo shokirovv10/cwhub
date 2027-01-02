@@ -5674,9 +5674,9 @@ async function loadFeed(){
   if (rs.data?.length) D.results = rows(rs).reverse();
   (sv.data || []).forEach(x => {
     if (x.kind === "bans" && x.k === "servers") D.ext = x.row;
-    if (x.kind === "bans" && x.k === "avatars") D.av = x.row?.av || {};
+    else if (x.kind === "bans" && x.k === "avatars") D.av = x.row?.av || {};
     else if (x.kind === "bans" && x.k === "admins") D.admins = x.row.admins || [];
-    else if (x.kind === "bans") D.bans = x.row.list || [];
+    else if (x.kind === "bans" && x.k === "all") D.bans = x.row.list || [];
     if (x.kind === "server" && x.k === "main") D.server = feedServer(x.row);
   });
   srvTake(sv.data);
